@@ -880,7 +880,7 @@ class: title title-8
 
 .box-inv-8.medium.sp-after-half[Friday, February 5: Lab 5, power and the one-sample t-test. Bring a calculator and a laptop]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 7 at 6 PM: Mastery and Problem Set for Chapter 8]
+.box-inv-8.medium.sp-after-half[Sunday, February 7 at 6 PM: Problem Set for Chapter 8]
 
 .box-8.medium[Read section 9-3 for Tuesday]
 
@@ -1532,7 +1532,7 @@ Practice problems in pairs. Bring a calculator and your questions
 Quiz, as midterm review. Bring a calculator and your questions
 ]
 
-.box-3.small[Sunday, February 14 at 6 PM: Mastery and Problem Set for Chapter 9. The midterm is Tuesday, February 16]
+.box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9. The midterm is Tuesday, February 16]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */

@@ -30,8 +30,7 @@ course:
   github: "https://github.com/de-barros/educ15-27"
   url: "https://educ15.de-barros.com"
   copyright_year: "2027"
-  # TODO: Canvas course not created yet
-  canvas: "https://canvas.eee.uci.edu/"
+  canvas: "https://canvas.eee.uci.edu/courses/88651"
 
 university:
   name: University of California, Irvine

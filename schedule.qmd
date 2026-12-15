@@ -32,7 +32,7 @@ Here's your roadmap for the quarter!
 
 - **Slides** ({{< fa person-chalkboard >}}): Each of these icons links to my slides for that class.
 
-- **Homework**: Mastery Training and Problem Sets in MindTap, through Canvas, are listed below on the Sunday they're due, by 6 PM. The [syllabus](/syllabus.qmd#assignments-and-grades) explains everything that counts toward your grade.
+- **Homework**: Problem Sets in MindTap, through Canvas, are listed below on the Sunday they're due, by 6 PM. The [syllabus](/syllabus.qmd#assignments-and-grades) explains everything that counts toward your grade.
 
 ::: {.callout-tip}
 

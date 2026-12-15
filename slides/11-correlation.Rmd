@@ -1094,7 +1094,7 @@ Regression: the line. Read the first part of section 14-6
 Correlation and regression. Bring a calculator and a laptop
 ]
 
-.box-3.small[Mastery and Problem Set for Chapter 14 are due Sunday, March 7 at 6 PM]
+.box-3.small[The Problem Set for Chapter 14 is due Sunday, March 7 at 6 PM]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */

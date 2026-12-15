@@ -1392,7 +1392,7 @@ Topic 6 starts: sampling distributions, from sections 7-1 and 7-2
 Quiz, covering everything through z-scores and probability. Bring a calculator and your questions
 ]
 
-.box-3.small[Mastery and Problem Set for Chapter 6 are due Sunday, January 24 at 6 PM]
+.box-3.small[The Problem Set for Chapter 6 is due Sunday, January 24 at 6 PM]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */

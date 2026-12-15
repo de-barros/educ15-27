@@ -1087,7 +1087,7 @@ class: title title-8
 
 ???
 
-Lab 8 on Friday starts with a 15-minute individual check on two samples, then practises gains and today's ANOVA in a spreadsheet. Chapter 12's Mastery and Problem Set are due Sunday, with Chapter 11's.
+Lab 8 on Friday starts with a 15-minute individual check on two samples, then practises gains and today's ANOVA in a spreadsheet. Chapter 12's Problem Set is due Sunday, with Chapter 11's.
 
 ---
 

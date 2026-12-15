@@ -649,7 +649,7 @@ Quiz, as midterm review. Bring a calculator and your questions
 The midterm, in class. Bring a calculator and your notes
 ]
 
-.box-3.small[Sunday, February 14 at 6 PM: Mastery and Problem Set for Chapter 9]
+.box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9]
 
 ```{css, echo=FALSE}
 /* This chunk sits at the end because any output before the first slide's

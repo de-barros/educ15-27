@@ -875,7 +875,7 @@ Read Chapter 6
 Bring a calculator and a laptop. It includes a 15-minute individual check
 ]
 
-.box-3.small[Mastery and Problem Set for Chapter 5 are due Sunday at 6 PM]
+.box-3.small[The Problem Set for Chapter 5 is due Sunday at 6 PM]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */

@@ -64,7 +64,7 @@ In this course, you will be expected to
 - come to our lectures on Tuesdays and Thursdays,
 - attend your own lab every Friday,
 - do the readings before class,
-- complete the Mastery Training and Problem Sets in MindTap,
+- complete the Problem Sets in MindTap,
 - take two short checks and three quizzes in the Friday labs,
 - take two in-person exams, and
 - complete the course evaluation.
@@ -96,7 +96,7 @@ The course follows the same routine every week.
 - **Before class**: Do the reading for the topic.
 - **Tuesday and Thursday**: Lecture, 12:30–1:50 PM in EDUC 2009. Each class runs about 20 minutes of talk, then a few minutes where you do something (predict, try, or play), three times over. None of it is scored.
 - **Friday**: Lab with {{< var assistant.name_no_title >}}, at 12:00 PM (Lab A1, EDUC 2009) or 1:00 PM (Lab A2, EDUC 2001): your questions, the week's key ideas again, and practice. Go to the lab you're enrolled in.
-- **Sunday, 6 PM**: The week's Mastery Training and Problem Set are due in MindTap, with an automatic one-day extension (see [Late assignments](#late-assignments)).
+- **Sunday, 6 PM**: The week's Problem Set is due in MindTap, with an automatic one-day extension (see [Late assignments](#late-assignments)).
 
 You can find every class, lab, and due date on the [schedule page](/schedule.qmd).
 
@@ -116,7 +116,7 @@ This website holds the syllabus, the schedule, a page for each topic with its sl
 
 Our Canvas page is [here]({{< var course.canvas >}}). We use Canvas for
 
-1. **MindTap**: the ebook, Mastery Training, and Problem Sets all open through Canvas.
+1. **MindTap**: the ebook and the Problem Sets open through Canvas.
 2. **Grades**: I post your grades on Canvas.
 3. **Solutions and slides**: solutions to the lab problems, and my slides as HTML (accessible version) and PDF (for printing).
 
@@ -154,13 +154,11 @@ In an individual check, you work on your own for the first 15 minutes of the lab
 
 Each lab is worth 3 points, quiz days included. In a regular lab, you earn them by being there and handing in a real attempt at the sentence, which doesn't have to be correct. On a quiz day, you earn them by being there, and the quiz is scored on top of that (see [Quizzes](#quizzes)). I'll count your best seven of the ten labs.
 
-### Mastery Training and Problem Sets
+### Problem Sets
 
-You'll complete two types of homework in MindTap, for Chapters 5 to 12 and 14. Both are due on Sundays at 6 PM, with an automatic one-day extension (see [Late assignments](#late-assignments)). There are nine of each, worth 5 points each, and I'll count your best eight of each type. Chapters 1 to 4 have the same two activities as ungraded practice, open all quarter.
+You'll complete a Problem Set in MindTap for each of Chapters 5 to 12 and 14. Each is due on a Sunday at 6 PM, with an automatic one-day extension (see [Late assignments](#late-assignments)). There are nine, worth 10 points each, and I'll count your best eight. Chapters 1 to 4 have Problem Sets too, as ungraded practice, open all quarter.
 
-The **Mastery Training** helps you become familiar with the important terms and ideas in each chapter. You have unlimited attempts.
-
-The **Problem Sets** strengthen your knowledge of the concepts and procedures covered in each chapter. You have three attempts, and I keep your highest score. A score of at least 75% earns full credit (5 points), and a score below 75% earns no credit.
+The **Problem Sets** strengthen your knowledge of the concepts and procedures covered in each chapter. You have three attempts, and I keep your highest score. A score of at least 75% earns full credit (10 points), and a score below 75% earns no credit.
 
 MindTap is your practice. The Friday labs connect it to the lectures, and their by-hand problems are what look most like the exams.
 
@@ -193,8 +191,7 @@ Here is how each part of the course contributes to your overall grade.
 |:------------------|-------:|:-------------------------------------------|
 | Quizzes           |     40 | Best 4 of 5 Friday events, 10 points each  |
 | Labs              |     21 | Best 7 of 10 labs, 3 points each           |
-| Mastery Training  |     40 | Best 8 of 9, 5 points each                 |
-| Problem Sets      |     40 | Best 8 of 9, 5 points each                 |
+| Problem Sets      |     80 | Best 8 of 9, 10 points each                |
 | Midterm exam      |    100 | In person                                  |
 | Final exam        |    100 | In person, cumulative                      |
 | Course evaluation |      9 | For completing it                          |
@@ -205,7 +202,7 @@ You earn 261 of the 350 points in person: in the Friday labs and on the exams. A
 :::{.callout-note}
 ## Grace policy
 
-When calculating your grade, I drop your lowest quiz, your three lowest labs, your lowest Mastery Training, and your lowest Problem Set. Thus, if you have an emergency that forces you to miss a lab or a deadline, your grade will not be affected. The exams cannot be dropped.
+When calculating your grade, I drop your lowest quiz, your three lowest labs, and your lowest Problem Set. Thus, if you have an emergency that forces you to miss a lab or a deadline, your grade will not be affected. The exams cannot be dropped.
 
 :::
 
@@ -226,7 +223,7 @@ You can find a detailed class calendar on the [schedule page](/schedule.qmd). He
 | Lab 8: individual check    | Fri, Feb 26                           |
 | Lab 10: quiz               | Fri, Mar 12                           |
 | Final exam                 | Finals week, date to come from the Registrar |
-| Mastery Training and Problem Sets | Sundays at 6 PM: Jan 17 (Ch. 5), Jan 24 (Ch. 6), Jan 31 (Ch. 7), Feb 07 (Ch. 8), Feb 14 (Ch. 9), Feb 21 (Ch. 10), Feb 28 (Chs. 11 and 12), Mar 07 (Ch. 14) |
+| Problem Sets               | Sundays at 6 PM: Jan 17 (Ch. 5), Jan 24 (Ch. 6), Jan 31 (Ch. 7), Feb 07 (Ch. 8), Feb 14 (Ch. 9), Feb 21 (Ch. 10), Feb 28 (Chs. 11 and 12), Mar 07 (Ch. 14) |
 
 All times are in Pacific time.
 
@@ -268,7 +265,7 @@ You should budget enough time to submit all assignments well ahead of each deadl
 
 No questions asked.
 
-I suggest using the extension cautiously, though, just in case something happens, you get sick, or any other issue arises that keeps you from submitting your homework on time. Late assignments past the extension will not be accepted, regardless of how late they are. On top of the extension, I disregard your lowest Mastery Training and your lowest Problem Set.
+I suggest using the extension cautiously, though, just in case something happens, you get sick, or any other issue arises that keeps you from submitting your homework on time. Late assignments past the extension will not be accepted, regardless of how late they are. On top of the extension, I disregard your lowest Problem Set.
 
 ### Academic honesty
 

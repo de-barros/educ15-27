@@ -863,7 +863,7 @@ class: title title-8
 
 .box-inv-8.medium.sp-after-half[Friday, February 19: Lab 7, two samples. Bring a calculator and a laptop]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 21 at 6 PM: Mastery and Problem Set for Chapter 10]
+.box-inv-8.medium.sp-after-half[Sunday, February 21 at 6 PM: Problem Set for Chapter 10]
 
 .box-8.medium[Read Chapter 11 for Tuesday. What if the same people take the test twice?]
 

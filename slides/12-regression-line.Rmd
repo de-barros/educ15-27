@@ -1045,7 +1045,7 @@ Correlation and regression. Bring a calculator and a laptop
 .pull-right[
 .box-6.small[Sunday, March 7, 6 PM]
 
-Mastery and Problem Set for Chapter 14 are due
+The Problem Set for Chapter 14 is due
 ]
 
 .box-3.small[For Tuesday, March 9: read the rest of section 14-6, for Topic 13]
