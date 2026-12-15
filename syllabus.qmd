@@ -167,7 +167,7 @@ MindTap is your practice. The Friday labs connect it to the lectures, and their 
 There are two in-person exams, each worth 100 points.
 
 - The **midterm exam** takes place in class on Tuesday, February 16 (Week 7). It covers Chapters 1 to 9 and takes 80 minutes. We review in class on Thursday, February 11, and in Lab 6 on Friday, February 12.
-- The **final exam** is cumulative. It takes place during finals week, on the date the Registrar sets.
+- The **final exam** is cumulative. It takes place during finals week, on Friday, March 19, from 10:30 AM to 12:30 PM.
 
 Both exams are free response and built on the data we use in class. They test your intuition as well as your calculations: for example, whether a number is a parameter or an estimate.
 
@@ -222,7 +222,7 @@ You can find a detailed class calendar on the [schedule page](/schedule.qmd). He
 | Midterm exam               | Tue, Feb 16, in class                 |
 | Lab 8: individual check    | Fri, Feb 26                           |
 | Lab 10: quiz               | Fri, Mar 12                           |
-| Final exam                 | Finals week, date to come from the Registrar |
+| Final exam                 | Fri, Mar 19, 10:30 AM to 12:30 PM     |
 | Problem Sets               | Sundays at 6 PM: Jan 17 (Ch. 5), Jan 24 (Ch. 6), Jan 31 (Ch. 7), Feb 07 (Ch. 8), Feb 14 (Ch. 9), Feb 21 (Ch. 10), Feb 28 (Chs. 11 and 12), Mar 07 (Ch. 14) |
 
 All times are in Pacific time.

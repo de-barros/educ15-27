@@ -1174,7 +1174,7 @@ Regression: groups and interactions. Read section 13-1
 Quiz: final review. Bring a calculator and your questions
 ]
 
-.box-3.small[Finals week, March 13 to 19: the final exam. Date to come]
+.box-3.small[Friday, March 19: the final exam, 10:30 AM to 12:30 PM]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */
