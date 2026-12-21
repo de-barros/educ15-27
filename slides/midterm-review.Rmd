@@ -164,7 +164,7 @@ tribble(
 
 ???
 
-General format only. No exam content in this deck, since it's public. The practice uses Mindspark students the exam won't use.
+General format only. No exam content in this deck, since it's public.
 
 ---
 

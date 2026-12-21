@@ -169,7 +169,7 @@ There are two in-person exams, each worth 100 points.
 - The **midterm exam** takes place in class on Tuesday, February 16 (Week 7). It covers Chapters 1 to 9 and takes 80 minutes. We review in class on Thursday, February 11, and in Lab 6 on Friday, February 12.
 - The **final exam** is cumulative. It takes place during finals week, on Friday, March 19, from 10:30 AM to 12:30 PM.
 
-Both exams are free response and built on the data we use in class. They test your intuition as well as your calculations: for example, whether a number is a parameter or an estimate.
+Both exams are free response. They test your intuition as well as your calculations: for example, whether a number is a parameter or an estimate.
 
 The exams are open book: you can bring any print materials you like, including your own notes and cheat sheets. You must not use any electronic devices, except a calculator (and anything permitted by an accommodation you may have). We also attach the z, t, and F tables and a formula sheet to each exam.
 
