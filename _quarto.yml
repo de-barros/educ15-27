@@ -50,7 +50,7 @@ website:
       - text: "Resources"
         file: resource/index.qmd
       - text: "{{< iconify simple-icons canvas >}}<span class='visually-hidden'>Canvas</span>"
-        href: "https://canvas.eee.uci.edu/"
+        href: "https://canvas.eee.uci.edu/courses/88651"
         aria-label: Canvas
 
   sidebar:
