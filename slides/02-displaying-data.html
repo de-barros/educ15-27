@@ -4,7 +4,7 @@
     <title>Displaying data</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-11-05" />
+    <meta name="date" content="2026-12-28" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -343,6 +343,10 @@ class: title title-8 poll-slide
 
 # Predict it: The most common score
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/4hSHhqPoJhgtu5m9tm6dv" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -367,8 +371,6 @@ You just saw all 619 scores. The test has 35 points. Which score do you think ca
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -1080,6 +1082,25 @@ strong.peak {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1089,6 +1110,10 @@ strong.peak {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

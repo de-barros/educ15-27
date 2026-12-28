@@ -4,7 +4,7 @@
     <title>ANOVA</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4946,6 +4946,10 @@ class: title title-8 poll-slide
 
 # Predict it: No real differences
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/iPtHrTZHZOuVxWn2AH8Nx" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -4972,8 +4976,6 @@ All three population means are the same, so H₀ is true. Draw three samples, co
 About 6 minutes, with the next two slides. Vote, turn to a neighbor, vote again, then show the answer.
 
 A is the common answer: no differences, so zero. But sample means always differ a little.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -5725,7 +5727,7 @@ class: title title-8
 
 A close call: 2.43 against 2.40. Tukey's test is the other common choice, and software runs it. Its p already carries its adjustment, so it's compared with 0.05. The p of 0.015 is just under 0.0167. Maintaining H₀ for the other pairs doesn't show they're equal. Govindpuri has only 82 students.
 
-Post hoc tests can disagree on a close call. The 2024 deck used Scheffé's test on this pair, and it maintained H₀, with F = 2.95 against 3.01. Scheffé's is more cautious than Bonferroni's or Tukey's.
+Post hoc tests can disagree on a close call. Scheffé's test on this pair maintains H₀, with F = 2.95 against 3.01. It's more cautious than Bonferroni's or Tukey's.
 
 ---
 
@@ -5928,6 +5930,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -5953,6 +5974,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

@@ -4,7 +4,7 @@
     <title>Regression: the line</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4847,8 +4847,6 @@ Topic 7 used β for the chance of a Type 2 error. That's a different β, and the
 
 Both numbers are in points. b compares students: among students who are one point apart at baseline, the one ahead tends to be 0.76 points ahead at endline. It doesn't say what would happen to one student who gained a point. We're still in the prediction column.
 
-The numbers on this slide match 2024: 8.87 and 0.76.
-
 ---
 
 # It predicts an average, not a student
@@ -4996,7 +4994,7 @@ Deviations from the mean add up to zero, and that's why variance squares them. T
 
 **Point to the readout:** r is 0.30, and the sum of squared residuals is 2,252. Each pink square is one student's squared miss.
 
-**Drag a point with a big square toward the line.** Its square shrinks, and the total falls. Then drag it away and watch the square grow, and the line chase it. A vertical line is a residual, and the springs picture from 2024 fits here: each dot pulls on the line, and far dots pull hardest.
+**Drag a point with a big square toward the line.** Its square shrinks, and the total falls. Then drag it away and watch the square grow, and the line chase it. A vertical line is a residual, and the springs picture fits here: each dot pulls on the line, and far dots pull hardest.
 
 The tool always shows the best line for the dots, so students can't move the line itself. The next slide and the plot after it do that job.
 
@@ -5090,6 +5088,10 @@ class: title title-8 poll-slide
 
 # Predict it: Which line wins?
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/mNmEjjAXKzAr30CZtHNmc" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -5114,8 +5116,6 @@ Line A misses four students by 0, 0, 0 and 8 points. Line B misses them by 2, 2,
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -5186,7 +5186,7 @@ a = M_Y - b M_X = 22.5 - 2.25 \times 10.5 = −1.125
 
 These formulas give the bottom of the curve we just saw. Students need to use them, not derive them.
 
-The 2024 slides wrote "beta = 2.25" here. It's an estimate, so it's b.
+2.25 is an estimate, so it's b, and not β.
 
 In Lab 9, a spreadsheet's `SLOPE` and `INTERCEPT` do this for all 539 students.
 
@@ -5202,7 +5202,7 @@ In Lab 9, a spreadsheet's `SLOPE` and `INTERCEPT` do this for all 539 students.
 
 ???
 
-This matches the line from 2024, so students now know where it came from. The same is true for all 539 students: 8.87 + 0.76 × 11.06 is about 17.32, the mean of Y.
+Now students know where the line comes from. The same is true for all 539 students: 8.87 + 0.76 × 11.06 is about 17.32, the mean of Y.
 
 ---
 
@@ -5585,6 +5585,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -5594,6 +5613,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

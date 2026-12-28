@@ -45,7 +45,7 @@ Run commands from the project root. Outside RStudio, set `RSTUDIO_PANDOC="C:/Pro
 - **Math in markdown:** display math containing `}_` goes in raw HTML, `<div class="math-display">\[...\]</div>`, because remark reads `_..._` as emphasis. Inline `$..$` inside a one-line `.box[...]` doesn't render: use the multi-line box form or Unicode. Raw HTML needs `\(..\)` delimiters.
 - **Friday quizzes:** public wording says "Quiz" for Labs 3, 6 and 10, and "15-minute individual check" for Labs 2 and 8. Don't name a format, teams or a game, because the plan may change with enrollment. Speaker notes count as public too. The ungraded clue rounds in lecture can stay.
 - **Speaker notes** go after `???` on a slide.
-- **Live polls** use the `.poll-slide` and `.poll-answer` pattern in `06-01.Rmd`, which keeps answers out of the printed PDF. Poll Everywhere has two ids per poll; the button uses the presenter id. Students respond at PollEv.com/adb.
+- **Live polls** use the `.poll-slide` and `.poll-answer` pattern in `06-01.Rmd`, which keeps answers out of the printed PDF. Poll Everywhere has two ids per poll; the button uses the presenter id, which shows signed-out visitors nothing. The 18 polls are in the "EDUC 15 - 2027" folder. A new poll defaults to registered participants only, so set it to "Everyone" and "Completely anonymous", and leave it inactive: students see a poll only once Andy activates it in class. Poll titles don't render LaTeX or σ̂, so use words. If a poll slide's text or numbers change, change the poll too. Students respond at PollEv.com/adb.
 - **After editing a deck, check every slide, the title slide included.** Rendering without an error doesn't mean the slide looks right.
 
 ## The simulator

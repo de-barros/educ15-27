@@ -4,7 +4,7 @@
     <title>Introduction to the t-test</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -406,6 +406,10 @@ class: title title-8 poll-slide
 
 # Predict it: Does swapping in σ̂ matter?
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/2hmH9tnx8f6zSuEDrGxwt" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -432,8 +436,6 @@ Treat our 619 students as a population. Draw samples of 5, and use σ̂ in place
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -538,7 +540,7 @@ Drag n up, press +500, and watch the cutoffs come back toward 1.96.
 
 ???
 
-Why df and not n? It's n − 1, the number we divided by to get σ̂. The more df, the better σ̂ is, and the closer t gets to z. These curves replace the rpsychologist screenshots from 2024.
+Why df and not n? It's n − 1, the number we divided by to get σ̂. The more df, the better σ̂ is, and the closer t gets to z.
 
 ---
 
@@ -654,7 +656,7 @@ The test also assumes independent observations and a roughly normal population. 
 
 ???
 
-Andy's example from 2024. Go down one column, then the other. The steps are the same, and only the numbers in steps 2 and 3 change.
+Go down one column, then the other. The steps are the same, and only the numbers in steps 2 and 3 change.
 
 ---
 
@@ -813,6 +815,10 @@ class: title title-8 poll-slide
 
 # Predict it: Four times the people
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/ZWO3EV5xaT3flMCyJYYpG" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -837,8 +843,6 @@ Our example has n = 25, M = 106 and σ̂ = 16, so t = 1.875 and g = 0.375. Now k
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -954,7 +958,7 @@ class: title title-7
 
 ???
 
-The poll is the made-up one from Topic 6. This replaces 2024's election screenshots. Topic 6 started from μ and asked where means land. Now we don't know μ, so we start from what we have, M, and go out from there.
+The poll is the made-up one from Topic 6. Topic 6 started from μ and asked where means land. Now we don't know μ, so we start from what we have, M, and go out from there.
 
 ---
 
@@ -1406,7 +1410,7 @@ class: title title-8
 
 ???
 
-General format only. No exam content in this deck, since it's public.
+Take questions about the format here. Thursday's class is the review.
 
 ---
 
@@ -1523,6 +1527,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1533,6 +1556,10 @@ table.deck-table td {
 /* The printed PDF keeps the question and drops the answer slide. A slide that
    waits for a live button press would print empty, so it goes too */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer),
   .remark-slide-container:has(.press-slide) {
     display: none !important;

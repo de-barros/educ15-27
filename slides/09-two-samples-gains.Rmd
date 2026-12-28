@@ -360,6 +360,10 @@ class: title title-8 poll-slide
 
 # Predict it: How far does a gap fall?
 
+.poll-bar[
+<a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/1DAOomyFCxId5kJQJGwF8" target="pollev">Open poll in Poll Everywhere ↗</a>
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -384,8 +388,6 @@ H₀ is true, with σ = `r sim_sd` and n = `r sim_n` in each group. One group's 
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -702,7 +704,7 @@ tribble(
 
 ???
 
-In 2024's deck, df appeared as 573 on two slides. It's `r end$df`. Sums of squares like these come from a spreadsheet, with the computational formula from Topic 3. Lab 7 does this on the full data.
+The df here is `r end$df`. Sums of squares like these come from a spreadsheet, with the computational formula from Topic 3. Lab 7 does this on the full data.
 
 ---
 
@@ -1308,6 +1310,10 @@ class: title title-8 poll-slide
 
 # Predict it: Students with no program
 
+.poll-bar[
+<a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/wOdZlOZVSYaYRSC1aRjcP" target="pollev">Open poll in Poll Everywhere ↗</a>
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -1334,8 +1340,6 @@ Control students lost the lottery, and had no Mindspark during those 4.5 months.
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -1705,6 +1709,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1715,6 +1738,10 @@ table.deck-table td {
 /* The printed PDF keeps the question and drops the answer slide. A slide that
    waits for a live button press would print empty, so it goes too */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer),
   .remark-slide-container:has(.press-slide) {
     display: none !important;

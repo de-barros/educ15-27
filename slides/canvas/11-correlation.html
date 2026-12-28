@@ -4,7 +4,7 @@
     <title>Correlation</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4777,7 +4777,7 @@ class: title title-1
 
 ???
 
-Our question from 2024: does a student's baseline score predict their endline score? Every student has two scores, so every student is one dot.
+Our question: does a student's baseline score predict their endline score? Every student has two scores, so every student is one dot.
 
 Ask: what do you see? Students who start higher tend to end higher, but there's a lot of scatter. We aren't saying anything about what causes what yet.
 
@@ -4863,7 +4863,7 @@ Press Play. It starts paused, so the printed PDF shows the dinosaur.
 
 ???
 
-This replaces the book's figure from 2024, using our own data. The relationship didn't go away. We just looked where X barely varies.
+These are our own data. The relationship didn't go away. We just looked where X barely varies.
 
 It happens whenever a study selects people on X. Among students admitted to a selective school, entrance scores predict grades less well than they do across all applicants.
 
@@ -4873,6 +4873,10 @@ layout: false
 class: title title-8 poll-slide
 
 # Predict it: One point, far from the rest
+
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/DQFte2WRJeXlRVHOWs2sj" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
 
 .poll-respond[Respond at **PollEv.com/adb**]
 
@@ -4898,8 +4902,6 @@ A scatter plot has 12 points and r = 0.60. We add one new point: far to the righ
 ???
 
 About 6 minutes for this slide and the next four. Vote, turn to a neighbor, vote again, then watch it live.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -5084,7 +5086,7 @@ class: title title-6
 
 ???
 
-The 2024 hand example. These are the 25th to 32nd of the students with both scores. There's nothing special about them, and we'll see that their r isn't the same as everyone's.
+These are the 25th to 32nd of the students with both scores. There's nothing special about them, and we'll see that their r isn't the same as everyone's.
 
 Lab 9 on March 5 does this with `CORREL` on all 539.
 
@@ -5526,7 +5528,7 @@ t = \frac{r - \rho}{\hat{\sigma}_r}
 
 What we saw, over what chance alone would give: it's the same fraction as every t so far. The bottom shrinks with n. It also shrinks as r grows, because a tight cloud pins r down.
 
-The 2024 deck showed 3.51, because it rounded r to 0.82 first. With r² = 0.675, it's 3.53. Keep three decimals in r when computing.
+With r² = 0.675, t is 3.53. Rounding r to 0.82 first gives 3.51, so keep three decimals in r when computing.
 
 ---
 
@@ -5625,7 +5627,7 @@ Tuition: X is 1 if the family pays for any extra lessons. Stronger students may 
 
 The lottery: X is 1 for a Mindspark spot, and nobody could choose it. Before the program, the same lottery had no detectable link to math: r = −0.05, t(537) = −1.17.
 
-Watch for the trick of hinting at a cause in the discussion section, then retreating to "it's only a correlation" when someone objects. This is the "motte and bailey" from 2024.
+Watch for the trick of hinting at a cause in the discussion section, then retreating to "it's only a correlation" when someone objects. This is known as the "motte and bailey".
 
 ---
 
@@ -5976,6 +5978,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -5985,6 +6006,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

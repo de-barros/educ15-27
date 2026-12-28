@@ -4,7 +4,7 @@
     <title>Probability</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -552,6 +552,10 @@ class: title title-8 poll-slide
 
 # Predict it: Halfway out
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/U2KS2lAu8CldLYyS7DmmE" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -576,8 +580,6 @@ You know that p(z &gt; 1) = 0.1587 and p(z &gt; 2) = 0.0228. Now pick the spot h
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer. C is what you get by splitting the 1-to-2 section in half. Sketching the curve shows why that's a little too much.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -1042,6 +1044,10 @@ class: title title-8 poll-slide
 
 # Play it: For 300
 
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/Ci3LQWvDFPQA1fq0q7b0g" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -1067,7 +1073,7 @@ Mindspark's curve has μ = 11.12 and σ = 3.90. Treating it as normal, this scor
 
 ???
 
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
+Vote, then show the answer.
 
 ---
 
@@ -1249,6 +1255,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1297,6 +1322,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

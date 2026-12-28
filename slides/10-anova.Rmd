@@ -482,6 +482,10 @@ class: title title-8 poll-slide
 
 # Predict it: No real differences
 
+.poll-bar[
+<a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/iPtHrTZHZOuVxWn2AH8Nx" target="pollev">Open poll in Poll Everywhere ↗</a>
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -508,8 +512,6 @@ All three population means are the same, so H₀ is true. Draw three samples, co
 About 6 minutes, with the next two slides. Vote, turn to a neighbor, vote again, then show the answer.
 
 A is the common answer: no differences, so zero. But sample means always differ a little.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -1042,7 +1044,7 @@ tribble(
 
 A close call: `r fmt(pair_ct$t)` against `r fmt(crit_adj)`. Tukey's test is the other common choice, and software runs it. Its p already carries its adjustment, so it's compared with 0.05. The p of `r fmt(pair_ct$p, 3)` is just under `r fmt(alpha_adj, 4)`. Maintaining H₀ for the other pairs doesn't show they're equal. Govindpuri has only `r gov$n` students.
 
-Post hoc tests can disagree on a close call. The 2024 deck used Scheffé's test on this pair, and it maintained H₀, with F = `r fmt(scheffe_f)` against `r fmt(base$crit)`. Scheffé's is more cautious than Bonferroni's or Tukey's.
+Post hoc tests can disagree on a close call. Scheffé's test on this pair maintains H₀, with F = `r fmt(scheffe_f)` against `r fmt(base$crit)`. It's more cautious than Bonferroni's or Tukey's.
 
 ---
 
@@ -1209,6 +1211,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1234,6 +1255,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

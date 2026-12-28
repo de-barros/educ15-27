@@ -4,7 +4,7 @@
     <title>Regression: groups and interactions</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-15" />
+    <meta name="date" content="2026-12-28" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -5152,7 +5152,7 @@ Do we have to pay extra for this culinary synergy?
 
 ???
 
-A menu, from the 2024 lecture. Take a minute with it: what's the chili effect? The cheese effect? The chili and cheese effect? Do we pay extra for this synergy?
+Take a minute with it: what's the chili effect? The cheese effect? The chili and cheese effect? Do we pay extra for this synergy?
 
 So the whole is exactly the sum of its parts. The effect of chili doesn't depend on whether you ordered cheese.
 
@@ -5282,7 +5282,7 @@ This answers the show of hands, with the same four steps as any slope. H₀ is �
 
 A common mistake: "It's significant for one group and not the other, so the effect differs." Test the interaction itself. Here both groups clear the bar on their own: boys alone, t = 3.65; girls alone, t = 4.18.
 
-These t's answer slightly different questions from a two-factor ANOVA's, whose main effects are averages across groups. The interaction test is the same: −0.97² = 0.94, the F from 2024. Problem 5 in the handout works through a full interaction test, on grade.
+These t's answer slightly different questions from a two-factor ANOVA's, whose main effects are averages across groups. The interaction test is the same: −0.97² = 0.94, which is F. Problem 5 in the handout works through a full interaction test, on grade.
 
 With no sign of an interaction, we go back to one effect for everyone: 2.69.
 
@@ -5318,7 +5318,7 @@ This is Tuesday's first way to narrow the pile: tight dots. Students differ for 
 
 We can't change the students. But if we can explain some of those differences with another predictor, they stop counting as misses.
 
-The 2024 slide said this lowers the chance of a Type 1 error. That's set by α. Less spread lowers the Type 2 error rate.
+The chance of a Type 1 error doesn't change: that's set by α. Less spread lowers the chance of a Type 2 error.
 
 ---
 
@@ -5326,6 +5326,10 @@ layout: false
 class: title title-8 poll-slide
 
 # Predict it: Which one sharpens the test?
+
+.poll-bar[
+&lt;a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/D7UeKNHzDaHRpejq7zo2E" target="pollev"&gt;Open poll in Poll Everywhere ↗&lt;/a&gt;
+]
 
 .poll-respond[Respond at **PollEv.com/adb**]
 
@@ -5355,8 +5359,6 @@ With only treat in the model, the gap's standard error is 0.501. We add one more
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
 
 D is tempting and half right. The lottery protects the estimate from bias, so we don't need another predictor to get a fair answer. A predictor can still make that answer more precise.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -5454,7 +5456,7 @@ Topic 9 promised a third way to use baseline, and here it is. The endline gap ig
 
 Check the arithmetic: 2.69 + 0.78 × 0.40 = 3.00, and 2.69 + 1 × 0.40 = 3.09. The baseline gap isn't significant (p = 0.242), and all three estimates are fair.
 
-Adding gender moves F for treat from 28.85 to 29.00, which is the "very similar" result from 2024.
+Adding gender moves F for treat from 28.85 to 29.00, which is very similar.
 
 Researchers can build this in. The lottery here ran within strata of similar students, the same idea as a covariate, but done at the design stage. The data has a `strata` column.
 
@@ -5918,6 +5920,25 @@ table.deck-table td {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -5965,6 +5986,10 @@ table.deck-table td {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }

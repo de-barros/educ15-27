@@ -164,7 +164,7 @@ tribble(
 
 ???
 
-General format only. No exam content in this deck, since it's public.
+Take questions about the format before the practice starts.
 
 ---
 

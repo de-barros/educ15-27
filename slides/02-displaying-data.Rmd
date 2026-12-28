@@ -360,6 +360,10 @@ class: title title-8 poll-slide
 
 # Predict it: The most common score
 
+.poll-bar[
+<a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/4hSHhqPoJhgtu5m9tm6dv" target="pollev">Open poll in Poll Everywhere ↗</a>
+]
+
 .poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
@@ -384,8 +388,6 @@ You just saw all `r n_all` scores. The test has 35 points. Which score do you th
 ???
 
 About 6 minutes. Vote, turn to a neighbor, vote again, then show the answer.
-
-Andy: create this poll in Poll Everywhere, then add the `.poll-bar` button from EDUC 265's 06-01 with its presenter id.
 
 ---
 
@@ -1056,6 +1058,25 @@ strong.peak {
   opacity: 0.6;
 }
 
+.poll-bar {
+  display: flex;
+  justify-content: center;
+  margin-top: -0.4em;
+  font-size: 0.6em;
+}
+
+.poll-btn {
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover {
+  background-color: #005C99;
+}
+
 .poll-respond {
   display: block;
   font-size: 0.5em;
@@ -1065,6 +1086,10 @@ strong.peak {
 
 /* The printed PDF keeps the question and drops the answer slide */
 @media print {
+  .poll-bar {
+    visibility: hidden;
+  }
+
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }
