@@ -6,6 +6,8 @@ project:
     - "!canvas-only/"
     - "!README.qmd"
   resources:
+    # Google Search Console checks this file: keep it at the site root
+    - "googleab091a29484d95d4.html"
     - "files/"
     - "simulator/*.html"
     - "simulator/*.js"
