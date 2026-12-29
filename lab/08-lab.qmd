@@ -46,7 +46,7 @@ In the `groups` sheet, rows 2, 3 and 6 are filled in. Type rows 4 and 5 in colum
 | D3 | MS within | `=B3/C3` |
 | E2 | F | `=D2/D3` |
 | F2 | p | `=F.DIST.RT(E2, C2, C3)` |
-| B5 | η̂² | `=B2/B4` |
+| B5 | $\hat{\eta}^2$ | `=B2/B4` |
 
 a. At which center did the Mindspark students gain the most, on average?
 b. Check: do SS between and SS within add up to the total SS?

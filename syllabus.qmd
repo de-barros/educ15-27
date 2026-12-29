@@ -160,7 +160,7 @@ You'll complete a Problem Set in MindTap for each of Chapters 5 to 12 and 14. Ea
 
 The **Problem Sets** strengthen your knowledge of the concepts and procedures covered in each chapter. You have three attempts, and I keep your highest score. A score of at least 75% earns full credit (10 points), and a score below 75% earns no credit.
 
-MindTap is your practice. The Friday labs connect it to the lectures, and their by-hand problems are what look most like the exams.
+MindTap is your practice. It uses the book's symbols, so keep the [symbols page](/resource/symbols.qmd) open next to it. The Friday labs connect it to the lectures, and their by-hand problems are what look most like the exams.
 
 ### Exams
 

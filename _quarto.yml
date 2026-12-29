@@ -138,6 +138,8 @@ website:
               file: resource/simulator-intervals.qmd
             - text: "Correlation and regression"
               file: resource/simulator-correlation.qmd
+        - text: "Symbols"
+          file: resource/symbols.qmd
         - text: "Data"
           file: resource/data.qmd
         - text: "Regression handout"

@@ -1,0 +1,65 @@
+---
+title: "Symbols: our slides and the book"
+description: "Our symbols next to the ones in the book and MindTap."
+---
+
+In class, we put a hat on an estimate: σ̂ is our estimate of σ. The book and MindTap write that same number as s. Only the symbol changes. The formulas and the answers are the same, so keep this page next to you when you do the Problem Sets.
+
+::: {.callout-tip}
+## One rule covers most of it
+
+Where the book or MindTap writes **s**, read **σ̂**. So s² is σ̂², and s<sub>M</sub> is σ̂<sub>M</sub>. Both are based on SS / (n − 1).
+:::
+
+Most other symbols are the same in both: μ, σ, σ<sub>M</sub>, M, SS, n, df, z, t, F, r, ρ, and the line's a and b.
+
+## The same test, written both ways
+
+Five made-up scores: 4, 6, 7, 8 and 10. We test H₀: μ = 5. The mean is M = 7, and SS = 20.
+
+| Step | Our slides | The book and MindTap |
+|:-------------|:---------------------|:---------------------|
+| Estimate the variance | $\hat{\sigma}^2 = SS / (n - 1) = 20 / 4 = 5$ | $s^2 = SS / (n - 1) = 20 / 4 = 5$ |
+| Estimate the SD | $\hat{\sigma} = \sqrt{5} = 2.24$ | $s = \sqrt{5} = 2.24$ |
+| Estimate the standard error | $\hat{\sigma}_M = \hat{\sigma} / \sqrt{n} = 2.24 / \sqrt{5} = 1.00$ | $s_M = s / \sqrt{n} = 2.24 / \sqrt{5} = 1.00$ |
+| Compute t, with df = 4 | $t = (M - \mu) / \hat{\sigma}_M = (7 - 5) / 1.00 = 2.00$ | $t = (M - \mu) / s_M = (7 - 5) / 1.00 = 2.00$ |
+
+The book also writes the standard error as $\sqrt{s^2 / n}$. That's the same number: $\sqrt{5 / 5} = 1.00$.
+
+## Estimates of spread
+
+| What it is | Our slides | The book and MindTap | Topic |
+|:---------------------------|:-------------|:-------------|:----|
+| Estimated population variance | $\hat{\sigma}^2$ | $s^2$ | 3 |
+| Estimated population SD | $\hat{\sigma}$ | $s$ | 3 |
+| Estimated standard error of M | $\hat{\sigma}_M$ | $s_M$ | 6, 8 |
+| Pooled variance of two samples | $\hat{\sigma}^2_p$ | $s^2_p$ | 9 |
+| Estimated standard error of a gap between two means | $\hat{\sigma}_{M_1 - M_2}$ | $s_{(M_1 - M_2)}$ | 9 |
+| Mean gain, and its estimated standard error | $M$ and $\hat{\sigma}_M$, from the gains | $M_D$ and $s_{M_D}$ | 9 |
+| Estimated standard error of r | $\hat{\sigma}_r$ | $s_r$ | 11 |
+| Estimated SDs of X and Y | $\hat{\sigma}_X$ and $\hat{\sigma}_Y$ | $s_X$ and $s_Y$ | 12 |
+
+## Effect sizes, ANOVA and regression
+
+| What it is | Our slides | The book and MindTap | Topic |
+|:--------------|:----------------------|:------------------|:------|
+| Effect size for a mean or a gap, estimated from a sample | $g$ | Estimated Cohen's $d$ | 7, 8, 9 |
+| Share of the variability between groups | $\hat{\eta}^2$ | $\eta^2$ | 10 |
+| SS between, in ANOVA | Add up n(M − overall mean)² | $\Sigma (T^2 / n) - G^2 / N$ | 10 |
+| The regression line | $\hat{Y} = a + bX$ | $\hat{Y} = bX + a$ | 12 |
+| The typical miss, √MS<sub>residual</sub> | Residual standard error | Standard error of estimate | 13 |
+
+**Watch out for β.** In Topic 7, β is the chance of a Type 2 error, in the book too. From Topic 13 on, our β is the true slope in the population. The book uses *beta* for a standardized slope.
+
+## Words
+
+| Our slides | The book and MindTap | Topic |
+|:---------------------|:---------------------|:----|
+| Estimate | Statistic | 1 |
+| Maintain H₀ | Fail to reject H₀ | 7 |
+| Type 1 and Type 2 errors | Type I and Type II errors | 7 |
+| Two samples | Independent measures | 9 |
+| Gains, with the same people twice | Repeated measures | 9 |
+| A gain | A difference score, D | 9 |
+
+The exams come with a formula sheet in both sets of symbols, and you can answer in either.

@@ -45,8 +45,8 @@ Open the workbook. In the `baseline` and `endline` sheets, column A holds the ma
 
 | Row | What | Formula |
 |---|---|---|
-| 10 | σ̂²<sub>p</sub> | `=(B8+B9)/(B2+B5-2)` |
-| 11 | σ̂<sub>M₁−M₂</sub> | `=SQRT(B10/B2+B10/B5)` |
+| 10 | $\hat{\sigma}^2_p$ | `=(B8+B9)/(B2+B5-2)` |
+| 11 | $\hat{\sigma}_{M_1 - M_2}$ | `=SQRT(B10/B2+B10/B5)` |
 | 12 | t | `=(B3-B6)/B11` |
 | 13 | df | `=B2+B5-2` |
 | 14 | p, two tails | `=T.DIST.2T(ABS(B12), B13)` |

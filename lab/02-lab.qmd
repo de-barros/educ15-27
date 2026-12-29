@@ -37,7 +37,7 @@ The workbook's `baseline` sheet holds all `r nrow(baseline)` students at baselin
 |---|---|---|
 | 2 | n | `=COUNT(baseline!B:B)` |
 | 3 | Mean M | `=AVERAGE(baseline!B:B)` |
-| 4 | σ̂, dividing SS by n − 1 | `=STDEV.S(baseline!B:B)` |
+| 4 | $\hat{\sigma}$, dividing SS by n − 1 | `=STDEV.S(baseline!B:B)` |
 | 5 | SD, dividing SS by n | `=STDEV.P(baseline!B:B)` |
 | 7 | `r student`'s z-score | `=(B6-B3)/B4` |
 

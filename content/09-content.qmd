@@ -15,12 +15,14 @@ By the end of this topic, you should be able to:
 
 - {{< fa book >}} Before session 1: Chapter 10. Skip Hartley's F-max test (in 10-3) and r² (in 10-4).
 - {{< fa book >}} Before session 2: Chapter 11. Skip r² (in 11-4).
+- {{< fa pencil >}} After session 2: do the Problem Set for Chapter 11 before Thursday's class, if you can. Chapter 12's is due the same Sunday, February 28, and it's easier after Lab 8 on Friday, which goes over ANOVA again.
 
 ::: {.callout-note}
 ## The book and our slides
 
-- **The book:** writes the pooled variance as s²_p. **Our slides:** write σ̂²_p.
+- **The book:** writes the pooled variance as s²<sub>p</sub>. **Our slides:** write σ̂²<sub>p</sub>.
 - **The book:** analyzes before-and-after gains in one group as evidence that a treatment worked. **Our slides:** without a control group, a gain also includes growth that would have happened anyway. Session 2 shows how much that matters for Mindspark.
+- [All our symbols next to the book's](/resource/symbols.qmd), for when you do the Problem Sets.
 :::
 
 ## Slides

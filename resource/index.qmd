@@ -7,5 +7,6 @@ title: "Resources"
     - [Power](simulator-power.qmd)
     - [Confidence intervals](simulator-intervals.qmd)
     - [Correlation and regression](simulator-correlation.qmd)
+- [Symbols](symbols.qmd): our symbols next to the ones in the book and MindTap.
 - [Data](data.qmd): download the Mindspark data used throughout the course.
 - [Regression handout](regression-handout.qmd): reading and practice for Topics 13 and 14.

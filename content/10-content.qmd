@@ -20,6 +20,7 @@ By the end of this topic, you should be able to:
 ## The book and our slides
 
 - **The book:** writes the effect size as η². **Our slides:** write η̂², because it's an estimate.
+- [All our symbols next to the book's](/resource/symbols.qmd), for when you do the Problem Sets.
 :::
 
 ## Slides
