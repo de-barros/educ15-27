@@ -29,7 +29,7 @@ d. Why does this test use t and the t table, rather than z and the unit normal t
 a. What's the power? Out of 100 studies like this one, about how many would reject H₀?
 b. Change one thing at a time, and set it back before the next. Predict first, then check: α = 0.10; a one-tailed test; n = 40; d = 0.60. Which change raised power the most?
 c. With d = 0.40, find the smallest n that gives 80% power. Check it with n = (2.80 / d)².
-d. Set d to 0. Why does the readout show no power now?
+d. Set d to 0, so H₀ is true. The readout now shows a dash for power, not 0%. Why? Out of 100 studies like this one, about how many would still reject H₀, and what do we call that mistake?
 
 ## 4. Your sentence (about 5 minutes)
 
