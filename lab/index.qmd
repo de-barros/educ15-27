@@ -28,7 +28,7 @@ A calculator, and a laptop if you can. You'll work in pairs, so one laptop per p
 Each lab's spreadsheet comes ready, with the data already in it. Download it from the lab's page.
 
 - **Excel:** open the file.
-- **Google Sheets:** go to [sheets.google.com](https://sheets.google.com), choose *File > Open*, then the *Upload* tab, and pick the file.
+- **Google Sheets:** go to [sheets.google.com](https://sheets.google.com), click the folder icon (*Open file picker*), then the *Upload* tab, and pick the file.
 
 We only use functions that work in both, such as `AVERAGE`, `STDEV.S` and `COUNTIFS`. The data are from the Mindspark study (Muralidharan, Singh, and Ganimian 2019). The [Data page](/resource/data.qmd) has all of them, with the codebook and the license.
 
