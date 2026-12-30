@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+/* Handwritten notes, as in the 2024 decks. The pink is 5.5:1 on white. Keep them
+   large, because handwriting is harder to read */
+.hand {
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  color: #c2247a;
+  font-size: 1.05em;
+  line-height: 0.95;
+}
+
+div.hand {
+  text-align: center;
+  transform: rotate(-2deg);
+  margin: 0.25em 0;
+}
+
+.hand a { color: inherit; }
+
+/* The people picture, with labels on top. See people_figure() in R/slide-look.R */
+.people {
+  position: relative;
+  width: 1000px;
+  height: 400px;
+  margin: 0.4em auto 0;
+}
+
+.people img {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 830px;
+}
+
+.people span {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  font-family: 'Caveat', cursive;
+  font-weight: 700;
+  font-size: 34px;
+  line-height: 0.9;
+  text-align: center;
+  color: #1f2933;
+}
+
+.people span.side {
+  transform: translateY(-50%);
+  text-align: left;
+  white-space: nowrap;
+}
+
+/* A larger mascot for "Where are we?" */
+.we-are-here {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  margin-top: 0.3em;
+}
+
+.we-are-here .hand {
+  white-space: nowrap;
+  font-size: 1.25em;
+  transform: rotate(-6deg);
+}
+
+.we-are-here img {
+  height: 160px;
+  min-width: 0;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.we-are-here.low img { height: 105px; }
+
+/* A big emoji beside or inside other content */
+.emoji {
+  font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif;
+  font-size: 1.6em;
+  line-height: 1;
+}
+
+.flag {
+  height: 1.05em;
+  vertical-align: -0.16em;
+  margin-right: 0.35em;
+}
+
+/* Tables take a light tint of their section's color. Dark text on every tint
+   stays above 10:1 */
+.remark-slide-content .deck-table th { background-color: #cddcf0; }
+.remark-slide-content.title-1 .deck-table th { background-color: #ffe3a3; border-bottom-color: #8f5f00; }
+.remark-slide-content.title-6 .deck-table th { background-color: #bfe3f3; border-bottom-color: #2d6f92; }
+.remark-slide-content.title-5 .deck-table th { background-color: #ffe9b0; border-bottom-color: #8a6100; }
+.remark-slide-content.title-7 .deck-table th { background-color: #f9dcc2; border-bottom-color: #a65d2e; }
+.remark-slide-content.title-2 .deck-table th { background-color: #c5e6f7; border-bottom-color: #2d6f92; }
+.remark-slide-content.title-3 .deck-table th { background-color: #fbcdc7; border-bottom-color: #a93e31; }
+.remark-slide-content .deck-table tr:nth-child(even) td { background-color: #f4f6f9; }
+
+/* Answer options: a colored badge for each letter. White on each is at least 4.6:1 */
+.options .option > strong:first-child,
+.options .option > p:first-child > strong:first-child {
+  display: inline-block;
+  min-width: 1.55em;
+  margin-right: 0.45em;
+  padding: 0.08em 0;
+  border-radius: 0.35em;
+  text-align: center;
+  color: #ffffff;
+  background-color: #0071bd;
+}
+
+.options .option:nth-child(2) > strong:first-child,
+.options .option:nth-child(2) > p:first-child > strong:first-child { background-color: #a8510a; }
+
+.options .option:nth-child(3) > strong:first-child,
+.options .option:nth-child(3) > p:first-child > strong:first-child { background-color: #1d7a37; }
+
+.options .option:nth-child(4) > strong:first-child,
+.options .option:nth-child(4) > p:first-child > strong:first-child { background-color: #7b2cbf; }
+
+/* Four steps as cards with arrows between them. See step_cards() */
+.cards {
+  display: flex;
+  gap: 46px;
+  margin: 0.7em 0 0.8em;
+}
+
+.card {
+  position: relative;
+  flex: 1 1 0;
+  padding: 0.55em 0.5em 0.6em;
+  border: 3px solid #d02424;
+  border-radius: 10px;
+  background-color: #fde3db;
+  text-align: center;
+  font-size: 0.74em;
+  line-height: 1.2;
+}
+
+.card strong { display: block; margin-bottom: 0.35em; }
+
+.card .value { display: block; margin-top: 0.4em; }
+
+.card:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -39px;
+  width: 0;
+  height: 0;
+  margin-top: -15px;
+  border-left: 26px solid #c2247a;
+  border-top: 15px solid transparent;
+  border-bottom: 15px solid transparent;
+}
+
+.card.red { border-color: #d02424; background-color: #fde3db; }
+.card.blue { border-color: #0078c8; background-color: #dff1fc; }
+.card.gold { border-color: #8f5f00; background-color: #fff0c9; }
+.card.green { border-color: #1d7a37; background-color: #def5e2; }
+.card.purple { border-color: #7b2cbf; background-color: #f1e6fa; }
+
+/* Five cards in a row need smaller type */
+.cards:has(.card:nth-child(5)) .card { font-size: 0.56em; }
+
+/* The two-by-two of decisions and truths. Same colors as the areas in the plot of the
+   two worlds: red for alpha, gold for beta, blue for power */
+table.deck-table.error-table tr td.false-alarm { background-color: #fcc4b5; }
+table.deck-table.error-table tr td.miss { background-color: #ffe08a; }
+table.deck-table.error-table tr td.catch { background-color: #bfe4fa; }
+table.deck-table.error-table tr td.right { background-color: #c5efcb; }
+
+/* A picture beside text: about a quarter of the slide, slightly tilted */
+.news-left { float: left; width: 27%; }
+.news-right { float: right; width: 69%; }
+.news-left .picture img { max-height: 400px; transform: rotate(-4deg); }
+
+/* Links in source lines: the theme's pink is too light for small text */
+.remark-slide-content .source a { color: #1f4470; text-decoration: underline; }
+
+/* The slide number on dark section slides. The theme's black is too dark there */
+.section-title-3 .remark-slide-number,
+.section-title-4 .remark-slide-number,
+.section-title-7 .remark-slide-number,
+.section-title-8 .remark-slide-number { color: #ffffff; }

@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 minus <- function(x) str_replace(as.character(x), "-", "−")
@@ -198,9 +183,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause the gap?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 ???
@@ -213,13 +196,14 @@ class: title title-8
 
 # The four steps stay, for a gap
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the difference between two populations]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: what's unexpected among differences?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample from each population, and compute their difference]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+```{r cycle-plot, fig.width=11.5, fig.height=4.6, out.width="96%", fig.alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps for a gap. 1, state a hypothesis about the difference between two populations. 2, set the criteria: what is unexpected among differences? 3, observe a sample from each population and compute their difference. 4, reject or maintain the null hypothesis."}
+cycle_plot(c(
+  "1. State a hypothesis about\nthe difference between\ntwo populations",
+  "2. Set the criteria:\nwhich differences are\nunexpected?",
+  "3. Observe a sample from\neach population, compute\ntheir difference",
+  "4. Reject or\nmaintain it"
+))
+```
 
 ???
 
@@ -266,11 +250,11 @@ endline_groups <- wide %>%
 
 ggplot(endline_groups, aes(x = after, linetype = group, fill = group, color = group)) +
   geom_density(adjust = 1.3, alpha = 0.25, linewidth = 1.1) +
-  geom_vline(xintercept = c(end$M2, end$M1), color = c(clr_median, clr_mean), linewidth = 1.1) +
-  label_text(end$M2 - 0.4, 0.083, paste("Control:", fmt(end$M2)), clr_median, hjust = 1) +
-  label_text(end$M1 + 0.4, 0.083, paste("Mindspark:", fmt(end$M1)), clr_mean, hjust = 0) +
-  scale_fill_manual(values = c(Control = clr_median, Mindspark = clr_mean), guide = "none") +
-  scale_color_manual(values = c(Control = clr_median, Mindspark = clr_mean), guide = "none") +
+  geom_vline(xintercept = c(end$M2, end$M1), color = c(clr_gold, clr_blue), linewidth = 1.1) +
+  label_text(end$M2 - 0.4, 0.083, paste("Control:", fmt(end$M2)), clr_gold, hjust = 1) +
+  label_text(end$M1 + 0.4, 0.083, paste("Mindspark:", fmt(end$M1)), clr_blue, hjust = 0) +
+  scale_fill_manual(values = c(Control = clr_gold, Mindspark = clr_blue), guide = "none") +
+  scale_color_manual(values = c(Control = clr_gold, Mindspark = clr_blue), guide = "none") +
   scale_linetype_manual(values = c(Control = "dashed", Mindspark = "solid"), guide = "none") +
   scale_x_continuous(breaks = seq(0, 35, 5)) +
   scale_y_continuous(limits = c(0, 0.088)) +
@@ -334,9 +318,9 @@ Panel 2 has two samples. Even with identical populations, their means differ. Pa
 # H₀ now says the gap is zero
 
 <div class="math-display">\[
-H_0\!: \mu_1 - \mu_2 = 0
+H_0\!: \color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2} = 0
 \qquad\qquad
-H_1\!: \mu_1 - \mu_2 \neq 0
+H_1\!: \color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2} \neq 0
 \]</div>
 
 .pull-left[
@@ -346,6 +330,8 @@ H_1\!: \mu_1 - \mu_2 \neq 0
 .pull-right[
 .box-inv-1.small[H₁: the two populations differ. Gaps pile up around some other value]
 ]
+
+<div class="hand">Blue: group 1. Gold: group 2</div>
 
 .box-1.small[A gap of `r fmt(end$gap)` under H₀ can only be sampling error. How unusual would that be?]
 
@@ -447,7 +433,7 @@ Mindspark's gap of `r fmt(end$gap)` wouldn't be strange with groups of 10. But M
 # A gap has its own standard error
 
 <div class="math-display">\[
-\sigma_{M_1 - M_2} = \sqrt{\frac{\sigma^2}{n_1} + \frac{\sigma^2}{n_2}}
+\sigma_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}} = \sqrt{\frac{\sigma^2}{\color{#0078c8}{n_1}} + \frac{\sigma^2}{\color{#8f5f00}{n_2}}}
 \]</div>
 
 .pull-left[
@@ -519,7 +505,7 @@ Just like Topic 8. We can't see σ, so we estimate it, and z becomes t. With two
 <div class="math-display">\[
 t = \frac{M - \mu}{\hat{\sigma}_M}
 \qquad \text{becomes} \qquad
-t = \frac{(M_1 - M_2) - (\mu_1 - \mu_2)}{\hat{\sigma}_{M_1 - M_2}}
+t = \frac{(\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}) - (\color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2})}{\hat{\sigma}_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}}}
 \]</div>
 
 .pull-left[
@@ -541,7 +527,7 @@ Same logic as every test so far: what we saw, over what sampling error alone wou
 # Pool the two estimates of σ²
 
 <div class="math-display">\[
-\hat{\sigma}_p^2 = \frac{SS_1 + SS_2}{df_1 + df_2}
+\hat{\sigma}_p^2 = \frac{\color{#0078c8}{SS_1} + \color{#8f5f00}{SS_2}}{\color{#0078c8}{df_1} + \color{#8f5f00}{df_2}}
 \]</div>
 
 .pull-left[
@@ -567,9 +553,9 @@ The assumption has a name, homogeneity of variance. The test also needs independ
 # Then the bottom of the fraction, and df
 
 <div class="math-display">\[
-\hat{\sigma}_{M_1 - M_2} = \sqrt{\frac{\hat{\sigma}_p^2}{n_1} + \frac{\hat{\sigma}_p^2}{n_2}}
+\hat{\sigma}_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}} = \sqrt{\frac{\hat{\sigma}_p^2}{\color{#0078c8}{n_1}} + \frac{\hat{\sigma}_p^2}{\color{#8f5f00}{n_2}}}
 \qquad\qquad
-df = (n_1 - 1) + (n_2 - 1)
+df = (\color{#0078c8}{n_1} - 1) + (\color{#8f5f00}{n_2} - 1)
 \]</div>
 
 .pull-left[
@@ -593,11 +579,11 @@ The most common slip is using n1 + n2 − 1 for df. There are two means, so two 
 ```{r side-table, results="asis"}
 tribble(
   ~` `, ~`One sample`, ~`Two samples`,
-  "Estimate", "\\(M\\)", "\\(M_1 - M_2\\)",
-  "Under H₀", "\\(\\mu\\)", "\\(\\mu_1 - \\mu_2 = 0\\)",
-  "Variance", "\\(\\hat{\\sigma}^2 = SS / df\\)", "\\(\\hat{\\sigma}^2_p = (SS_1 + SS_2) / (df_1 + df_2)\\)",
-  "Standard error", "\\(\\hat{\\sigma}_M = \\sqrt{\\hat{\\sigma}^2 / n}\\)", "\\(\\hat{\\sigma}_{M_1 - M_2} = \\sqrt{\\hat{\\sigma}^2_p / n_1 + \\hat{\\sigma}^2_p / n_2}\\)",
-  "df", "\\(n - 1\\)", "\\((n_1 - 1) + (n_2 - 1)\\)"
+  "Estimate", "\\(M\\)", "\\(\\color{#0078c8}{M_1} - \\color{#8f5f00}{M_2}\\)",
+  "Under H₀", "\\(\\mu\\)", "\\(\\color{#0078c8}{\\mu_1} - \\color{#8f5f00}{\\mu_2} = 0\\)",
+  "Variance", "\\(\\hat{\\sigma}^2 = SS / df\\)", "\\(\\hat{\\sigma}^2_p = (\\color{#0078c8}{SS_1} + \\color{#8f5f00}{SS_2}) / (\\color{#0078c8}{df_1} + \\color{#8f5f00}{df_2})\\)",
+  "Standard error", "\\(\\hat{\\sigma}_M = \\sqrt{\\hat{\\sigma}^2 / n}\\)", "\\(\\hat{\\sigma}_{\\color{#0078c8}{M_1} - \\color{#8f5f00}{M_2}} = \\sqrt{\\hat{\\sigma}^2_p / \\color{#0078c8}{n_1} + \\hat{\\sigma}^2_p / \\color{#8f5f00}{n_2}}\\)",
+  "df", "\\(n - 1\\)", "\\((\\color{#0078c8}{n_1} - 1) + (\\color{#8f5f00}{n_2} - 1)\\)"
 ) %>%
   kable(format = "html", escape = FALSE, align = "lcc", table.attr = 'class="deck-table"')
 ```
@@ -717,13 +703,14 @@ shade_t <- curve_t %>%
   mutate(part = x > 0)
 
 ggplot(curve_t, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft) +
-  geom_area(data = shade_t, aes(group = part), fill = clr_bar) +
-  geom_line(color = clr_median, linewidth = 1) +
-  annotate("segment", x = end$t, xend = end$t, y = 0, yend = 0.24, color = clr_mean, linewidth = 1.4) +
-  label_text(end$t, 0.27, paste("Our t =", fmt(end$t)), clr_mean) +
-  label_text(-end$crit - 0.3, 0.07, paste0("−", fmt(end$crit, 3)), hjust = 1) +
-  label_text(end$crit + 0.3, 0.07, fmt(end$crit, 3), hjust = 0) +
+  geom_area(fill = clr_curve_fill) +
+  geom_area(data = shade_t, aes(group = part), fill = clr_curve) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
+  annotate("segment", x = end$t, xend = end$t, y = 0, yend = 0.24, color = clr_median, linewidth = 1.8) +
+  label_text(end$t, 0.27, paste("Our t =", fmt(end$t)), clr_median) +
+  hand_note(end$t, 0.36, "wow, far out!", size = 11) +
+  label_text(-end$crit - 0.3, 0.07, paste0("−", fmt(end$crit, 3)), clr_curve, hjust = 1) +
+  label_text(end$crit + 0.3, 0.07, fmt(end$crit, 3), clr_curve, hjust = 0) +
   scale_x_continuous(breaks = seq(-6, 6, 2), labels = minus) +
   labs(x = paste0("t(", end$df, ")"), y = NULL) +
   theme_slides() +
@@ -743,9 +730,9 @@ If the two populations were the same, a gap this large would almost never happen
 # How big is the gap? g = `r fmt(end$g)`
 
 <div class="math-display">\[
-d = \frac{\mu_1 - \mu_2}{\sigma}
+d = \frac{\color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2}}{\sigma}
 \qquad \text{is estimated by} \qquad
-g = \frac{M_1 - M_2}{\hat{\sigma}_p}
+g = \frac{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}}{\hat{\sigma}_p}
 \]</div>
 
 .box-inv-3.small.sp-after-half[σ̂<sub>p</sub> = √`r fmt(end$pooled)` = `r fmt(end$sd)`, so g = `r fmt(end$gap)` / `r fmt(end$sd)` = **`r fmt(end$g)`**]
@@ -769,10 +756,10 @@ Topic 7's table from Kraft put the median effect at 0.10 SD. Please keep ignorin
 ```{r ci-plot, fig.width=10, fig.height=2.7, out.width="84%", fig.alt=paste0("A number line of possible values of the population gap, with a point at ", fmt(end$gap), " and a bar from ", fmt(end$lo), " to ", fmt(end$hi), ". A dashed line marks zero, the H0 value, well to the left of the bar.")}
 ggplot() +
   geom_vline(xintercept = 0, linetype = "dashed", color = clr_mean, linewidth = 1.2) +
-  annotate("segment", x = end$lo, xend = end$hi, y = 0, yend = 0, linewidth = 1.3, color = clr_median) +
+  annotate("segment", x = end$lo, xend = end$hi, y = 0, yend = 0, linewidth = 2, color = clr_blue) +
   annotate("segment", x = c(end$lo, end$hi), xend = c(end$lo, end$hi), y = -0.14, yend = 0.14,
-           linewidth = 1.3, color = clr_median) +
-  annotate("point", x = end$gap, y = 0, size = 6, color = clr_median) +
+           linewidth = 2, color = clr_blue) +
+  annotate("point", x = end$gap, y = 0, size = 7, color = clr_blue) +
   label_text(end$gap, 0.38, paste("Gap =", fmt(end$gap))) +
   label_text(end$lo, -0.36, fmt(end$lo)) +
   label_text(end$hi, -0.36, fmt(end$hi)) +
@@ -911,7 +898,7 @@ class: title title-5
 .pull-left[
 .box-5.medium[Two samples]
 
-.box-inv-5.small[Different people in each group]
+.box-inv-5.small[Different people in each group 🧑🏽 👩🏻]
 
 .box-inv-5.small[One score per person]
 
@@ -921,7 +908,7 @@ class: title title-5
 .pull-right[
 .box-5.medium[Paired scores]
 
-.box-inv-5.small[The same people, before and after]
+.box-inv-5.small[The same people, before and after 👩🏻 👩🏻]
 
 .box-inv-5.small[Two scores per person]
 
@@ -1282,13 +1269,13 @@ This is what a study without a control group would report. Ask students to name 
 # Mindspark wasn't all that happened
 
 .pull-left[
-.box-inv-4.small.sp-after-half[School went on for 4.5 months]
+.box-inv-4.small.sp-after-half[School went on for 4.5 months 🏫]
 
-.box-inv-4.small[Children got older]
+.box-inv-4.small[Children got older 🎂]
 ]
 
 .pull-right[
-.box-inv-4.small.sp-after-half[They had seen a math test like this one before]
+.box-inv-4.small.sp-after-half[They had seen a math test like this one before 📝]
 
 .box-inv-4.small[The endline test wasn't the same test]
 ]
@@ -1395,11 +1382,11 @@ ggplot(means, aes(x = x, y = score, color = group, linetype = group)) +
   annotate("segment", x = 1.05, xend = 1.05, y = end$M2, yend = end$M1, color = "#47505a", linewidth = 1.1,
            arrow = arrow(length = unit(0.12, "in"), ends = "both", type = "closed")) +
   label_text(1.08, (end$M1 + end$M2) / 2, paste("Endline gap:", fmt(end$gap)), "#47505a", hjust = 0) +
-  label_text(0.43, 17.3, paste("Mindspark gained", fmt(gain_t$M)), clr_mean, hjust = 1) +
-  label_text(0.56, 12.6, paste("Control gained", fmt(gain_c$M)), clr_median, hjust = 0) +
-  label_text(-0.04, 12.2, fmt(mean(control$before)), clr_median, hjust = 1, size = 5.5) +
-  label_text(-0.04, 10, fmt(mean(treated$before)), clr_mean, hjust = 1, size = 5.5) +
-  scale_color_manual(values = c(Control = clr_median, Mindspark = clr_mean), guide = "none") +
+  label_text(0.43, 17.3, paste("Mindspark gained", fmt(gain_t$M)), clr_blue, hjust = 1) +
+  label_text(0.56, 12.6, paste("Control gained", fmt(gain_c$M)), clr_gold, hjust = 0) +
+  label_text(-0.04, 12.2, fmt(mean(control$before)), clr_gold, hjust = 1, size = 5.5) +
+  label_text(-0.04, 10, fmt(mean(treated$before)), clr_blue, hjust = 1, size = 5.5) +
+  scale_color_manual(values = c(Control = clr_gold, Mindspark = clr_blue), guide = "none") +
   scale_linetype_manual(values = c(Control = "dashed", Mindspark = "solid"), guide = "none") +
   scale_x_continuous(breaks = c(0, 1), labels = c("Baseline", "Endline"), limits = c(-0.2, 1.5)) +
   scale_y_continuous(limits = c(9, 20), breaks = seq(10, 20, 2)) +
@@ -1463,17 +1450,20 @@ The two estimates, `r fmt(end$gap)` and `r fmt(gain_gap$gap)`, give the same sto
 
 # This is why control groups exist
 
-.box-4.medium.sp-after-half[What would have happened without the program?]
+```{r control-people, results="asis"}
+people_figure(population = "Everyone who applied", sampling = "", assign = "Lottery",
+              control = "Control<br>School + growing up", treatment = "Mindspark<br>The same, + the program")
+```
 
-.box-inv-4.small.sp-after-half[We can't watch the same students both with and without Mindspark]
-
-.box-inv-4.small.sp-after-half[The lottery gave us the next best thing: similar students, who lived through the same months]
-
-.box-4.small[The control group's rise is what would have happened anyway. Whatever goes beyond it is the program]
+.box-4.small[The control group shows what would have happened anyway]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
+
+The control group's rise is what would have happened anyway. Whatever goes beyond it is the program.
+
+We can't watch the same students both with and without Mindspark. The lottery gave us the next best thing: similar students, who lived through the same months.
 
 This is the idea behind the whole study. The word for that missing world is the counterfactual. School, growing up and the new test all hit both groups. The only thing the lottery let differ was the program.
 

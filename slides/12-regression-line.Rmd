@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) str_replace(formatC(x, format = "f", digits = d), "-", "−")
 signed <- function(x, d = 2) paste0(if_else(x > 0, "+", ""), fmt(x, d))
@@ -167,9 +152,7 @@ class: title title-8
 
 .box-inv-6.small[Use one score to predict another]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -217,8 +200,8 @@ class: title title-1
 ggplot(both, aes(x = X, y = Y)) +
   geom_point(position = position_jitter(width = 0.25, height = 0.25, seed = 15),
              color = clr_bar, alpha = 0.5, size = 2.4) +
-  geom_abline(intercept = all$a, slope = all$b, color = clr_median, linewidth = 1.5) +
-  label_text(27, 12, line_text, hjust = 1) +
+  geom_abline(intercept = all$a, slope = all$b, color = clr_curve, linewidth = 2) +
+  label_text(27, 12, line_text, clr_curve, hjust = 1) +
   scale_x_continuous(breaks = seq(0, 26, 4)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = "Math score at baseline", y = "Math score at endline") +
@@ -278,20 +261,20 @@ Topic 7 used β for the chance of a Type 2 error. That's a different β, and the
 # Our line, read in points
 
 .pull-left[
-```{r anatomy-plot, fig.width=6.4, fig.height=5, out.width="100%", fig.alt=paste0("The same line, with the dots faded. A red dot marks where the line meets a baseline of 0, at ", fmt(line_a), ". A gold step shows that moving 10 points to the right, from a baseline of 10 to 20, raises the line by ", fmt(10 * line_b, 1), " points.")}
+```{r anatomy-plot, fig.width=6.4, fig.height=5, out.width="100%", fig.alt=paste0("The same line, with the dots faded. A dark blue dot marks where the line meets a baseline of 0, at ", fmt(line_a), ". A gold step shows that moving 10 points to the right, from a baseline of 10 to 20, raises the line by ", fmt(10 * line_b, 1), " points.")}
 step_lo <- all$a + all$b * 10
 step_hi <- all$a + all$b * 20
 
 ggplot(both, aes(x = X, y = Y)) +
   geom_point(position = position_jitter(width = 0.25, height = 0.25, seed = 15),
              color = clr_soft, size = 2) +
-  geom_abline(intercept = all$a, slope = all$b, color = clr_median, linewidth = 1.5) +
-  annotate("segment", x = 10, xend = 20, y = step_lo, yend = step_lo, color = clr_mode, linewidth = 1.5) +
-  annotate("segment", x = 20, xend = 20, y = step_lo, yend = step_hi, color = clr_mode, linewidth = 1.5) +
-  annotate("point", x = 0, y = all$a, color = clr_mean, size = 6) +
-  label_text(0.9, 4.8, paste("a =", fmt(line_a)), clr_mean, hjust = 0) +
-  label_text(15, 14, "10 across", clr_mode) +
-  label_text(20.6, 19.5, paste(fmt(10 * line_b, 1), "up"), clr_mode, hjust = 0) +
+  geom_abline(intercept = all$a, slope = all$b, color = clr_curve, linewidth = 1.5) +
+  annotate("segment", x = 10, xend = 20, y = step_lo, yend = step_lo, color = clr_gold, linewidth = 1.5) +
+  annotate("segment", x = 20, xend = 20, y = step_lo, yend = step_hi, color = clr_gold, linewidth = 1.5) +
+  annotate("point", x = 0, y = all$a, color = clr_median, size = 6) +
+  label_text(0.9, 4.8, paste("a =", fmt(line_a)), clr_median, hjust = 0) +
+  label_text(15, 14, "10 across", clr_gold) +
+  label_text(20.6, 19.5, paste(fmt(10 * line_b, 1), "up"), clr_gold, hjust = 0) +
   scale_x_continuous(breaks = seq(0, 26, 5)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = "Math score at baseline", y = "Math score at endline") +
@@ -319,17 +302,17 @@ Both numbers are in points. b compares students: among students who are one poin
 
 # It predicts an average, not a student
 
-```{r tens-plot, fig.width=10, fig.height=3.7, out.width="76%", fig.alt=paste0("The scatter plot again, with the ", nrow(tens), " students who scored 10 at baseline in dark blue. Their endline scores run from ", min(tens$Y), " to ", max(tens$Y), ". A red diamond on the line marks the prediction, ", fmt(y_hat(10)), ", in the middle of them.")}
+```{r tens-plot, fig.width=10, fig.height=3.7, out.width="76%", fig.alt=paste0("The scatter plot again, with the ", nrow(tens), " students who scored 10 at baseline in blue. Their endline scores run from ", min(tens$Y), " to ", max(tens$Y), ". A purple diamond on the line marks the prediction, ", fmt(y_hat(10)), ", in the middle of them.")}
 both %>%
   mutate(ten = X == 10) %>%
   arrange(ten) %>%
   ggplot(aes(x = X, y = Y)) +
   geom_point(aes(color = ten), position = position_jitter(width = 0.2, height = 0.2, seed = 15), size = 2.2) +
-  geom_abline(intercept = all$a, slope = all$b, color = clr_median, linewidth = 1.2) +
-  annotate("point", x = 10, y = y_hat(10), shape = 18, size = 8, color = clr_mean) +
-  label_text(26.5, 8, paste0("Baseline 10: Ŷ = ", fmt(y_hat(10))), clr_mean, hjust = 1) +
-  label_text(26.5, 3.5, paste0(nrow(tens), " real students: mean ", fmt(mean(tens$Y), 1)), hjust = 1) +
-  scale_color_manual(values = c(`FALSE` = "#d5dbe0", `TRUE` = clr_median), guide = "none") +
+  geom_abline(intercept = all$a, slope = all$b, color = clr_curve, linewidth = 1.2) +
+  annotate("point", x = 10, y = y_hat(10), shape = 18, size = 9, color = clr_purple) +
+  label_text(26.5, 8, paste0("Baseline 10: Ŷ = ", fmt(y_hat(10))), clr_purple, hjust = 1) +
+  label_text(26.5, 3.5, paste0(nrow(tens), " real students: mean ", fmt(mean(tens$Y), 1)), clr_bar, hjust = 1) +
+  scale_color_manual(values = c(`FALSE` = "#d5dbe0", `TRUE` = clr_bar), guide = "none") +
   scale_x_continuous(breaks = seq(0, 26, 4)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = "Math score at baseline", y = "Math score at endline") +
@@ -404,15 +387,17 @@ class: title title-6
 # A residual is how far the line missed
 
 .pull-left[
-```{r residual-plot, fig.width=6.4, fig.height=5, out.width="100%", fig.alt=paste0("The scatter plot with faded dots and the line. One student at a baseline of ", above$X, " and an endline of ", above$Y, " sits above the line, joined to it by a vertical red segment. Another at a baseline of ", below$X, " and an endline of ", below$Y, " sits below the line, joined to it the same way.")}
+```{r residual-plot, fig.width=6.4, fig.height=5, out.width="100%", fig.alt=paste0("The scatter plot with faded dots and the line. One student at a baseline of ", above$X, " and an endline of ", above$Y, " sits above the line, joined to it by a vertical gold segment. Another at a baseline of ", below$X, " and an endline of ", below$Y, " sits below the line, joined to it the same way. Handwritten notes say better than predicted, and worse than predicted.")}
 pair <- bind_rows(above, below) %>% mutate(fit = y_hat(X))
 
 ggplot(both, aes(x = X, y = Y)) +
   geom_point(position = position_jitter(width = 0.25, height = 0.25, seed = 15),
              color = clr_soft, size = 2) +
-  geom_abline(intercept = all$a, slope = all$b, color = clr_median, linewidth = 1.4) +
-  geom_segment(data = pair, aes(x = X, xend = X, y = Y, yend = fit), color = clr_mean, linewidth = 1.6) +
-  geom_point(data = pair, color = clr_mean, size = 5) +
+  geom_abline(intercept = all$a, slope = all$b, color = clr_curve, linewidth = 1.4) +
+  geom_segment(data = pair, aes(x = X, xend = X, y = Y, yend = fit), color = clr_gold, linewidth = 2) +
+  geom_point(data = pair, color = clr_bar, size = 5.5) +
+  hand_note(above$X - 0.9, above$Y - 0.6, "better than\npredicted!", hjust = 1, size = 11) +
+  hand_note(below$X + 0.9, below$Y - 4, "worse than\npredicted", hjust = 0, size = 11) +
   scale_x_continuous(breaks = seq(0, 26, 5)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = "Math score at baseline", y = "Math score at endline") +
@@ -448,8 +433,8 @@ The residual is what the line can't explain. It might be a good day, a strong te
 ```{r residual-hist, fig.width=10, fig.height=3.1, out.width="74%", fig.alt=paste0("Histogram of the residuals for all ", all$n, " students. It's centered on 0 and roughly symmetric, with most residuals between minus 10 and plus 10, and a vertical line at 0.")}
 tibble(res = resid(all_fit)) %>%
   ggplot(aes(x = res)) +
-  geom_histogram(binwidth = 2, boundary = 0, fill = clr_soft, color = "white") +
-  geom_vline(xintercept = 0, color = clr_median, linewidth = 1.2) +
+  geom_histogram(binwidth = 2, boundary = 0, fill = clr_gold_fill, color = clr_gold) +
+  geom_vline(xintercept = 0, color = clr_curve, linewidth = 1.6) +
   label_text(-19, 66, "Below the line", hjust = 0) +
   label_text(17, 66, "Above the line", hjust = 1) +
   scale_x_continuous(breaks = seq(-20, 15, 5), labels = \(x) fmt(x, 0)) +
@@ -513,7 +498,7 @@ So the squares are a way to see fit. Small squares mean the line fits well, and 
 
 # Least squares picks the smallest total
 
-```{r three-lines, fig.width=10.5, fig.height=4, out.width="86%", fig.alt=paste0("Three copies of the same scatter plot of eight students, each with a different line and red squares showing each squared residual. A flat line has large squares and a total of ", fmt(total_at(0), 1), ". A line that is too steep has a total of ", fmt(total_at(b_steep), 1), ". The least squares line has the smallest squares and a total of ", fmt(total_at(eight$b), 1), ".")}
+```{r three-lines, fig.width=10.5, fig.height=4, out.width="86%", fig.alt=paste0("Three copies of the same scatter plot of eight students, each with a different line and gold squares showing each squared residual. A flat line has large squares and a total of ", fmt(total_at(0), 1), ". A line that is too steep has a total of ", fmt(total_at(b_steep), 1), ". The least squares line has the smallest squares and a total of ", fmt(total_at(eight$b), 1), ".")}
 line_names <- paste0(c("Flat: ", "Too steep: ", "Least squares: "), fmt(total_at(c(0, b_steep, eight$b)), 1))
 squares <- map2_dfr(c(0, b_steep, eight$b), line_names, function(slope, name) {
   eight$d %>%
@@ -525,10 +510,10 @@ squares <- map2_dfr(c(0, b_steep, eight$b), line_names, function(slope, name) {
   mutate(panel = factor(panel, levels = line_names))
 
 ggplot(squares, aes(x = X, y = Y)) +
-  geom_rect(aes(xmin = left, xmax = right, ymin = low, ymax = high), fill = clr_mean, alpha = 0.22) +
+  geom_rect(aes(xmin = left, xmax = right, ymin = low, ymax = high), fill = clr_gold_fill, color = clr_gold, alpha = 0.45, linewidth = 0.5) +
   geom_abline(data = distinct(squares, panel, slope, intercept), aes(slope = slope, intercept = intercept),
-              color = clr_median, linewidth = 1.3) +
-  geom_point(color = clr_median, size = 2.6) +
+              color = clr_curve, linewidth = 1.6) +
+  geom_point(color = clr_bar, size = 3) +
   facet_wrap(vars(panel), nrow = 1) +
   coord_fixed(xlim = c(3, 18), ylim = c(12, 33), expand = FALSE) +
   scale_x_continuous(breaks = seq(4, 16, 4)) +
@@ -562,9 +547,10 @@ springs <- eight$d %>%
   pmap_dfr(function(X, Y, fit, id, ...) mutate(spring(X, Y, fit), id = id))
 
 ggplot(eight$d, aes(x = X, y = Y)) +
-  geom_abline(slope = eight$b, intercept = eight$my - eight$b * eight$mx, color = clr_median, linewidth = 1.3) +
-  geom_path(data = springs, aes(x = x, y = y, group = id), color = clr_mean, linewidth = 0.9) +
-  geom_point(color = clr_median, size = 3.5) +
+  geom_abline(slope = eight$b, intercept = eight$my - eight$b * eight$mx, color = clr_curve, linewidth = 1.6) +
+  geom_path(data = springs, aes(x = x, y = y, group = id), color = clr_gold, linewidth = 1) +
+  geom_point(color = clr_bar, size = 4.5) +
+  hand_note(6.4, 27, "each student\npulls on the line!", size = 10) +
   coord_cartesian(xlim = c(5, 15), ylim = c(14, 32)) +
   scale_x_continuous(breaks = seq(6, 14, 2)) +
   scale_y_continuous(breaks = seq(15, 30, 5)) +
@@ -597,6 +583,8 @@ tibble(b = seq(-0.75, 5.25, length.out = 200)) %>%
   geom_point(data = marks, color = clr_mean, size = 5) +
   geom_text(data = marks, aes(label = lab), nudge_y = c(26, -26, 26), nudge_x = c(0.35, 0, -0.35),
             hjust = c(0, 0.5, 1), color = clr_mean, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  hand_note(2.6, 262, "lowest total wins!", size = 12) +
+  hand_arrow(2.2, 235, eight$b, total_at(eight$b) + 14, curvature = 0) +
   scale_x_continuous(breaks = 0:5) +
   coord_cartesian(ylim = c(0, 310)) +
   labs(x = "Slope of the line", y = "Σ(Y − Ŷ)²") +
@@ -629,9 +617,9 @@ gaps <- bind_rows(
   mutate(panel = factor(panel, levels = gap_names))
 
 ggplot(gaps, aes(x = X, y = Y)) +
-  geom_abline(intercept = eight$a, slope = eight$b, color = clr_median, linewidth = 1.3) +
-  geom_segment(aes(xend = end_x, yend = end_y), color = clr_mean, linewidth = 1.3) +
-  geom_point(color = clr_median, size = 3.2) +
+  geom_abline(intercept = eight$a, slope = eight$b, color = clr_curve, linewidth = 1.6) +
+  geom_segment(aes(xend = end_x, yend = end_y), color = clr_gold, linewidth = 1.6) +
+  geom_point(color = clr_bar, size = 3.4) +
   facet_wrap(vars(panel), nrow = 1) +
   coord_fixed(xlim = c(1, 20), ylim = c(13, 33), expand = FALSE) +
   scale_x_continuous(breaks = seq(4, 16, 4)) +
@@ -764,15 +752,15 @@ In Lab 9, a spreadsheet's `SLOPE` and `INTERCEPT` do this for all `r all$n` stud
 
 # The line runs through the two means
 
-```{r means-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("The eight students with their line. Dashed lines mark the mean baseline of ", fmt(eight$mx, 1), " and the mean endline of ", fmt(eight$my, 1), ". The regression line passes exactly through the point where the dashed lines cross, shown as a red diamond.")}
+```{r means-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("The eight students with their line. Dashed lines mark the mean baseline of ", fmt(eight$mx, 1), " and the mean endline of ", fmt(eight$my, 1), ". The regression line passes exactly through the point where the dashed lines cross, shown as a dark blue diamond.")}
 ggplot(eight$d, aes(x = X, y = Y)) +
   geom_vline(xintercept = eight$mx, linetype = "dashed", color = "#47505a", linewidth = 0.9) +
   geom_hline(yintercept = eight$my, linetype = "dashed", color = "#47505a", linewidth = 0.9) +
-  geom_abline(intercept = eight$a, slope = eight$b, color = clr_median, linewidth = 1.4) +
+  geom_abline(intercept = eight$a, slope = eight$b, color = clr_curve, linewidth = 1.4) +
   geom_point(color = clr_bar, size = 4.5) +
-  annotate("point", x = eight$mx, y = eight$my, shape = 18, size = 9, color = clr_mean) +
-  label_text(7.6, 23.6, paste0("Both means: (", fmt(eight$mx, 1), ", ", fmt(eight$my, 1), ")"), clr_mean, hjust = 0) +
-  label_text(13.4, 15.5, paste0("Ŷ = ", fmt(eight$a, 3), " + ", fmt(eight$b), "X"), hjust = 1) +
+  annotate("point", x = eight$mx, y = eight$my, shape = 18, size = 9, color = clr_median) +
+  label_text(7.6, 23.6, paste0("Both means: (", fmt(eight$mx, 1), ", ", fmt(eight$my, 1), ")"), clr_median, hjust = 0) +
+  label_text(13.4, 15.5, paste0("Ŷ = ", fmt(eight$a, 3), " + ", fmt(eight$b), "X"), clr_curve, hjust = 1) +
   scale_x_continuous(limits = c(7.5, 13.5), breaks = 8:13) +
   scale_y_continuous(limits = c(14, 31), breaks = seq(15, 30, 5)) +
   labs(x = "Baseline X", y = "Endline Y") +
@@ -791,16 +779,17 @@ Now students know where the line comes from. The same is true for all `r all$n` 
 
 # Don't trust the line past the data
 
-```{r extrapolate-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("The eight students, whose baseline scores run from ", min(eight$d$X), " to ", max(eight$d$X), ", inside a shaded band. Their line is solid inside the band and dashed outside it. The dashed part reaches a baseline of 0 at a predicted score of ", fmt(eight$a, 3), ", which is below zero and marked with a red dot.")}
+```{r extrapolate-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("The eight students, whose baseline scores run from ", min(eight$d$X), " to ", max(eight$d$X), ", inside a shaded band. Their line is solid inside the band and dashed outside it. The dashed part reaches a baseline of 0 at a predicted score of ", fmt(eight$a, 3), ", which is below zero and marked with a dark blue dot.")}
 ggplot(eight$d, aes(x = X, y = Y)) +
-  annotate("rect", xmin = min(eight$d$X), xmax = max(eight$d$X), ymin = -Inf, ymax = Inf, fill = clr_soft, alpha = 0.45) +
-  geom_abline(intercept = eight$a, slope = eight$b, color = clr_median, linewidth = 1.2, linetype = "dashed") +
+  annotate("rect", xmin = min(eight$d$X), xmax = max(eight$d$X), ymin = -Inf, ymax = Inf, fill = clr_gold_fill, alpha = 0.45) +
+  geom_abline(intercept = eight$a, slope = eight$b, color = clr_curve, linewidth = 1.2, linetype = "dashed") +
   annotate("segment", x = min(eight$d$X), xend = max(eight$d$X), y = eight$a + eight$b * min(eight$d$X),
-           yend = eight$a + eight$b * max(eight$d$X), color = clr_median, linewidth = 1.8) +
+           yend = eight$a + eight$b * max(eight$d$X), color = clr_curve, linewidth = 1.8) +
   geom_hline(yintercept = 0, color = "#47505a") +
-  geom_point(color = clr_median, size = 4) +
-  annotate("point", x = 0, y = eight$a, color = clr_mean, size = 6) +
-  label_text(0.6, -2.5, paste("a =", fmt(eight$a, 3)), clr_mean, hjust = 0) +
+  geom_point(color = clr_bar, size = 4.5) +
+  hand_note(3.6, 17, "no data here,\nso be careful!", size = 11) +
+  annotate("point", x = 0, y = eight$a, color = clr_median, size = 6) +
+  label_text(0.6, -2.5, paste("a =", fmt(eight$a, 3)), clr_median, hjust = 0) +
   label_text(mean(range(eight$d$X)), 3.5, "Scores we saw", hjust = 0.5) +
   coord_cartesian(xlim = c(0, 15), ylim = c(-4, 34), expand = FALSE, clip = "off") +
   scale_x_continuous(breaks = seq(0, 14, 2)) +
@@ -859,10 +848,10 @@ both %>%
   ggplot(aes(x = zx, y = zy)) +
   geom_point(position = position_jitter(width = 0.06, height = 0.04, seed = 15), color = clr_soft, size = 2) +
   geom_abline(slope = 1, intercept = 0, color = "#47505a", linewidth = 1.1, linetype = "dashed") +
-  geom_abline(slope = all$r, intercept = 0, color = clr_median, linewidth = 1.5) +
-  annotate("point", x = 2, y = 2 * all$r, color = clr_mean, size = 5) +
+  geom_abline(slope = all$r, intercept = 0, color = clr_curve, linewidth = 1.5) +
+  annotate("point", x = 2, y = 2 * all$r, color = clr_median, size = 5.5) +
   label_text(3.3, -2.1, "Dashed: slope of 1", "#47505a", hjust = 1, size = 6) +
-  label_text(3.3, -2.7, paste("Solid: slope of", fmt(all$r)), hjust = 1, size = 6) +
+  label_text(3.3, -2.7, paste("Solid: slope of", fmt(all$r)), clr_curve, hjust = 1, size = 6) +
   coord_fixed(xlim = c(-3, 3.3), ylim = c(-3, 3.3)) +
   labs(x = "Baseline, in SDs", y = "Endline, in SDs") +
   theme_slides(18)
@@ -907,8 +896,8 @@ ggplot(split, aes(y = group, x = share, fill = part)) +
   geom_col(width = 0.72) +
   geom_text(aes(x = middle, label = paste0(part, ": ", shown), color = part), size = 6.3,
             fontface = "bold", family = "Fira Sans Condensed") +
-  scale_fill_manual(values = c(Predicted = clr_median, Residual = clr_soft), guide = "none") +
-  scale_color_manual(values = c(Predicted = "white", Residual = clr_median), guide = "none") +
+  scale_fill_manual(values = c(Predicted = clr_bar, Residual = clr_gold_fill), guide = "none") +
+  scale_color_manual(values = c(Predicted = "white", Residual = clr_ink), guide = "none") +
   scale_x_continuous(labels = scales::percent, expand = c(0, 0)) +
   labs(x = NULL, y = NULL) +
   theme_slides(18) +

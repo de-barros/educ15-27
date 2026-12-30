@@ -4,7 +4,7 @@
     <title>Regression: groups and interactions</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -86,9 +87,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause it?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 ???
@@ -258,7 +257,7 @@ ANOVA and regression grew up in different fields, so they use different words. I
 
 # With two groups, one column will do
 
-&lt;img src="14-regression-groups_files/figure-html/treat-plot-1.png" alt="Dots for 539 students' endline math scores in two columns, at X = 0 for control and X = 1 for Mindspark. A red diamond marks each group's mean: 15.99 and 18.68. A straight line joins the two diamonds, and its slope is 2.69." width="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="14-regression-groups_files/figure-html/treat-plot-1.png" alt="Dots for 539 students' endline math scores in two columns, at X = 0 for control and X = 1 for Mindspark. A red diamond marks each group's mean: 15.99 and 18.68. A straight red line joins the two diamonds, and its slope is 2.69." width="80%" style="display: block; margin: auto;" /&gt;
 
 .box-1.small[X can only be 0 or 1, so the line joins two means. Its slope is the gap]
 
@@ -449,7 +448,7 @@ class: title title-6
 
 ---
 
-# Dairy Queen sells hot dogs
+# Dairy Queen sells hot dogs &lt;img class="flag" src="img/flag-us.png" alt="" role="presentation"&gt;&lt;img class="flag" src="img/flag-us.png" alt="" role="presentation"&gt;&lt;img class="flag" src="img/flag-us.png" alt="" role="presentation"&gt;
 
 .pull-left[
 .picture[![Screenshot of the Dairy Queen menu app. Treats: Blizzard treats and classic treats. Food: combos and hot dogs.](img/dq-menu.png)]
@@ -469,7 +468,12 @@ Do we have to pay extra for this culinary synergy?
 
 # Does chili cheese cost extra?
 
-&lt;table class="deck-table"&gt;
+.news-left[
+.picture[![Photo of a hot dog sign with four pictures. Plain, $2.00. Cheese, $2.35. Chili, $2.35. Chili cheese, $2.70.](img/hot-dogs.png)]
+]
+
+.news-right[
+&lt;table class="deck-table price-table"&gt;
  &lt;thead&gt;
   &lt;tr&gt;
    &lt;th style="text-align:left;"&gt;   &lt;/th&gt;
@@ -491,15 +495,16 @@ Do we have to pay extra for this culinary synergy?
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.pull-left[
 .box-inv-6.small[Chili alone adds $0.35. Cheese alone adds $0.35]
-]
 
-.pull-right[
 .box-inv-6.small[Both together add $0.70: the sum of the two]
+
+&lt;div class="hand"&gt;Nothing extra. Thank you, DQ!&lt;/div&gt;
 ]
 
-.box-6.small[An **interaction** is what a combination adds beyond the sum of its parts. Here, it's $0]
+.box-6.small.wide-box[An **interaction** is what a combination adds beyond the sum of its parts. Here, it's $0]
+
+.source[Sign: Dairy Queen.]
 
 ???
 
@@ -817,17 +822,22 @@ Typical miss is R's Residual standard error.
 
 # The lottery earns the word "caused"
 
-.box-inv-3.small.sp-after-half[We can't watch the same student both with and without Mindspark]
-
-.box-inv-3.small.sp-after-half[A lottery sorts students by chance. So motivation, family and past scores balance out on average, even the things nobody measured]
-
-.box-inv-3.small.sp-after-half[Apart from chance, the program is then the only thing that differs between the groups]
+&lt;div class="people "&gt;
+&lt;img src="img/people.png" alt="A large circle filled with many people in five colors. Two arrows lead to two smaller circles, each with a mix of the same colors. A laptop sits next to the lower one."&gt;
+&lt;span style="left: 143px; top: 366px;"&gt;Everyone who applied&lt;/span&gt;
+&lt;span style="left: 440px; top: 180px;"&gt;&lt;/span&gt;
+&lt;span style="left: 612px; top: 166px;"&gt;Lottery&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 68px;"&gt;Control&lt;br&gt;The same mix of students&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 250px;"&gt;Mindspark&lt;br&gt;The same mix, + the program&lt;/span&gt;
+&lt;/div&gt;
 
 .box-3.small[And our test deals with chance: t(537) = 5.37. What's left is the program]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
+
+We can't watch the same student both with and without Mindspark. A lottery sorts students by chance. So motivation, family and past scores balance out on average, even the things nobody measured. Apart from chance, the program is then the only thing that differs between the groups.
 
 Topic 9 said this for one gap. Now it holds for a whole family of models.
 
@@ -1120,7 +1130,7 @@ class: title title-8
 
 .box-inv-3.small[A lottery lets us answer yes]
 
-.center[**All three, done**]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;All three,&lt;br&gt;done!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 ???
@@ -1345,6 +1355,12 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+.wide-box { clear: both; }
+
+table.deck-table.price-table tr td:nth-child(n+2) { background-color: #fff3cc; font-weight: bold; }
+
+table.deck-table.price-table tr:nth-child(2) td:nth-child(3) { background-color: #ffd98a; }
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

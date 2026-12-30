@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) str_replace(formatC(if_else(round(x, d) == 0, 0, x), format = "f", digits = d), "-", "−")
 big <- function(x) format(round(x), big.mark = ",")
@@ -211,11 +196,7 @@ class: title title-8
 
 .box-inv-6.small[Is the slope real?]
 
-.here-row[
-**We are here**
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
-]
+<div class="we-are-here low"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -232,13 +213,14 @@ class: title title-8
 
 # Same four steps, one new statistic
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the slope in the population]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: how far from 0 must our slope be to count as unexpected?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample and find b. How unexpected is it, if the true line is flat?]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+```{r cycle-plot, fig.width=11.5, fig.height=4.6, out.width="96%", fig.alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a hypothesis about the slope in the population. 2, set the criteria: how far from 0 must our slope be to count as unexpected? 3, observe a sample and find b: how unexpected is it, if the true line is flat? 4, reject or maintain the null hypothesis."}
+cycle_plot(c(
+  "1. State a hypothesis about\nthe slope in the population",
+  "2. Set the criteria:\nhow far from 0 would\nbe unexpected?",
+  "3. Observe a sample, find b.\nHow unexpected is it, if\nthe true line is flat?",
+  "4. Reject or\nmaintain it"
+))
+```
 
 ???
 
@@ -277,13 +259,13 @@ class: title title-1
 
 # Eight students at a time, the line swings
 
-```{r swing-plot, fig.width=10, fig.height=4.1, out.width="82%", fig.alt=paste0("The scatter plot of ", all$n, " students in pale dots, with baseline math on the horizontal axis and endline math on the vertical axis. A thick dark line shows their slope of ", fmt(all$b), ". Thirty thin lines, one from each random sample of 8 students, cross it at many angles. Some are nearly flat, and others are much steeper.")}
+```{r swing-plot, fig.width=10, fig.height=4.1, out.width="82%", fig.alt=paste0("The scatter plot of ", all$n, " students in pale dots, with baseline math on the horizontal axis and endline math on the vertical axis. A thick red line shows their slope of ", fmt(all$b), ". Thirty thin lines, one from each random sample of 8 students, cross it at many angles. Some are nearly flat, and others are much steeper.")}
 ggplot(both, aes(x = X, y = Y)) +
   geom_point(position = position_jitter(width = 0.25, height = 0.25, seed = 15), color = "#dde3e8", size = 2) +
   geom_segment(data = lines_8, aes(x = x0, xend = x1, y = y0, yend = y1, group = k), inherit.aes = FALSE,
                color = clr_bar, linewidth = 0.8) +
-  geom_abline(intercept = all$a, slope = all$b, color = clr_median, linewidth = 2) +
-  label_text(26.5, 3.5, paste0("Thick line: all ", all$n, " students, b = ", fmt(all$b)), hjust = 1) +
+  geom_abline(intercept = all$a, slope = all$b, color = clr_curve, linewidth = 2.4) +
+  label_text(26.5, 3.5, paste0("Thick line: all ", all$n, " students, b = ", fmt(all$b)), clr_curve, hjust = 1) +
   label_text(26.5, 0, "Thin lines: 30 samples of 8", clr_bar, hjust = 1) +
   scale_x_continuous(breaks = seq(0, 26, 4)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
@@ -377,14 +359,14 @@ Panel 3's axis fits itself to each preset, so read its numbers before comparing 
 
 # Our 8 students' b came from the far tail
 
-```{r pile-plot, fig.width=10, fig.height=3.8, out.width="82%", fig.alt=paste0("Histogram of b across 20,000 samples of 8 students, drawn from all ", all$n, ". It's centered on ", fmt(all$b), ", the slope of all students, and most values fall between ", fmt(draws_range[1]), " and ", fmt(draws_range[2]), ". A red line at ", fmt(eight$b), ", the slope of our 8 students, sits far out in the right tail.")}
+```{r pile-plot, fig.width=10, fig.height=3.8, out.width="82%", fig.alt=paste0("Histogram of b across 20,000 samples of 8 students, drawn from all ", all$n, ". It's centered on ", fmt(all$b), ", the slope of all students, and most values fall between ", fmt(draws_range[1]), " and ", fmt(draws_range[2]), ". A dark blue line at ", fmt(eight$b), ", the slope of our 8 students, sits far out in the right tail.")}
 tibble(b = draws_8) %>%
   ggplot(aes(x = b)) +
-  geom_histogram(binwidth = 0.1, boundary = 0, fill = clr_soft, color = "white") +
-  geom_vline(xintercept = all$b, color = clr_median, linewidth = 1.4) +
-  annotate("segment", x = eight$b, xend = eight$b, y = 0, yend = 900, color = clr_mean, linewidth = 1.4) +
-  label_text(all$b + 0.08, 2050, paste("All", all$n, "students:", fmt(all$b)), hjust = 0) +
-  label_text(eight$b + 0.06, 900, paste("Our 8:", fmt(eight$b)), clr_mean, hjust = 0) +
+  geom_histogram(binwidth = 0.1, boundary = 0, fill = clr_blue_fill, color = clr_blue, linewidth = 0.4) +
+  geom_vline(xintercept = all$b, color = clr_curve, linewidth = 1.4) +
+  annotate("segment", x = eight$b, xend = eight$b, y = 0, yend = 900, color = clr_median, linewidth = 1.8) +
+  label_text(all$b + 0.08, 2050, paste("All", all$n, "students:", fmt(all$b)), clr_curve, hjust = 0) +
+  label_text(eight$b + 0.06, 900, paste("Our 8:", fmt(eight$b)), clr_median, hjust = 0) +
   coord_cartesian(xlim = c(-2, 3.5), ylim = c(0, 2200)) +
   scale_x_continuous(breaks = -2:3, labels = \(x) fmt(x, 0)) +
   scale_y_continuous(labels = scales::comma) +
@@ -489,7 +471,9 @@ band_sd <- band_draws %>%
   summarize(s = sd(b))
 
 ggplot(band_draws, aes(x = b)) +
-  geom_histogram(binwidth = 0.1, boundary = 0, fill = clr_bar, color = "white") +
+  geom_histogram(aes(fill = study, color = study), binwidth = 0.1, boundary = 0, linewidth = 0.4) +
+  scale_fill_manual(values = c(clr_blue_fill, clr_gold_fill), guide = "none") +
+  scale_color_manual(values = c(clr_blue, clr_gold), guide = "none") +
   geom_text(data = band_sd, aes(x = 2.4, y = 880, label = paste("SD of b:", fmt(s))), hjust = 1, color = clr_median,
             size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
   facet_wrap(vars(study), nrow = 1) +
@@ -696,8 +680,9 @@ ints <- tibble(group = factor(c(paste("All", all$n, "students"), "Our 8 students
 
 ggplot(ints, aes(y = group, x = b)) +
   geom_vline(xintercept = 0, color = clr_mean, linewidth = 1.2, linetype = "dashed") +
-  geom_segment(aes(x = lo, xend = hi, yend = group), color = clr_median, linewidth = 2.2) +
-  geom_point(color = clr_median, size = 6) +
+  geom_segment(aes(x = lo, xend = hi, yend = group, color = group), linewidth = 2.6) +
+  geom_point(aes(color = group), size = 7) +
+  scale_color_manual(values = c(clr_blue, clr_gold), guide = "none") +
   geom_text(aes(x = hi + 0.08, label = paste0("[", fmt(lo), ", ", fmt(hi), "]")), hjust = 0, color = clr_median,
             size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
   label_text(0.03, 2.48, "H₀: β = 0", clr_mean, hjust = 0) +
@@ -744,8 +729,8 @@ The 95% is about the method, as in Topic 8, not about this one interval. The tes
 set.seed(15)
 tibble(X = mindspark$baseline, miss = resid(fit_base)) %>%
   ggplot(aes(x = X, y = miss)) +
-  geom_hline(yintercept = 0, color = clr_mean, linewidth = 1.2, linetype = "dashed") +
-  geom_jitter(width = 0.25, height = 0.25, color = clr_bar, alpha = 0.6, size = 2.4) +
+  geom_hline(yintercept = 0, color = clr_curve, linewidth = 1.6) +
+  geom_jitter(width = 0.25, height = 0.25, color = clr_gold, alpha = 0.6, size = 2.4) +
   labs(x = "Baseline math", y = "Miss: Y − Ŷ") +
   theme_slides(base_size = 22)
 ```
@@ -870,27 +855,17 @@ class: title title-3
 # ANOVA's split works for a line
 
 .pull-left[
-.tree-top.box-3.small[SS<sub>Y</sub> = `r fmt(eight$ss_y, 1)`]
-
-<div class="tree-arrows" aria-hidden="true"><span>↙</span><span>↘</span></div>
-
-.tree-row[
-.box-inv-3.small[SS<sub>regression</sub><br>r²SS<sub>Y</sub> = `r fmt(eight$ss_reg, 1)`]
-
-.box-inv-3.small[SS<sub>residual</sub><br>(1 − r²)SS<sub>Y</sub> = `r fmt(eight$ss_res, 1)`]
-]
+```{r split-ss, fig.width=6, fig.height=3.7, out.width="100%", fig.alt=paste0("A tree. The SS of Y, ", fmt(eight$ss_y, 1), ", splits into regression, r squared times that SS, or ", fmt(eight$ss_reg, 1), ", and residual, 1 minus r squared times that SS, or ", fmt(eight$ss_res, 1), ".")}
+split_plot(c("SS of Y", fmt(eight$ss_y, 1)), c("SS regression", paste0("r² × SS of Y\n= ", fmt(eight$ss_reg, 1))),
+           c("SS residual", paste0("(1 − r²) × SS of Y\n= ", fmt(eight$ss_res, 1))), size = 8)
+```
 ]
 
 .pull-right[
-.tree-top.box-3.small[df<sub>Y</sub> = n − 1 = `r eight$n - 1`]
-
-<div class="tree-arrows" aria-hidden="true"><span>↙</span><span>↘</span></div>
-
-.tree-row[
-.box-inv-3.small[df<sub>regression</sub><br>1]
-
-.box-inv-3.small[df<sub>residual</sub><br>n − 2 = `r eight$df`]
-]
+```{r split-df, fig.width=6, fig.height=3.7, out.width="100%", fig.alt=paste0("A second tree. The df of Y, n minus 1, or ", eight$n - 1, ", splits into 1 for regression and n minus 2, or ", eight$df, ", for residual.")}
+split_plot(c("df of Y", paste("n − 1 =", eight$n - 1)), c("df regression", "1 slope\n= 1"),
+           c("df residual", paste0("n − 2\n= ", eight$df)), size = 8)
+```
 ]
 
 .box-3.small[Regression plays the part of between. Residual plays the part of within]

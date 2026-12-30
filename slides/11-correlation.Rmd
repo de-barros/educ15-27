@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) str_replace(formatC(if_else(round(x, d) == 0, 0, x), format = "f", digits = d), "-", "−")
 pct <- function(x, d = 0) paste0(fmt(100 * x, d), "%")
@@ -181,9 +166,7 @@ class: title title-8
 
 .box-inv-6.small[Does one score go with another?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -265,7 +248,8 @@ features <- bind_rows(
   mutate(panel = fct_inorder(panel))
 
 ggplot(features, aes(x = x, y = y)) +
-  geom_point(color = clr_bar, size = 2) +
+  geom_point(aes(color = str_extract(panel, "^[A-Za-z]+")), size = 2.4) +
+  scale_color_manual(values = c(Direction = clr_red, Form = clr_purple, Consistency = clr_blue), guide = "none") +
   facet_wrap(vars(panel), ncol = 3, dir = "v", scales = "free_y") +
   labs(x = NULL, y = NULL) +
   theme_slides(16) +
@@ -295,7 +279,9 @@ gallery <- map_dfr(c(-1, -0.4, 0, 0.9), function(r) {
   mutate(panel = fct_inorder(panel))
 
 ggplot(gallery, aes(x = x, y = y)) +
-  geom_point(color = clr_bar, size = 2) +
+  stat_ellipse(data = filter(gallery, panel != levels(panel)[1]), geom = "polygon", level = 0.97, fill = clr_curve_fill, alpha = 0.35,
+               color = clr_curve, linewidth = 0.8) +
+  geom_point(color = clr_curve, size = 2.2) +
   facet_wrap(vars(panel), nrow = 1) +
   labs(x = NULL, y = NULL) +
   theme_slides(18) +
@@ -328,7 +314,8 @@ ans <- map_dfr(1:4, function(i) {
 ans_r <- ans %>% group_by(set) %>% summarize(r = cor(x, y))
 
 ggplot(ans, aes(x = x, y = y)) +
-  geom_point(color = clr_bar, size = 3) +
+  geom_point(aes(color = set), size = 3.6) +
+  scale_color_manual(values = c(clr_blue, clr_red, clr_green, clr_purple), guide = "none") +
   geom_text(data = ans_r, aes(x = 4, y = 12.6, label = paste("r =", fmt(r))), hjust = 0, color = clr_median,
             size = 5.5, fontface = "bold", family = "Fira Sans Condensed") +
   facet_wrap(vars(set), nrow = 1) +
@@ -372,17 +359,17 @@ Press Play. It starts paused, so the printed PDF shows the dinosaur.
 
 # A narrow range hides a correlation
 
-```{r range-plot, fig.width=10, fig.height=4.1, out.width="84%", fig.alt=paste0("The scatter plot of all ", all$n, " students. A band marks baseline scores from ", narrow_lo, " to ", narrow_hi, ", and its dots are dark, while the rest are pale. Across all students r is ", fmt(all$r), ". Inside the band the dots show no direction, and r is ", fmt(narrow_r), ".")}
+```{r range-plot, fig.width=10, fig.height=4.1, out.width="84%", fig.alt=paste0("The scatter plot of all ", all$n, " students. A band marks baseline scores from ", narrow_lo, " to ", narrow_hi, ", and its dots are blue, while the rest are gray. Across all students r is ", fmt(all$r), ". Inside the band the dots show no direction, and r is ", fmt(narrow_r), ".")}
 both %>%
   mutate(inside = between(X, narrow_lo, narrow_hi)) %>%
   ggplot(aes(x = X, y = Y)) +
   annotate("rect", xmin = narrow_lo - 0.5, xmax = narrow_hi + 0.5, ymin = -Inf, ymax = Inf,
-           fill = clr_soft, alpha = 0.45) +
+           fill = clr_gold_fill, alpha = 0.45) +
   geom_point(aes(color = inside), position = position_jitter(width = 0.25, height = 0.25, seed = 15),
              size = 2.2) +
-  scale_color_manual(values = c(`FALSE` = "#b4bcc4", `TRUE` = clr_median), guide = "none") +
+  scale_color_manual(values = c(`FALSE` = "#87909a", `TRUE` = clr_bar), guide = "none") +
   label_text(0, 30.5, paste("All students: r =", fmt(all$r)), "#47505a", hjust = 0) +
-  label_text(narrow_hi + 1, 3, paste0("Baseline ", narrow_lo, " to ", narrow_hi, ": r = ", fmt(narrow_r)), clr_median, hjust = 0) +
+  label_text(narrow_hi + 1, 3, paste0("Baseline ", narrow_lo, " to ", narrow_hi, ": r = ", fmt(narrow_r)), clr_bar, hjust = 0) +
   scale_x_continuous(breaks = seq(0, 26, 4)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = "Math score at baseline", y = "Math score at endline") +
@@ -548,23 +535,23 @@ The same lesson as the simulator, on our own students. Only the diamond is inven
 # So what is a correlation good for?
 
 .pull-left[
-.box-inv-1.small[Prediction]
+.box-1.medium[Prediction]
 
-Baseline scores can flag who may need help, whatever the reason
+<div class="hand">Baseline scores can flag who may need help, whatever the reason</div>
 
-.box-inv-1.small[Reliability]
+.box-1.medium[Reliability]
 
-The same test, given twice, should give similar scores
+<div class="hand">The same test, given twice, should give similar scores</div>
 ]
 
 .pull-right[
-.box-inv-1.small[Validity]
+.box-1.medium[Validity]
 
-A new math test should correlate with an established one
+<div class="hand">A new math test should correlate with an established one</div>
 
-.box-inv-1.small[Testing theories]
+.box-1.medium[Testing theories]
 
-A theory says two things go together. Do they?
+<div class="hand">A theory says two things go together. Do they?</div>
 ]
 
 ???
@@ -621,8 +608,10 @@ Lab 9 on March 5 does this with `CORREL` on all `r all$n`.
 
 ```{r quadrant-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("The eight students' scatter plot, with a dashed vertical line at the mean baseline score of ", fmt(eight$mx, 1), " and a dashed horizontal line at the mean endline score of ", fmt(eight$my, 1), ". The upper right and lower left corners are shaded and marked plus. The upper left and lower right are marked minus. The students farthest from the means are in the shaded corners.")}
 ggplot(eight$d, aes(x = X, y = Y)) +
-  annotate("rect", xmin = eight$mx, xmax = Inf, ymin = eight$my, ymax = Inf, fill = clr_soft, alpha = 0.6) +
-  annotate("rect", xmin = -Inf, xmax = eight$mx, ymin = -Inf, ymax = eight$my, fill = clr_soft, alpha = 0.6) +
+  annotate("rect", xmin = eight$mx, xmax = Inf, ymin = eight$my, ymax = Inf, fill = clr_green_fill, alpha = 0.6) +
+  annotate("rect", xmin = -Inf, xmax = eight$mx, ymin = -Inf, ymax = eight$my, fill = clr_green_fill, alpha = 0.6) +
+  annotate("rect", xmin = eight$mx, xmax = Inf, ymin = -Inf, ymax = eight$my, fill = clr_red_fill, alpha = 0.6) +
+  annotate("rect", xmin = -Inf, xmax = eight$mx, ymin = eight$my, ymax = Inf, fill = clr_red_fill, alpha = 0.6) +
   geom_vline(xintercept = eight$mx, linetype = "dashed", color = clr_median, linewidth = 1) +
   geom_hline(yintercept = eight$my, linetype = "dashed", color = clr_median, linewidth = 1) +
   geom_point(color = clr_median, size = 4.5) +
@@ -657,7 +646,7 @@ sp_rows <- eight$d %>%
 sp_sum <- tibble(X = "", Y = "", `X − M<sub>X</sub>` = "", `Y − M<sub>Y</sub>` = "<strong>SP</strong>",
                  Product = paste0("<strong>", fmt(eight$sp), "</strong>"))
 bind_rows(sp_rows, sp_sum) %>%
-  kable(format = "html", escape = FALSE, align = "c", table.attr = 'class="deck-table tight"')
+  kable(format = "html", escape = FALSE, align = "c", table.attr = 'class="deck-table tight sp-table"')
 ```
 
 .book-tag[Shortcut: SP = ΣXY − (ΣX)(ΣY) / n = `r format(sum(eight$d$X * eight$d$Y), big.mark = ",")` − (`r sum(eight$d$X)` × `r sum(eight$d$Y)`) / `r eight$n` = `r fmt(eight$sp, 0)`]
@@ -702,20 +691,25 @@ SP alone depends on the scale: score the tests out of 100, and SP grows. Dividin
 
 # r² is the share we can predict
 
-```{r r2-table, results="asis"}
-tribble(
-  ~Group, ~r, ~`r²`, ~`In words`,
-  "Our 8 students", fmt(eight$r, 3), fmt(eight$r^2, 3),
-  paste(pct(eight$r^2, 1), "of Y's variability can be predicted from X"),
-  paste("All", all$n, "students"), fmt(all$r, 3), fmt(all$r^2, 3),
-  paste(pct(all$r^2, 1), "of Y's variability can be predicted from X")
-) %>%
-  kable(format = "html", align = "lccl", table.attr = 'class="deck-table"')
+.pull-left[
+.box-inv-6.small[Our 8 students: r = `r fmt(eight$r, 3)`]
+
+```{r share-8, fig.width=5.4, fig.height=2.3, out.width="92%", fig.alt=paste0("Two circles, for baseline and endline scores, that overlap in ", pct(eight$r^2, 1), " of each circle's area.")}
+shared_variance(eight$r^2, "Baseline", "Endline", pct(eight$r^2, 1))
 ```
+]
 
-.box-inv-6.small.sp-after-half[r = `r fmt(all$r)` doesn't mean half. It means about a quarter of the variability is shared]
+.pull-right[
+.box-inv-6.small[All `r all$n` students: r = `r fmt(all$r, 3)`]
 
-.box-6.small[r² works like η̂² in ANOVA: a share of the total. It's our effect size]
+```{r share-all, fig.width=5.4, fig.height=2.3, out.width="92%", fig.alt=paste0("Two circles, for baseline and endline scores, that overlap in ", pct(all$r^2, 1), " of each circle's area.")}
+shared_variance(all$r^2, "Baseline", "Endline", pct(all$r^2, 1))
+```
+]
+
+.box-6.small[r = `r fmt(all$r)` doesn't mean half. It means about a quarter of the variability is shared]
+
+.box-inv-6.small[r² works like η̂² in ANOVA: a share of the total. It's our effect size]
 
 .book-tag[In the book: r² is the coefficient of determination]
 
@@ -1276,4 +1270,6 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+table.deck-table.sp-table { font-size: 0.66em; margin-top: 0; }
 ```

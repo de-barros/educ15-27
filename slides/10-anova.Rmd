@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
 plain <- function(x, d = 2) formatC(x, format = "f", digits = d)  # no comma, for math
@@ -225,9 +210,7 @@ class: title title-8
 
 .box-inv-6.small[Do these groups differ in the population?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -244,13 +227,14 @@ class: title title-8
 
 # Same four steps, more means
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the means of two or more populations]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: how large must F be to count as unexpected?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample from each population. How unexpected is the spread between the group means, given the spread within the groups?]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+```{r cycle-plot, fig.width=11.5, fig.height=4.6, out.width="96%", fig.alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a hypothesis about the means of two or more populations. 2, set the criteria: how large must F be to count as unexpected? 3, observe a sample from each population: how unexpected is the spread between the group means, given the spread within the groups? 4, reject or maintain the null hypothesis."}
+cycle_plot(c(
+  "1. State a hypothesis about\nthe means of two or\nmore populations",
+  "2. Set the criteria:\nhow large an F would\nbe unexpected?",
+  "3. Observe a sample from each.\nIs there more spread between\nthe groups than within?",
+  "4. Reject or\nmaintain it"
+))
+```
 
 ???
 
@@ -291,7 +275,9 @@ class: title title-1
 
 ```{r center-plot, fig.width=11, fig.height=3.9, out.width="90%", fig.alt=paste0("Three histograms of baseline math scores, one per Mindspark center. All three are bell-shaped, span about the same scores, and overlap almost fully. The means are ", fmt(chh$M), " in Chhatarpur, ", fmt(gov$M), " in Govindpuri and ", fmt(tek$M), " in Tekhand.")}
 ggplot(center_pct, aes(x = score, y = pct)) +
-  geom_col(fill = clr_soft, width = 0.85) +
+  geom_col(aes(fill = panel, color = panel), width = 0.85, linewidth = 0.4) +
+  scale_fill_manual(values = c(clr_blue_fill, clr_gold_fill, clr_green_fill), guide = "none") +
+  scale_color_manual(values = c(clr_blue, clr_gold, clr_green), guide = "none") +
   geom_vline(aes(xintercept = M), color = clr_mean, linewidth = 1.2) +
   geom_text(data = distinct(center_pct, panel, M), aes(x = 13.5, y = 16.5, label = paste("M =", fmt(M))),
             hjust = 0, color = clr_mean, size = 6.5, fontface = "bold", family = "Fira Sans Condensed",
@@ -325,6 +311,7 @@ ggplot(tests, aes(x = c, y = 100 * rate)) +
   label_text(3, 23, paste0("3 tests: ", round(100 * rate_at(3)), "%"), clr_mean, hjust = 0.5) +
   label_text(9.8, 45, paste0("10 tests: ", round(100 * rate_at(10)), "%"), clr_mean, hjust = 1) +
   label_text(10, 1, "The 5% we meant to risk", clr_median, hjust = 1, size = 6) +
+  hand_note(5.6, 36, "uh-oh!", size = 13) +
   scale_x_continuous(breaks = 1:10) +
   scale_y_continuous(limits = c(0, 48), breaks = seq(0, 40, 10), labels = ~ paste0(.x, "%")) +
   labs(x = "Number of tests", y = "At least one\nfalse alarm") +
@@ -376,7 +363,7 @@ With α = 0.05, 20 true null hypotheses give an average of one false alarm. That
 # One question about all the means
 
 <div class="math-display">\[
-H_0\!: \mu_1 = \mu_2 = \mu_3
+H_0\!: \color{#0078c8}{\mu_1} = \color{#8f5f00}{\mu_2} = \color{#1d7a37}{\mu_3}
 \]</div>
 
 .pull-left[
@@ -411,7 +398,8 @@ Two or more factors at once is a factorial design. Regression picks that up in T
 
 ```{r spread-plot, fig.width=11, fig.height=3.5, out.width="86%", fig.alt="Two panels, each with three rows of dots for three groups. In both, the group means are 8, 12 and 16, marked with a tick. In the left panel, each group's dots sit tight around its mean, so the groups are clearly apart. In the right panel, each group's dots spread widely and the groups overlap heavily."}
 ggplot(toy_all, aes(x = score, y = label)) +
-  geom_point(color = clr_bar, size = 4, alpha = 0.85) +
+  geom_point(aes(color = label), size = 4.5) +
+  scale_color_manual(values = c(clr_blue, clr_gold, clr_green), guide = "none") +
   geom_point(data = toy_means, aes(x = center, y = label), shape = 124, size = 11, color = clr_mean) +
   facet_wrap(vars(spread), nrow = 1) +
   scale_x_continuous(breaks = seq(0, 24, 4)) +
@@ -624,25 +612,14 @@ class: title title-6
 
 # The total splits into two parts
 
-.box-6.medium.tree-top[Total variability]
-
-<div class="tree-arrows" aria-hidden="true"><span>↙</span><span>↘</span></div>
-
-.pull-left[
-.box-inv-6.medium[Between the groups]
-
-.box-inv-6.small[Any real differences, plus chance]
-
-.box-6.small[Goes on top of F]
-]
-
-.pull-right[
-.box-inv-6.medium[Within the groups]
-
-.box-inv-6.small[Chance only]
-
-.box-6.small[Goes on the bottom of F]
-]
+```{r split-plot, fig.width=11, fig.height=4.6, out.width="90%", fig.alt="A tree. Total variability, or how far every score sits from the overall mean, splits into two parts. Between the groups: any real differences, plus chance. It goes on top of F. Within the groups: chance only. It goes on the bottom of F. A handwritten note calls the second part the error term."}
+split_plot(
+  c("Total variability", "Every score, from the overall mean"),
+  c("Between the groups", "Any real differences, plus chance.\nGoes on top of F"),
+  c("Within the groups", "Chance only.\nGoes on the bottom of F"),
+  notes = c(NA, "a.k.a. \"the error term\"")
+)
+```
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e.]
 
@@ -876,13 +853,13 @@ curve_f <- tibble(x = f_grid, y = df(f_grid, base$df_b, base$df_w))
 shade_f <- filter(curve_f, x >= base$crit)
 
 ggplot(curve_f, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft) +
-  geom_area(data = shade_f, fill = clr_bar) +
-  geom_line(color = clr_median, linewidth = 1) +
-  annotate("segment", x = base$f, xend = base$f, y = 0, yend = 0.34, color = clr_mean, linewidth = 1.4) +
-  annotate("segment", x = base$crit, xend = base$crit, y = 0, yend = 0.2, color = clr_median, linewidth = 1.2) +
-  label_text(base$f + 0.06, 0.39, paste("Our F =", fmt(base$f)), clr_mean, hjust = 0) +
-  label_text(base$crit - 0.08, 0.235, paste("Cutoff:", fmt(base$crit)), hjust = 1) +
+  geom_area(fill = clr_curve_fill) +
+  geom_area(data = shade_f, fill = clr_curve) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
+  annotate("segment", x = base$f, xend = base$f, y = 0, yend = 0.34, color = clr_median, linewidth = 1.8) +
+  annotate("segment", x = base$crit, xend = base$crit, y = 0, yend = 0.2, color = clr_curve, linewidth = 1.2) +
+  label_text(base$f + 0.06, 0.39, paste("Our F =", fmt(base$f)), clr_median, hjust = 0) +
+  label_text(base$crit - 0.08, 0.235, paste("Cutoff:", fmt(base$crit)), clr_curve, hjust = 1) +
   scale_x_continuous(breaks = 0:6) +
   labs(x = paste0("F(", base$df_b, ", ", base$df_w, ")"), y = NULL) +
   theme_slides() +
@@ -973,19 +950,23 @@ There are many such tests. The book covers Tukey's and Scheffé's. We use Bonfer
 
 # Bonferroni: split α across tests
 
+.news-left[
+.picture[![A newspaper front page: Green jelly beans linked to acne! 95% confidence. Only 5% chance of coincidence.](img/xkcd-news.png)]
+]
+
+.news-right[
 <div class="math-display">\[
 \alpha_{\text{adjusted}} = \frac{\alpha}{\text{tests}} = \frac{0.05}{3} = `r fmt(alpha_adj, 4)`
 \]</div>
 
-.pull-left[
 .box-inv-3.small[Test each pair at `r fmt(alpha_adj, 4)`, not 0.05]
-]
 
-.pull-right[
 .box-inv-3.small[Overall: 1 − (1 − `r fmt(alpha_adj, 4)`)³ = `r fmt(family_adj, 3)`]
-]
 
 .box-3.small[That's just under 0.05, as we wanted. Bonferroni plays it a little safe]
+]
+
+.source[Randall Munroe, "Significant," [xkcd 882](https://xkcd.com/882/), CC BY-NC 2.5.]
 
 ???
 
@@ -1263,4 +1244,6 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+
 ```

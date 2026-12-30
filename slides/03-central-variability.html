@@ -4,7 +4,7 @@
     <title>Central tendency and variability</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
   </head>
   <body>
     <textarea id="source">
@@ -69,9 +70,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-middle-3[
@@ -298,7 +297,7 @@ class: title title-6
 
 ---
 
-class: title title-6 long-title
+class: title title-6 long-title one-line
 
 # So which one should you report?
 
@@ -333,15 +332,13 @@ class: title title-6 long-title
 
 # The range: how far the scores stretch
 
-.box-6.medium.sp-after-half[Range = highest score − lowest score]
+&lt;img src="03-central-variability_files/figure-html/range-plot-1.png" alt="Bar chart of baseline math scores. The bars at the lowest score, 0, and the highest score, 26, are gold. An arrow above the bars stretches from one to the other and is labeled 26 points." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small.sp-after-half[
-In our data: 26 − 0 = 26 points
-]
+.box-6.small.sp-after-half[Range = highest score − lowest score]
 
-.box-inv-6.small[
-It's easy to find, but only two scores set it
-]
+.box-inv-6.small[It's easy to find, but only two scores set it]
+
+.source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
 
@@ -351,7 +348,7 @@ The book also defines the range with real limits for continuous variables. That 
 
 # The interquartile range: the middle 50%
 
-&lt;img src="03-central-variability_files/figure-html/iqr-plot-1.png" alt="Bar chart of baseline math scores. Bars from 9 to 14, the middle of the scores, are dark, and the rest are pale. Vertical lines mark the first quartile at 9 and the third quartile at 14." width="86%" style="display: block; margin: auto;" /&gt;
+&lt;img src="03-central-variability_files/figure-html/iqr-plot-1.png" alt="Bar chart of baseline math scores. Bars from 9 to 14, the middle of the scores, are gold, and the rest are light blue. Vertical lines mark the first quartile at 9 and the third quartile at 14." width="86%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-6.small[IQR = 14 − 9 = 5 points. One extreme student can't move it]
 
@@ -463,37 +460,14 @@ Why square? Deviations from the mean always add up to zero, so their plain avera
 
 # Four steps to the standard deviation
 
-&lt;table class="deck-table"&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt; Step &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; In symbols &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; Our five students &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; 1. Find each deviation &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; \(X - \mu\) &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; The table we just built &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; 2. Square them and add them up &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; \(SS = \sum (X - \mu)^2\) &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; SS = 32.8 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; 3. Average them: the variance &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; \(\sigma^2 = SS / N\) &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; 32.8 / 5 = 6.56 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; 4. Take the root: the SD &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; \(\sigma = \sqrt{\sigma^2}\) &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; √6.56 = 2.56 &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
+&lt;div class="cards"&gt;
+&lt;div class="card blue"&gt;&lt;strong&gt;1. Find each deviation&lt;/strong&gt;\(X - \mu\)&lt;span class="value"&gt;The table we just built&lt;/span&gt;&lt;/div&gt;
+&lt;div class="card gold"&gt;&lt;strong&gt;2. Square them and add them up&lt;/strong&gt;\(SS = \sum (X - \mu)^2\)&lt;span class="value"&gt;SS = 32.8&lt;/span&gt;&lt;/div&gt;
+&lt;div class="card green"&gt;&lt;strong&gt;3. Average them: the variance&lt;/strong&gt;\(\sigma^2 = SS / N\)&lt;span class="value"&gt;32.8 / 5 = 6.56&lt;/span&gt;&lt;/div&gt;
+&lt;div class="card purple"&gt;&lt;strong&gt;4. Take the root: the SD&lt;/strong&gt;\(\sigma = \sqrt{\sigma^2}\)&lt;span class="value"&gt;√6.56 = 2.56&lt;/span&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+.hand.center[SS stands for the "sum of squares"]
 
 .box-3.small[Variance is the average squared distance. The SD puts it back in points]
 
@@ -501,7 +475,7 @@ Why square? Deviations from the mean always add up to zero, so their plain avera
 
 # We rarely see the whole population
 
-&lt;img src="03-central-variability_files/figure-html/spread-plot-1.png" alt="Bar chart of all 619 baseline math scores, spanning 0 to 26, with five dark diamonds below it showing one random sample of five students. The five diamonds cover a narrower span than the full set of scores." width="86%" style="display: block; margin: auto;" /&gt;
+&lt;img src="03-central-variability_files/figure-html/spread-plot-1.png" alt="Bar chart of all 619 baseline math scores, spanning 0 to 26, with five pink diamonds below it showing one random sample of five students. The five diamonds cover a narrower span than the full set of scores." width="86%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-3.small[A small sample rarely catches the extreme scores, so it tends to look less spread out than its population]
 
@@ -510,7 +484,7 @@ Why square? Deviations from the mean always add up to zero, so their plain avera
 ---
 
 layout: false
-class: title title-8 long-title
+class: title title-8 long-title one-line
 
 # Predict it: Treat the 619 students as a population
 
@@ -807,6 +781,11 @@ table.deck-table td {
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }
+}
+
+.remark-slide-content.long-title.one-line h1 {
+  margin-top: -78px;
+  margin-bottom: 77px;
 }
 &lt;/style&gt;
     </textarea>

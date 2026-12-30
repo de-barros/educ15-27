@@ -4,7 +4,7 @@
     <title>Regression: is the slope real?</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -80,11 +81,7 @@ class: title title-8
 
 .box-inv-6.small[Is the slope real?]
 
-.here-row[
-**We are here**
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
-]
+&lt;div class="we-are-here low"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -101,13 +98,7 @@ class: title title-8
 
 # Same four steps, one new statistic
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the slope in the population]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: how far from 0 must our slope be to count as unexpected?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample and find b. How unexpected is it, if the true line is flat?]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+&lt;img src="13-regression-inference_files/figure-html/cycle-plot-1.png" alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a hypothesis about the slope in the population. 2, set the criteria: how far from 0 must our slope be to count as unexpected? 3, observe a sample and find b: how unexpected is it, if the true line is flat? 4, reject or maintain the null hypothesis." width="96%" style="display: block; margin: auto;" /&gt;
 
 ???
 
@@ -146,7 +137,7 @@ class: title title-1
 
 # Eight students at a time, the line swings
 
-&lt;img src="13-regression-inference_files/figure-html/swing-plot-1.png" alt="The scatter plot of 539 students in pale dots, with baseline math on the horizontal axis and endline math on the vertical axis. A thick dark line shows their slope of 0.76. Thirty thin lines, one from each random sample of 8 students, cross it at many angles. Some are nearly flat, and others are much steeper." width="82%" style="display: block; margin: auto;" /&gt;
+&lt;img src="13-regression-inference_files/figure-html/swing-plot-1.png" alt="The scatter plot of 539 students in pale dots, with baseline math on the horizontal axis and endline math on the vertical axis. A thick red line shows their slope of 0.76. Thirty thin lines, one from each random sample of 8 students, cross it at many angles. Some are nearly flat, and others are much steeper." width="82%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-1.small[Treat our 539 students as a population. Each sample of 8 gets its own line]
 
@@ -279,7 +270,7 @@ Panel 3's axis fits itself to each preset, so read its numbers before comparing 
 
 # Our 8 students' b came from the far tail
 
-&lt;img src="13-regression-inference_files/figure-html/pile-plot-1.png" alt="Histogram of b across 20,000 samples of 8 students, drawn from all 539. It's centered on 0.76, the slope of all students, and most values fall between −0.48 and 1.87. A red line at 2.25, the slope of our 8 students, sits far out in the right tail." width="82%" style="display: block; margin: auto;" /&gt;
+&lt;img src="13-regression-inference_files/figure-html/pile-plot-1.png" alt="Histogram of b across 20,000 samples of 8 students, drawn from all 539. It's centered on 0.76, the slope of all students, and most values fall between −0.48 and 1.87. A dark blue line at 2.25, the slope of our 8 students, sits far out in the right tail." width="82%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-1.small[The middle 95% runs from −0.48 to 1.87, and only 0.9% of samples reach 2.25. The SD of this pile is the standard error of b]
 
@@ -781,27 +772,11 @@ class: title title-3
 # ANOVA's split works for a line
 
 .pull-left[
-.tree-top.box-3.small[SS&lt;sub&gt;Y&lt;/sub&gt; = 180.0]
-
-&lt;div class="tree-arrows" aria-hidden="true"&gt;&lt;span&gt;↙&lt;/span&gt;&lt;span&gt;↘&lt;/span&gt;&lt;/div&gt;
-
-.tree-row[
-.box-inv-3.small[SS&lt;sub&gt;regression&lt;/sub&gt;&lt;br&gt;r²SS&lt;sub&gt;Y&lt;/sub&gt; = 121.5]
-
-.box-inv-3.small[SS&lt;sub&gt;residual&lt;/sub&gt;&lt;br&gt;(1 − r²)SS&lt;sub&gt;Y&lt;/sub&gt; = 58.5]
-]
+&lt;img src="13-regression-inference_files/figure-html/split-ss-1.png" alt="A tree. The SS of Y, 180.0, splits into regression, r squared times that SS, or 121.5, and residual, 1 minus r squared times that SS, or 58.5." width="100%" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
-.tree-top.box-3.small[df&lt;sub&gt;Y&lt;/sub&gt; = n − 1 = 7]
-
-&lt;div class="tree-arrows" aria-hidden="true"&gt;&lt;span&gt;↙&lt;/span&gt;&lt;span&gt;↘&lt;/span&gt;&lt;/div&gt;
-
-.tree-row[
-.box-inv-3.small[df&lt;sub&gt;regression&lt;/sub&gt;&lt;br&gt;1]
-
-.box-inv-3.small[df&lt;sub&gt;residual&lt;/sub&gt;&lt;br&gt;n − 2 = 6]
-]
+&lt;img src="13-regression-inference_files/figure-html/split-df-1.png" alt="A second tree. The df of Y, n minus 1, or 7, splits into 1 for regression and n minus 2, or 6, for residual." width="100%" style="display: block; margin: auto;" /&gt;
 ]
 
 .box-3.small[Regression plays the part of between. Residual plays the part of within]

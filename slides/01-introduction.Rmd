@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 
@@ -229,11 +214,11 @@ class: title title-1 long-title
 ```{r work-edtech, results="asis"}
 tribble(
   ~Size, ~Partners,
-  "240 government schools", "State Government of Haryana, Avanti Fellows, USAID DIV",
-  "250 early-childhood centers", "State Government of Uttarakhand, Dost Education, The Agency Fund",
-  "30 government schools", "State Government of Rajasthan, Educational Initiatives, Douglas B. Marshall Foundation"
+  "<img class='flag' src='img/flag-india.png' alt='India'>240 government schools", "State Government of Haryana, Avanti Fellows, USAID DIV",
+  "<img class='flag' src='img/flag-india.png' alt='India'>250 early-childhood centers", "State Government of Uttarakhand, Dost Education, The Agency Fund",
+  "<img class='flag' src='img/flag-india.png' alt='India'>30 government schools", "State Government of Rajasthan, Educational Initiatives, Douglas B. Marshall Foundation"
 ) %>%
-  kable(format = "html", table.attr = 'class="deck-table tight work"')
+  kable(format = "html", escape = FALSE, table.attr = 'class="deck-table tight work"')
 ```
 
 .box-inv-1.tiny-box[Assisting teachers in adjusting and improving their instruction]
@@ -241,12 +226,12 @@ tribble(
 ```{r work-teachers, results="asis"}
 tribble(
   ~Size, ~Partners,
-  "292 government schools", "State Government of Karnataka, Akshara Foundation, Omidyar",
-  "209 government schools", "Cambodia Ministry of Education, Youth and Sport, The World Bank",
-  "273 government schools", "Zambia Ministry of Education, TaRL Africa, VVOB, KIX",
-  "500+ government schools", "Morocco Ministry of National Education, Pratham, J-PAL, Harvard"
+  "<img class='flag' src='img/flag-india.png' alt='India'>292 government schools", "State Government of Karnataka, Akshara Foundation, Omidyar",
+  "<img class='flag' src='img/flag-cambodia.png' alt='Cambodia'>209 government schools", "Cambodia Ministry of Education, Youth and Sport, The World Bank",
+  "<img class='flag' src='img/flag-zambia.png' alt='Zambia'>273 government schools", "Zambia Ministry of Education, TaRL Africa, VVOB, KIX",
+  "<img class='flag' src='img/flag-morocco.png' alt='Morocco'>500+ government schools", "Morocco Ministry of National Education, Pratham, J-PAL, Harvard"
 ) %>%
-  kable(format = "html", table.attr = 'class="deck-table tight work"')
+  kable(format = "html", escape = FALSE, table.attr = 'class="deck-table tight work"')
 ```
 
 ---
@@ -562,9 +547,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We start here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We start<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-middle-3[
@@ -599,10 +582,10 @@ class: title title-6
 ```{r purposes-table, results="asis"}
 tribble(
   ~` `, ~Description, ~Prediction, ~Explanation,
-  "Netflix", "Which movie was watched most?", "What's your next show?", "What's the effect of the time of day on what you pick?",
-  "SNAP", "What % of students are eligible?", "Who will enroll?", "What's the effect of SNAP on poverty?"
+  "🍿 Netflix", "Which movie was watched most?", "What's your next show?", "What's the effect of the time of day on what you pick?",
+  "🍎 SNAP", "What % of students are eligible?", "Who will enroll?", "What's the effect of SNAP on poverty?"
 ) %>%
-  kable(format = "html", table.attr = 'class="deck-table"')
+  kable(format = "html", table.attr = 'class="deck-table purposes"')
 ```
 
 .box-6.small[Before you pick a method, ask which of the three you're trying to do]
@@ -617,7 +600,7 @@ class: title title-6 long-title one-line
 
 # Prediction focuses on Y. Explanation focuses on one X
 
-```{r venn-plot, fig.width=11, fig.height=4.8, out.width="92%", fig.alt="Two diagrams of overlapping circles. On the left, a circle for the next show on Netflix overlaps five circles labeled X1 to X5, which together cover most of it. On the right, a very large circle for poverty barely touches a small circle for a program, and only the thin sliver where they overlap is highlighted and labeled as its effect."}
+```{r venn-plot, fig.width=11, fig.height=4.8, out.width="92%", fig.alt="Two diagrams of overlapping circles. On the left, a circle for the next show on Netflix overlaps five circles in different colors, labeled X1 to X5, which together cover most of it. On the right, a very large circle for poverty barely touches a small circle for a program, and only the thin sliver where they overlap is highlighted and labeled as its effect."}
 circle <- function(x0, y0, r, id) {
   tibble(angle = seq(0, 2 * pi, length.out = 200),
          x = x0 + r * cos(angle), y = y0 + r * sin(angle), id = id)
@@ -663,18 +646,21 @@ venn_y <- mutate(venn_y, panel = factor(panel, levels = panels))
 sliver <- mutate(sliver, panel = factor(panel, levels = panels))
 
 ggplot() +
-  geom_polygon(data = venn_all, aes(x = x, y = y, group = id), fill = clr_soft, alpha = 0.55,
-               color = clr_median, linewidth = 0.7) +
-  geom_polygon(data = venn_y, aes(x = x, y = y), fill = "white", alpha = 0.75,
-               color = clr_median, linewidth = 1) +
-  geom_polygon(data = sliver, aes(x = x, y = y), fill = clr_mean) +
+  geom_polygon(data = venn_all, aes(x = x, y = y, group = id, fill = id), alpha = 0.8,
+               color = clr_ink, linewidth = 0.8) +
+  geom_polygon(data = venn_y, aes(x = x, y = y), fill = "white", alpha = 0.62,
+               color = clr_ink, linewidth = 1.2) +
+  scale_fill_manual(values = c(X1 = "#c3cad1", X2 = clr_blue_fill, X3 = "#f2777a", X4 = clr_gold_fill,
+                               X5 = "#c79be0", X = clr_green_fill, Y = "#ffffff"), guide = "none") +
+  geom_polygon(data = sliver, aes(x = x, y = y), fill = "#e8590c") +
   geom_text(data = venn_labels, aes(x = x, y = y, label = label), lineheight = 0.9,
             size = 6, fontface = "bold", color = "#1f2933", family = "Fira Sans Condensed") +
   geom_segment(data = tibble(panel = factor(panels[2], levels = panels)),
-               aes(x = 2.75, xend = 2.05, y = 0.95, yend = 0.2), color = clr_mean, linewidth = 0.9) +
-  geom_text(data = tibble(x = 3, y = 1.15, label = "Its effect", panel = factor(panels[2], levels = panels)),
-            aes(x = x, y = y, label = label), size = 6, fontface = "bold", color = clr_mean,
-            family = "Fira Sans Condensed") +
+               aes(x = 2.8, xend = 2.08, y = 0.95, yend = 0.2), color = clr_note, linewidth = 0.9,
+               arrow = arrow(length = unit(0.12, "inches"), type = "closed")) +
+  geom_text(data = tibble(x = 3, y = 1.15, label = "its effect!", panel = factor(panels[2], levels = panels)),
+            aes(x = x, y = y, label = label), size = 9.5, fontface = "bold", color = clr_note,
+            family = "Caveat", angle = 4) +
   facet_wrap(vars(panel), nrow = 1) +
   coord_equal(xlim = c(-2.85, 3.9), ylim = c(-2.85, 2.85)) +
   theme_void(base_size = 19, base_family = "Fira Sans Condensed") +
@@ -693,27 +679,21 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 
 .box-6.small.sp-after-half[Adaptive learning software in after-school centers in Delhi, India]
 
-.pull-left-3[
-.box-inv-6.medium[`r n_all`]
-
-.center.small[students]
+.pull-left[
+.picture-study[![Children sitting in rows at desktop computers in a Mindspark center, under a painted rainbow and a wall of number charts](img/mindspark-center.jpg)]
 ]
 
-.pull-middle-3[
-.box-inv-6.medium[`r n_centers`]
+.pull-right[
+.number[**`r n_all`** students]
 
-.center.small[centers]
-]
+.number[**`r n_centers`** centers]
 
-.pull-right-3[
-.box-inv-6.medium[`r round(pct_grade69)`%]
-
-.center.small[in grades 6 to 9]
+.number[**`r round(pct_grade69)`%** in grades 6 to 9]
 ]
 
 .box-6.small[You'll work with the real data in the labs]
 
-.source[Data: Muralidharan, Singh, and Ganimian (2019).]
+.source[Photo and data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
 
@@ -726,6 +706,8 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 .pull-left[
 .box-6.small[Treatment]
 
+<img class="group-of-people" src="img/people-group.png" alt="" role="presentation">
+
 .center.small[`r n_treat` students got the program]
 
 .box-inv-6.medium[`r fmt(end_treat)`]
@@ -735,6 +717,8 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 
 .pull-right[
 .box-6.small[Control]
+
+<img class="group-of-people" src="img/people-group.png" alt="" role="presentation">
 
 .center.small[`r n_control` students were promised it later]
 
@@ -757,31 +741,8 @@ The endline data has `r n_end` students.
 
 # From population to sample, and back
 
-```{r cycle-plot, fig.width=10, fig.height=4.4, out.width="84%", fig.alt="A cycle of four arrows. From the population, all the people we care about, an arrow leads to the step of selecting a sample. The next arrow leads to the sample, the people in the study. The next leads to the step of generalizing the results, and the last arrow returns to the population."}
-cycle_text <- tribble(
-  ~x, ~y, ~label, ~face,
-  0, 1, "The population\nAll the people we care about", "bold",
-  1.05, 0, "We select\na sample", "plain",
-  0, -1, "The sample\nThe people in our study", "bold",
-  -1.05, 0, "We generalize\nthe results", "plain"
-)
-
-cycle_arrows <- tribble(
-  ~x, ~y, ~xend, ~yend,
-  0.56, 0.86, 1.02, 0.28,
-  1.02, -0.28, 0.56, -0.86,
-  -0.56, -0.86, -1.02, -0.28,
-  -1.02, 0.28, -0.56, 0.86
-)
-
-ggplot() +
-  geom_curve(data = cycle_arrows, aes(x = x, y = y, xend = xend, yend = yend),
-             curvature = -0.25, linewidth = 1.8, color = clr_bar,
-             arrow = arrow(length = unit(0.22, "inches"), type = "closed")) +
-  geom_text(data = cycle_text, aes(x = x, y = y, label = label, fontface = face),
-            size = 6.5, lineheight = 0.95, color = "#1f2933", family = "Fira Sans Condensed") +
-  coord_cartesian(xlim = c(-1.45, 1.45), ylim = c(-1.25, 1.25)) +
-  theme_void()
+```{r cycle-plot, fig.width=10, fig.height=4.7, out.width="90%", fig.alt="A cycle of four arrows. From the population, all the people we care about, an arrow leads to the step of selecting a sample. The next arrow leads to the sample, the people in the study. The next leads to the step of generalizing the results, and the last arrow returns to the population."}
+cycle_plot(size = 7.4)
 ```
 
 .source[After Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e.]
@@ -795,7 +756,7 @@ In Mindspark, the sample is the 619 students. Ask who the population might be. D
 # We use data to estimate the truth
 
 $$
-X \;\rightarrow\; M = \frac{\sum X}{n} \;\rightarrow\; \hat{\mu} \;\overset{\text{hopefully}}{\longrightarrow}\; \mu
+X \;\rightarrow\; M = \frac{\sum X}{n} \;\rightarrow\; \hat{\mu} \;\longrightarrow\; \mu
 $$
 
 ```{r chain-table, results="asis"}
@@ -805,6 +766,8 @@ tribble(
 ) %>%
   kable(format = "html", align = "cccc", table.attr = 'class="deck-table"')
 ```
+
+.hand.hopefully[hopefully! ✌️]
 
 .box-6.small[A *parameter* describes a population. A *statistic* describes a sample]
 
@@ -1291,12 +1254,12 @@ Meet the data. Go to your own lab, and bring a calculator and a laptop
 
 .map-left {
   float: left;
-  width: 42%;
+  width: 50%;
 }
 
 .map-right {
   float: right;
-  width: 55%;
+  width: 47%;
 }
 
 .anteater img {
@@ -1438,4 +1401,29 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+/* The Mindspark photo beside the facts */
+.picture-study img {
+  display: block;
+  margin: 0 auto;
+  height: 300px;
+  border-radius: 8px;
+}
+
+.number { font-size: 1.05em; margin: 0.1em 0; }
+
+.number strong { color: #0078c8; font-size: 1.7em; }
+
+.group-of-people { display: block; margin: 0 auto; height: 105px; }
+
+.hopefully { font-size: 1.3em; margin-left: 62%; }
+
+/* The three purposes keep their colors from "Where are we?" */
+table.purposes th:nth-child(2) { background-color: #fff3d6; }
+table.purposes th:nth-child(3) { background-color: #d9edf3; }
+table.purposes th:nth-child(4) { background-color: #f7c6c4; }
+
+.map-right table.deck-table { font-size: 0.64em; }
+
+.map-left .picture img { max-height: none; width: 100%; }
 ```

@@ -4,7 +4,7 @@
     <title>Displaying data</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
   </head>
   <body>
     <textarea id="source">
@@ -69,9 +70,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-middle-3[
@@ -121,24 +120,16 @@ class: title title-1
 
 .box-1.small.sp-after-half[Does the Mindspark program improve children's learning?]
 
-.pull-left-3[
-.box-inv-1.small[Where]
-
-After-school centers in Delhi, India
-
-.picture-small[![Children sitting in rows at desktop computers in a Mindspark center, under a painted rainbow and a wall of number charts](img/mindspark-center.jpg)]
+.pull-left[
+.picture-study[![Children sitting in rows at desktop computers in a Mindspark center, under a painted rainbow and a wall of number charts](img/mindspark-center.jpg)]
 ]
 
-.pull-middle-3[
-.box-inv-1.small[Who]
+.pull-right[
+.box-inv-1.small[**Where:** after-school centers in Delhi, India]
 
-619 children, mostly in grades 6 to 9
-]
+.box-inv-1.small[**Who:** 619 children, mostly in grades 6 to 9]
 
-.pull-right-3[
-.box-inv-1.small[What]
-
-Software that adapts to each child, plus small-group help from a teaching assistant
+.box-inv-1.small[**What:** software that adapts to each child, plus small-group help from a teaching assistant]
 ]
 
 .source[Muralidharan, Singh, and Ganimian (2019), *American Economic Review* 109(4).]
@@ -153,40 +144,14 @@ Each session was about 45 minutes on the software and 45 minutes with a teaching
 
 # A lottery split the 619 students in two
 
-.flow[
-.flow-box[
-**Population**
-
-Students like these
-]
-.flow-step[
-Sampling
-
-→
-]
-.flow-box[
-**Sample**
-
-619 children
-]
-.flow-step[
-Random assignment
-
-→
-]
-.flow-pair[
-.flow-box[
-**Treatment**, n = 314
-
-Free access now
-]
-.flow-box[
-**Control**, n = 305
-
-Promised the program later
-]
-]
-]
+&lt;div class="people "&gt;
+&lt;img src="img/people.png" alt="A large circle filled with many people in five colors. Two arrows lead to two smaller circles, each with a mix of the same colors. A laptop sits next to the lower one."&gt;
+&lt;span style="left: 143px; top: 366px;"&gt;Population:&lt;br&gt;students like these&lt;/span&gt;
+&lt;span style="left: 440px; top: 180px;"&gt;Sampling&lt;/span&gt;
+&lt;span style="left: 612px; top: 166px;"&gt;Random&lt;br&gt;assignment&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 68px;"&gt;Control, n = 305&lt;br&gt;(gets the program later)&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 250px;"&gt;Treatment, n = 314&lt;/span&gt;
+&lt;/div&gt;
 
 .box-1.small[Luck alone decided who got it. That makes this an experiment]
 
@@ -724,7 +689,7 @@ class: title title-3
 
 # A polygon swaps bars for dots and lines
 
-&lt;img src="02-displaying-data_files/figure-html/polygon-grouped-1.png" alt="The same histogram in pale blue, with a dark line on top. Each dot sits at the middle of an interval at the height of its bar, and the line drops to zero at both ends. The line rises to a peak at the interval from 10 to 14 and then falls." width="84%" style="display: block; margin: auto;" /&gt;
+&lt;img src="02-displaying-data_files/figure-html/polygon-grouped-1.png" alt="The same histogram in pale blue, with a pink line on top. Each dot sits at the middle of an interval at the height of its bar, and the line drops to zero at both ends. The line rises to a peak at the interval from 10 to 14 and then falls." width="84%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-3.small[Each dot sits at the middle of its interval. A line is easier to overlay than bars]
 
@@ -762,7 +727,7 @@ The shapes are the point. Girls and boys look much alike once we use percentages
 
 # A density plot smooths out the bumps
 
-&lt;img src="02-displaying-data_files/figure-html/density-1.png" alt="The percentage of students at each math score, shown as pale bars, with a smooth dark curve running through them. The curve has one peak near 12 and falls away evenly on both sides." width="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="02-displaying-data_files/figure-html/density-1.png" alt="The percentage of students at each math score, shown as pale bars, with a smooth red curve running through them. The curve has one peak near 12 and falls away evenly on both sides." width="80%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-3.small[It adds up a small bump at each score. You'll read these, not compute them]
 
@@ -1117,6 +1082,14 @@ strong.peak {
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }
+}
+
+/* The Mindspark photo beside the facts */
+.picture-study img {
+  display: block;
+  margin: 0 auto;
+  height: 335px;
+  border-radius: 8px;
 }
 &lt;/style&gt;
     </textarea>

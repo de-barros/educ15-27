@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -111,7 +111,7 @@ class: title title-6
 
 ```{r score-hist, echo=FALSE, fig.width=9, fig.height=4.2, out.width="85%", fig.alt="Histogram of 500 simulated test scores, roughly bell-shaped and centered at 75"}
 ggplot(scores, aes(x = score)) +
-  geom_histogram(binwidth = 2.5, fill = "#538ba2", color = "white") +
+  geom_histogram(binwidth = 2.5, fill = clr_blue_fill, color = clr_blue) +
   labs(x = "Test score", y = "Students") +
   theme_minimal(base_family = "Fira Sans Condensed", base_size = 18)
 ```

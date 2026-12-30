@@ -60,3 +60,6 @@ sim_frame <- function(alt, ..., height = 545) {
     '</div>\n'
   ))
 }
+
+# Colors, handwritten notes and recurring figures for the decks
+source(here::here("R", "slide-look.R"))

@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 pct <- function(x, d = 0) paste0(fmt(100 * x, d), "%")
@@ -209,9 +194,7 @@ class: title title-8
 .pull-middle-3[
 .box-6.medium[Prediction]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -228,13 +211,14 @@ class: title title-8
 
 # The four steps stay. Step 3 changes
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the population: H₀]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: choose α and find the critical region]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample and compute a test statistic]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+```{r cycle-plot, fig.width=11.5, fig.height=4.6, out.width="96%", fig.alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a null hypothesis about the population. 2, set the criteria: choose alpha and find the critical region. 3, observe a sample and compute a test statistic, a t if we do not know the population SD. 4, reject or maintain the null hypothesis."}
+cycle_plot(c(
+  "1. State a null hypothesis\nabout the population",
+  "2. Set the criteria:\nchoose alpha, find the\ncritical region",
+  "3. Observe a sample and\ncompute a test statistic\n(new: a t, not a z!)",
+  "4. Reject or\nmaintain it"
+))
+```
 
 ???
 
@@ -279,8 +263,8 @@ class: title title-1
 tribble(
   ~` `, ~`Non-directional H₀`, ~`Directional H₀`,
   "In symbols", "μ = 100", "μ ≤ 100",
-  "Laptops in class", "Laptops don't affect learning", "Laptops don't improve learning",
-  "Cat videos", "Cat videos don't change your happiness", "Cat videos don't make you happier"
+  "Laptops 💻", "Laptops don't affect learning", "Laptops don't improve learning",
+  "Cat videos 🐱", "Cat videos don't change your happiness", "Cat videos don't make you happier"
 ) %>%
   kable(format = "html", table.attr = 'class="deck-table"')
 ```
@@ -308,12 +292,15 @@ cut_z <- tibble(x = c(-z_two, z_two, z_one), panel = factor(panels[c(1, 1, 2)], 
                 label = c(paste0("−", fmt(z_two)), fmt(z_two), fmt(z_one)))
 
 ggplot(curve_z, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft) +
+  geom_area(fill = clr_curve_fill) +
   geom_area(data = shade_z, aes(group = part), fill = clr_mean) +
-  geom_line(color = clr_median, linewidth = 1) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
   geom_segment(data = cut_z, aes(x = x, xend = x, y = 0, yend = 0.17), color = clr_mean, linewidth = 1) +
   geom_text(data = cut_z, aes(x = x, y = 0.195, label = label), color = clr_mean, size = 6.5,
             fontface = "bold", family = "Fira Sans Condensed") +
+  geom_text(data = tibble(x = -2.45, y = 0.24, panel = factor(panels[2], levels = panels)),
+            label = "don't we care\nabout this\ntail?", size = 8.5, angle = 4, lineheight = 0.8, color = clr_note,
+            family = "Caveat", fontface = "bold") +
   facet_wrap(vars(panel), nrow = 1) +
   labs(x = "z", y = NULL) +
   theme_slides(18) +
@@ -619,12 +606,13 @@ beyond_long <- beyond %>%
          size = factor(paste("n =", n), levels = paste("n =", c(5, 25, 100))))
 
 ggplot(beyond_long, aes(x = using, y = 100 * share, fill = using)) +
-  geom_col(width = 0.75) +
+  geom_col(aes(color = using), width = 0.75, linewidth = 0.9) +
   geom_hline(yintercept = 5, linetype = "dashed", color = clr_median, linewidth = 1) +
   geom_text(aes(y = pmax(100 * share, 5.6), label = pct(share, 1)), vjust = -0.3, size = 6.5, fontface = "bold", color = clr_median,
             family = "Fira Sans Condensed") +
   facet_wrap(vars(size), nrow = 1) +
-  scale_fill_manual(values = c(clr_soft, clr_bar), guide = "none") +
+  scale_fill_manual(values = c(clr_gold_fill, clr_blue), guide = "none") +
+  scale_color_manual(values = c(clr_gold, clr_blue), guide = "none") +
   scale_y_continuous(limits = c(0, 14), breaks = c(0, 5, 10)) +
   labs(x = NULL, y = "% beyond ±1.96") +
   theme_slides(18)
@@ -646,7 +634,7 @@ The picture uses `r reps_text` samples of each size.
 
 ```{r sd-hat-plot, fig.width=10, fig.height=3.9, out.width="84%", fig.alt=paste0("Histogram of sigma hat across samples of 5 math scores, spread widely from about 1 to 7, with a dashed line at the true sigma of ", fmt(sigma), ". About ", pct(share_low), " of the samples fall below the line.")}
 ggplot(five, aes(x = sd_hat)) +
-  geom_histogram(aes(fill = sd_hat < sigma), binwidth = 0.25, boundary = sigma, color = "white") +
+  geom_histogram(aes(fill = sd_hat < sigma), binwidth = 0.25, boundary = sigma, color = clr_blue, linewidth = 0.4) +
   geom_vline(xintercept = sigma, color = clr_median, linewidth = 1.2, linetype = "dashed") +
   annotate("text", x = sigma + 0.15, y = Inf, vjust = 1.4, hjust = 0, label = paste("True σ =", fmt(sigma)),
            color = clr_median, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
@@ -711,10 +699,10 @@ cut_t <- tibble(x = c(-1, 1) %>% rep(each = 4) * rep(qt(0.975, df_show), 2),
                 panel = factor(rep(t_panels, 2), levels = t_panels))
 
 ggplot(curve_t, aes(x = x)) +
-  geom_area(aes(y = t), fill = clr_soft) +
-  geom_line(aes(y = t), color = clr_median, linewidth = 1.1) +
-  geom_line(aes(y = z), color = clr_mean, linewidth = 1.1, linetype = "dashed") +
-  geom_segment(data = cut_t, aes(x = x, xend = x, y = 0, yend = 0.12), color = clr_median, linewidth = 1) +
+  geom_area(aes(y = t), fill = clr_curve_fill) +
+  geom_line(aes(y = t), color = clr_curve, linewidth = 1.1) +
+  geom_line(aes(y = z), color = clr_median, linewidth = 1.1, linetype = "dashed") +
+  geom_segment(data = cut_t, aes(x = x, xend = x, y = 0, yend = 0.12), color = clr_curve, linewidth = 1) +
   facet_wrap(vars(panel), nrow = 1) +
   scale_x_continuous(breaks = c(-4, -2, 0, 2, 4), labels = c("−4", "−2", "0", "2", "4")) +
   labs(x = "Solid: t. Dashed: normal. Ticks: the 5% cutoffs", y = NULL) +
@@ -799,13 +787,13 @@ mark_dec <- tibble(x = c(ex_z, ex_t), label = c(paste("z =", fmt(ex_z)), paste("
                    panel = factor(decide_panels, levels = decide_panels))
 
 ggplot(curve_dec, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft) +
-  geom_area(data = shade_dec, aes(group = part), fill = clr_bar) +
-  geom_line(color = clr_median, linewidth = 1) +
-  geom_segment(data = mark_dec, aes(x = x, xend = x, y = 0, yend = 0.25), color = clr_mean, linewidth = 1.4) +
-  geom_text(data = mark_dec, aes(x = x, y = 0.28, label = label), color = clr_mean, hjust = 0, nudge_x = -0.1,
+  geom_area(fill = clr_curve_fill) +
+  geom_area(data = shade_dec, aes(group = part), fill = clr_curve) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
+  geom_segment(data = mark_dec, aes(x = x, xend = x, y = 0, yend = 0.25), color = clr_median, linewidth = 1.8) +
+  geom_text(data = mark_dec, aes(x = x, y = 0.28, label = label), color = clr_median, hjust = 0, nudge_x = -0.1,
             size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
-  geom_text(data = mark_dec, aes(x = -3, y = 0.1, label = paste("Cutoffs:\n±", cut)), color = clr_median,
+  geom_text(data = mark_dec, aes(x = -3, y = 0.1, label = paste("Cutoffs:\n±", cut)), color = clr_curve,
             size = 5.5, lineheight = 0.9, fontface = "bold", family = "Fira Sans Condensed") +
   facet_wrap(vars(panel), nrow = 1) +
   labs(x = NULL, y = NULL) +
@@ -933,13 +921,15 @@ d_curves <- bind_rows(
   tibble(x = score_grid, y = dnorm(score_grid, pow_mean, sim_sd), pop = "True")
 )
 
-ggplot(d_curves, aes(x = x, y = y, linetype = pop)) +
-  geom_line(color = clr_median, linewidth = 1.2) +
-  annotate("segment", x = sim_mu, xend = pow_mean, y = 0.03, yend = 0.03, color = clr_mean, linewidth = 1.2,
+ggplot(d_curves, aes(x = x, y = y, linetype = pop, color = pop, fill = pop)) +
+  geom_area(position = "identity", alpha = 0.5, linewidth = 1.2) +
+  scale_fill_manual(values = c(H0 = clr_curve_fill, True = clr_blue_fill), guide = "none") +
+  scale_color_manual(values = c(H0 = clr_curve, True = clr_blue), guide = "none") +
+  annotate("segment", x = sim_mu, xend = pow_mean, y = 0.03, yend = 0.03, color = clr_median, linewidth = 1.2,
            arrow = arrow(length = unit(0.18, "in"), ends = "both", type = "closed")) +
-  label_text(sim_mu - 17, 0.0245, "H₀: μ = 100", hjust = 1) +
-  label_text(pow_mean + 17, 0.0245, paste("True μ =", pow_mean), hjust = 0) +
-  label_text((sim_mu + pow_mean) / 2, 0.0335, paste("d =", fmt(d_pop)), clr_mean) +
+  label_text(sim_mu - 17, 0.0245, "H₀: μ = 100", clr_curve, hjust = 1) +
+  label_text(pow_mean + 17, 0.0245, paste("True μ =", pow_mean), clr_blue, hjust = 0) +
+  label_text((sim_mu + pow_mean) / 2, 0.0335, paste("d =", fmt(d_pop)), clr_median) +
   scale_linetype_manual(values = c(H0 = "dashed", True = "solid"), guide = "none") +
   scale_x_continuous(breaks = seq(60, 160, 20)) +
   scale_y_continuous(limits = c(0, 0.036)) +
@@ -1093,13 +1083,23 @@ class: title title-7
 
 # You already know the margin of error
 
-.box-7.medium.sp-after-half[A poll: 52% say yes, ± 3 points]
+.pull-left[
+.picture-poll[![Chart of national polls for the 2024 presidential election, from July to October 15, 2024. A blue line for Harris ends at 48.5 percent and a red line for Trump ends at 46.1 percent. Each line has a shaded band around it.](img/poll-538.png)]
 
-.box-inv-7.small.sp-after-half[Election polls report one, and charts draw it as a band around the line]
+<div class="hand">See the shaded bands?</div>
+]
 
-.box-inv-7.small.sp-after-half[It's about two standard errors: how far off this estimate might be]
+.pull-right[
+.box-7.small[A poll: 52% say yes, ± 3 points]
+
+.box-inv-7.small[Election polls report one, and charts draw it as a band around the line]
+
+.box-inv-7.small[It's about two standard errors: how far off this estimate might be]
 
 .box-7.small[That's the standard error's first job from Topic 6. Now, for a mean]
+]
+
+.source[Chart: FiveThirtyEight, national polling averages, October 15, 2024.]
 
 ???
 
@@ -1137,10 +1137,10 @@ Same ingredients as the test: M, a cutoff and a standard error. They're only arr
 
 ```{r ci-plot, fig.width=10, fig.height=2.9, out.width="84%", fig.alt=paste0("A number line of possible values of the population mean, with a point at the sample mean of 106 and a bar running from ", fmt(ex_ci_t[1]), " to ", fmt(ex_ci_t[2]), ".")}
 ggplot() +
-  annotate("segment", x = ex_ci_t[1], xend = ex_ci_t[2], y = 0, yend = 0, linewidth = 1.3, color = clr_median) +
-  annotate("segment", x = ex_ci_t, xend = ex_ci_t, y = -0.14, yend = 0.14, linewidth = 1.3, color = clr_median) +
-  annotate("point", x = ex_M, y = 0, size = 6, color = clr_mean) +
-  label_text(ex_M, 0.38, paste("M =", ex_M), clr_mean) +
+  annotate("segment", x = ex_ci_t[1], xend = ex_ci_t[2], y = 0, yend = 0, linewidth = 2, color = clr_blue) +
+  annotate("segment", x = ex_ci_t, xend = ex_ci_t, y = -0.14, yend = 0.14, linewidth = 2, color = clr_blue) +
+  annotate("point", x = ex_M, y = 0, size = 7, color = clr_blue) +
+  label_text(ex_M, 0.38, paste("M =", ex_M), clr_blue) +
   label_text(ex_ci_t[1], -0.34, fmt(ex_ci_t[1])) +
   label_text(ex_ci_t[2], -0.34, fmt(ex_ci_t[2])) +
   scale_x_continuous(limits = c(96, 116), breaks = seq(96, 116, 4)) +
@@ -1336,8 +1336,9 @@ two_ci <- tibble(
 
 ggplot(two_ci, aes(y = how)) +
   geom_vline(xintercept = ex_mu, linetype = "dashed", color = clr_mean, linewidth = 1.2) +
-  geom_errorbarh(aes(xmin = lo, xmax = hi), height = 0.2, linewidth = 1.3, color = clr_median) +
-  geom_point(aes(x = ex_M), size = 5, color = clr_median) +
+  geom_errorbarh(aes(xmin = lo, xmax = hi, color = how), height = 0.2, linewidth = 2, show.legend = FALSE) +
+  geom_point(aes(x = ex_M, color = how), size = 6, show.legend = FALSE) +
+  scale_color_manual(values = c("σ known" = clr_blue, "σ unknown" = clr_gold)) +
   geom_text(aes(x = lo + (0.5 - lo_side) * 0.3, label = fmt(lo), hjust = lo_side), vjust = 2, size = 6, fontface = "bold",
             color = clr_median, family = "Fira Sans Condensed") +
   geom_text(aes(x = hi, label = fmt(hi)), vjust = 2, size = 6, fontface = "bold", color = clr_median,
@@ -1671,4 +1672,6 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+.picture-poll img { display: block; width: 100%; }
 ```

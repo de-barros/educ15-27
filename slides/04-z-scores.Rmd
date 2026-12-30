@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -35,20 +35,8 @@ library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
 
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_andy <- "#244a70"
-clr_dev <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
+clr_andy <- clr_navy
+clr_dev <- clr_note
 
 fmt <- function(x, d = 2) str_replace(formatC(x, format = "f", digits = d), "^-", "−")
 sgn <- function(x, d = 2) paste0(if_else(x < 0, "−", "+"), fmt(abs(x), d))
@@ -146,9 +134,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-middle-3[
@@ -202,6 +188,8 @@ ggplot(score_pct, aes(x = score, y = pct)) +
   geom_vline(xintercept = andy, color = clr_andy, linewidth = 1.2, linetype = "dashed") +
   annotate("text", x = andy + 0.3, y = 13.8, label = paste("Andy:", andy), hjust = 0,
            color = clr_andy, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  hand_note(23.2, 9.6, "How good\nis this?", size = 11.5) +
+  hand_arrow(21.4, 9.2, 19.3, 6.8) +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
   scale_y_continuous(limits = c(0, 14.5)) +
   labs(x = paste0("Math score at baseline (out of ", max_m, ")"), y = "% of students") +
@@ -239,7 +227,7 @@ ggplot(score_pct, aes(x = score, y = pct)) +
   geom_segment(data = tibble(x = mu + 0:2 * sigma), aes(x = x, xend = x, y = 16.1, yend = 17.5),
                inherit.aes = FALSE, color = clr_bar, linewidth = 1.6) +
   annotate("text", x = mu + c(0.5, 1.5) * sigma, y = 15.6, label = "1 SD",
-           color = "#35586a", size = 6, fontface = "bold", family = "Fira Sans Condensed") +
+           color = clr_bar, size = 6, fontface = "bold", family = "Fira Sans Condensed") +
   scale_x_continuous(breaks = seq(0, 26, 2), limits = c(-0.5, 27)) +
   scale_y_continuous(limits = c(0, 19.5), breaks = seq(0, 15, 5)) +
   labs(x = paste0("Math score at baseline (out of ", max_m, ")"), y = "% of students") +
@@ -497,7 +485,9 @@ bind_rows(
 ) %>%
   mutate(panel = fct_inorder(panel)) %>%
   ggplot(aes(x = x, y = pct, width = w)) +
-  geom_col(fill = clr_bar) +
+  geom_col(aes(fill = panel, color = panel), linewidth = 0.7) +
+  scale_fill_manual(values = c(clr_blue_fill, clr_gold_fill), guide = "none") +
+  scale_color_manual(values = c(clr_blue, clr_gold), guide = "none") +
   facet_wrap(vars(panel), nrow = 1, scales = "free_x") +
   labs(x = NULL, y = "% of students") +
   theme_slides(19)
@@ -658,7 +648,9 @@ shape_notes <- tibble(
 )
 
 ggplot(shape_data, aes(x = x, y = pct, width = w)) +
-  geom_col(fill = clr_bar) +
+  geom_col(aes(fill = panel, color = panel), linewidth = 0.7) +
+  scale_fill_manual(values = c(clr_gold_fill, clr_green_fill), guide = "none") +
+  scale_color_manual(values = c(clr_gold, clr_green), guide = "none") +
   geom_text(data = shape_notes, aes(x = x, y = y, label = label), inherit.aes = FALSE, hjust = 0,
             color = clr_mean, size = 6, fontface = "bold", family = "Fira Sans Condensed") +
   facet_wrap(vars(panel), nrow = 1, scales = "free_x") +
@@ -704,6 +696,8 @@ Why not stop at z? People don't like being told their score is −0.54. So test 
 
 # Score reports are tables like this one
 
+.guide[![Cover of the GRE Guide to the Use of Scores, in purple, with a photo of a man thinking over a page](img/gre-guide.png)]
+
 ```{r report-table, results="asis"}
 tibble(X = c(3, 7, 11, 15, 19)) %>%
   mutate(`Math score` = X,
@@ -712,12 +706,12 @@ tibble(X = c(3, 7, 11, 15, 19)) %>%
          `Mean 100, SD 15` = fmt(100 + 15 * z_of(X), 0),
          `% who scored lower` = fmt(100 * map_dbl(X, ~ mean(math < .x)), 0)) %>%
   select(-X) %>%
-  kable(format = "html", align = "c", table.attr = 'class="deck-table tight"')
+  kable(format = "html", align = "c", table.attr = 'class="deck-table tight beside"')
 ```
 
 .box-inv-3.small[The study's scaled math scores do this too: mean `r fmt(abs(round(mean(baseline$m_theta_eap, na.rm = TRUE), 2)))`, SD `r fmt(sd(baseline$m_theta_eap, na.rm = TRUE))` at baseline]
 
-.source[Data: Muralidharan, Singh, and Ganimian (2019).]
+.source[Data: Muralidharan, Singh, and Ganimian (2019). Cover: ETS, *GRE Guide to the Use of Scores, 2024–25*.]
 
 ???
 
@@ -742,7 +736,9 @@ mark_two <- tibble(test = factor(labels_two, levels = labels_two),
                    label = paste("Andy: z =", fmt(c(z_andy, z_andy_h))))
 
 ggplot(two_tests, aes(x = score, y = pct)) +
-  geom_col(fill = clr_soft, width = 0.85) +
+  geom_col(aes(fill = test, color = test), width = 0.85, linewidth = 0.5) +
+  scale_fill_manual(values = c(clr_blue_fill, clr_green_fill), guide = "none") +
+  scale_color_manual(values = c(clr_blue, clr_green), guide = "none") +
   geom_vline(xintercept = andy, color = clr_andy, linewidth = 1.2, linetype = "dashed") +
   geom_text(data = mark_two, aes(x = andy + 0.4, y = 11.5, label = label), inherit.aes = FALSE, hjust = 0,
             color = clr_andy, size = 6, fontface = "bold", family = "Fira Sans Condensed") +
@@ -1010,4 +1006,11 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+/* The GRE guide beside the table */
+.guide img { float: right; height: 330px; margin: 0.3em 0.6em 0 0; }
+
+table.deck-table.beside { width: 70%; margin-left: 0; }
+
+table.deck-table.beside td { padding: 0.35em 0.4em; }
 ```

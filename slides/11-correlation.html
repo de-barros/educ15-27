@@ -4,7 +4,7 @@
     <title>Correlation</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -76,9 +77,7 @@ class: title title-8
 
 .box-inv-6.small[Does one score go with another?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -206,7 +205,7 @@ Press Play. It starts paused, so the printed PDF shows the dinosaur.
 
 # A narrow range hides a correlation
 
-&lt;img src="11-correlation_files/figure-html/range-plot-1.png" alt="The scatter plot of all 539 students. A band marks baseline scores from 10 to 12, and its dots are dark, while the rest are pale. Across all students r is 0.50. Inside the band the dots show no direction, and r is 0.06." width="84%" style="display: block; margin: auto;" /&gt;
+&lt;img src="11-correlation_files/figure-html/range-plot-1.png" alt="The scatter plot of all 539 students. A band marks baseline scores from 10 to 12, and its dots are blue, while the rest are gray. Across all students r is 0.50. Inside the band the dots show no direction, and r is 0.06." width="84%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-1.small[Same tests, 181 students. We can only speak for the range we observed]
 
@@ -345,23 +344,23 @@ The same lesson as the simulator, on our own students. Only the diamond is inven
 # So what is a correlation good for?
 
 .pull-left[
-.box-inv-1.small[Prediction]
+.box-1.medium[Prediction]
 
-Baseline scores can flag who may need help, whatever the reason
+&lt;div class="hand"&gt;Baseline scores can flag who may need help, whatever the reason&lt;/div&gt;
 
-.box-inv-1.small[Reliability]
+.box-1.medium[Reliability]
 
-The same test, given twice, should give similar scores
+&lt;div class="hand"&gt;The same test, given twice, should give similar scores&lt;/div&gt;
 ]
 
 .pull-right[
-.box-inv-1.small[Validity]
+.box-1.medium[Validity]
 
-A new math test should correlate with an established one
+&lt;div class="hand"&gt;A new math test should correlate with an established one&lt;/div&gt;
 
-.box-inv-1.small[Testing theories]
+.box-1.medium[Testing theories]
 
-A theory says two things go together. Do they?
+&lt;div class="hand"&gt;A theory says two things go together. Do they?&lt;/div&gt;
 ]
 
 ???
@@ -461,7 +460,7 @@ The dashed lines are M&lt;sub&gt;X&lt;/sub&gt; = 10.5 and M&lt;sub&gt;Y&lt;/sub&
 
 # The sum of products, SP
 
-&lt;table class="deck-table tight"&gt;
+&lt;table class="deck-table tight sp-table"&gt;
  &lt;thead&gt;
   &lt;tr&gt;
    &lt;th style="text-align:center;"&gt; X &lt;/th&gt;
@@ -580,34 +579,21 @@ SP alone depends on the scale: score the tests out of 100, and SP grows. Dividin
 
 # r² is the share we can predict
 
-&lt;table class="deck-table"&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th style="text-align:left;"&gt; Group &lt;/th&gt;
-   &lt;th style="text-align:center;"&gt; r &lt;/th&gt;
-   &lt;th style="text-align:center;"&gt; r² &lt;/th&gt;
-   &lt;th style="text-align:left;"&gt; In words &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Our 8 students &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 0.822 &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 0.675 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; 67.5% of Y's variability can be predicted from X &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; All 539 students &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 0.502 &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 0.252 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; 25.2% of Y's variability can be predicted from X &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
+.pull-left[
+.box-inv-6.small[Our 8 students: r = 0.822]
 
-.box-inv-6.small.sp-after-half[r = 0.50 doesn't mean half. It means about a quarter of the variability is shared]
+&lt;img src="11-correlation_files/figure-html/share-8-1.png" alt="Two circles, for baseline and endline scores, that overlap in 67.5% of each circle's area." width="92%" style="display: block; margin: auto;" /&gt;
+]
 
-.box-6.small[r² works like η̂² in ANOVA: a share of the total. It's our effect size]
+.pull-right[
+.box-inv-6.small[All 539 students: r = 0.502]
+
+&lt;img src="11-correlation_files/figure-html/share-all-1.png" alt="Two circles, for baseline and endline scores, that overlap in 25.2% of each circle's area." width="92%" style="display: block; margin: auto;" /&gt;
+]
+
+.box-6.small[r = 0.50 doesn't mean half. It means about a quarter of the variability is shared]
+
+.box-inv-6.small[r² works like η̂² in ANOVA: a share of the total. It's our effect size]
 
 .book-tag[In the book: r² is the coefficient of determination]
 
@@ -1365,6 +1351,8 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+table.deck-table.sp-table { font-size: 0.66em; margin-top: 0; }
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

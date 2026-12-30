@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 
@@ -145,9 +130,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-middle-3[
@@ -197,24 +180,16 @@ class: title title-1
 
 .box-1.small.sp-after-half[Does the Mindspark program improve children's learning?]
 
-.pull-left-3[
-.box-inv-1.small[Where]
-
-After-school centers in Delhi, India
-
-.picture-small[![Children sitting in rows at desktop computers in a Mindspark center, under a painted rainbow and a wall of number charts](img/mindspark-center.jpg)]
+.pull-left[
+.picture-study[![Children sitting in rows at desktop computers in a Mindspark center, under a painted rainbow and a wall of number charts](img/mindspark-center.jpg)]
 ]
 
-.pull-middle-3[
-.box-inv-1.small[Who]
+.pull-right[
+.box-inv-1.small[**Where:** after-school centers in Delhi, India]
 
-`r n_all` children, mostly in grades 6 to 9
-]
+.box-inv-1.small[**Who:** `r n_all` children, mostly in grades 6 to 9]
 
-.pull-right-3[
-.box-inv-1.small[What]
-
-Software that adapts to each child, plus small-group help from a teaching assistant
+.box-inv-1.small[**What:** software that adapts to each child, plus small-group help from a teaching assistant]
 ]
 
 .source[Muralidharan, Singh, and Ganimian (2019), *American Economic Review* 109(4).]
@@ -229,40 +204,13 @@ Each session was about 45 minutes on the software and 45 minutes with a teaching
 
 # A lottery split the 619 students in two
 
-.flow[
-.flow-box[
-**Population**
-
-Students like these
-]
-.flow-step[
-Sampling
-
-→
-]
-.flow-box[
-**Sample**
-
-`r n_all` children
-]
-.flow-step[
-Random assignment
-
-→
-]
-.flow-pair[
-.flow-box[
-**Treatment**, n = `r n_treat`
-
-Free access now
-]
-.flow-box[
-**Control**, n = `r n_control`
-
-Promised the program later
-]
-]
-]
+```{r people, results="asis"}
+people_figure(
+  population = "Population:<br>students like these", assign = "Random<br>assignment",
+  control = paste0("Control, n = ", n_control, "<br>(gets the program later)"),
+  treatment = paste0("Treatment, n = ", n_treat)
+)
+```
 
 .box-1.small[Luck alone decided who got it. That makes this an experiment]
 
@@ -577,7 +525,7 @@ class: title title-3
 
 ```{r histogram, fig.width=10, fig.height=4.3, out.width="84%", fig.alt=paste0("Histogram of baseline math scores in intervals of 5, with touching bars labeled with their counts: ", paste0(grouped$interval, " has ", grouped$f, collapse = ", "), ". The tallest bar is ", top_interval, ".")}
 ggplot(grouped, aes(x = mid, y = f)) +
-  geom_col(width = 5, fill = clr_bar, color = "white") +
+  geom_col(width = 5, fill = clr_bar, color = "white", linewidth = 1) +
   geom_text(aes(label = f), vjust = -0.4, size = 6.5, fontface = "bold", color = clr_median,
             family = "Fira Sans Condensed") +
   scale_x_continuous(breaks = grouped$mid, labels = grouped$interval) +
@@ -594,13 +542,13 @@ ggplot(grouped, aes(x = mid, y = f)) +
 
 # A polygon swaps bars for dots and lines
 
-```{r polygon-grouped, fig.width=10, fig.height=4.3, out.width="84%", fig.alt="The same histogram in pale blue, with a dark line on top. Each dot sits at the middle of an interval at the height of its bar, and the line drops to zero at both ends. The line rises to a peak at the interval from 10 to 14 and then falls."}
+```{r polygon-grouped, fig.width=10, fig.height=4.3, out.width="84%", fig.alt="The same histogram in pale blue, with a pink line on top. Each dot sits at the middle of an interval at the height of its bar, and the line drops to zero at both ends. The line rises to a peak at the interval from 10 to 14 and then falls."}
 poly_grouped <- bind_rows(tibble(mid = -3, f = 0), select(grouped, mid, f), tibble(mid = 32, f = 0))
 
 ggplot(grouped, aes(x = mid, y = f)) +
   geom_col(width = 5, fill = clr_soft, color = "white") +
-  geom_line(data = poly_grouped, color = clr_median, linewidth = 1.3) +
-  geom_point(data = poly_grouped, color = clr_median, size = 4) +
+  geom_line(data = poly_grouped, color = clr_note, linewidth = 1.3) +
+  geom_point(data = poly_grouped, color = clr_note, size = 4) +
   scale_x_continuous(breaks = grouped$mid, labels = grouped$interval) +
   labs(x = "Math score at baseline (out of 35)", y = "Students (f)") +
   theme_slides()
@@ -622,10 +570,11 @@ The line drops to zero one interval past each end, so the shape closes on the ax
 poly_full <- bind_rows(tibble(score = min(math) - 1, f = 0), score_f, tibble(score = max(math) + 1, f = 0))
 
 ggplot(poly_full, aes(x = score, y = f)) +
-  geom_line(color = clr_median, linewidth = 1.3) +
-  geom_point(color = clr_median, size = 3) +
-  annotate("text", x = score_top + 1, y = f_top, label = paste(f_top, "students scored", score_top),
-           hjust = 0, color = clr_median, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  geom_area(fill = clr_soft, alpha = 0.6) +
+  geom_line(color = clr_bar, linewidth = 1.3) +
+  geom_point(color = clr_bar, size = 3) +
+  hand_note(score_top + 2.2, f_top * 0.97, paste0(f_top, " students\nscored ", score_top, "!"), hjust = 0, size = 10) +
+  hand_arrow(score_top + 2, f_top * 0.98, score_top + 0.35, f_top, curvature = 0.15) +
   scale_x_continuous(breaks = seq(0, max(math), 2)) +
   scale_y_continuous(expand = expansion(mult = c(0.02, 0.08))) +
   labs(x = "Math score at baseline (out of 35)", y = "Students (f)") +
@@ -654,7 +603,7 @@ ggplot(panels, aes(x = mid, y = value, color = group, linetype = group)) +
   geom_point(size = 3) +
   geom_text(data = group_labels, aes(label = text), hjust = 0, size = 6, fontface = "bold",
             family = "Fira Sans Condensed", show.legend = FALSE) +
-  scale_color_manual(values = c(Girls = clr_median, Boys = clr_mean), guide = "none") +
+  scale_color_manual(values = c(Girls = clr_purple, Boys = "#c2570c"), guide = "none") +
   scale_linetype_manual(values = c(Girls = "solid", Boys = "dashed"), guide = "none") +
   scale_x_continuous(breaks = grouped$mid, labels = grouped$interval) +
   facet_wrap(vars(scale), scales = "free_y") +
@@ -674,12 +623,12 @@ The shapes are the point. Girls and boys look much alike once we use percentages
 
 # A density plot smooths out the bumps
 
-```{r density, fig.width=10, fig.height=3.9, out.width="80%", fig.alt="The percentage of students at each math score, shown as pale bars, with a smooth dark curve running through them. The curve has one peak near 12 and falls away evenly on both sides."}
+```{r density, fig.width=10, fig.height=3.9, out.width="80%", fig.alt="The percentage of students at each math score, shown as pale bars, with a smooth red curve running through them. The curve has one peak near 12 and falls away evenly on both sides."}
 ggplot(baseline, aes(x = tot_math)) +
   geom_col(data = score_f, aes(x = score, y = pct), fill = clr_soft, width = 0.85) +
-  geom_density(aes(y = after_stat(density) * 100), color = clr_median, linewidth = 1.5) +
-  annotate("text", x = 16.5, y = 9.5, label = "Kernel density plot", hjust = 0, color = clr_median,
-           size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  geom_density(aes(y = after_stat(density) * 100), color = clr_curve, linewidth = 1.8) +
+  hand_note(17.2, 10, "This is called a\nkernel density plot.\nFancy!", hjust = 0, size = 10.5) +
+  hand_arrow(17, 9.6, 14.3, 8.4) +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
   labs(x = "Math score at baseline (out of 35)", y = "% of students") +
   theme_slides()
@@ -699,9 +648,10 @@ The name is fancy, the idea isn't. Smooth curves are how we'll draw distribution
 
 ```{r bar-graph, fig.width=10, fig.height=3.7, out.width="80%", fig.alt=paste0("Bar graph of students at the three Mindspark centers, with gaps between the bars: ", paste0(centers$ms_center1, " has ", centers$f, collapse = ", "), ".")}
 ggplot(centers, aes(x = ms_center1, y = f)) +
-  geom_col(width = 0.6, fill = clr_bar) +
+  geom_col(aes(fill = ms_center1), width = 0.6, color = clr_ink, linewidth = 0.8) +
   geom_text(aes(label = f), vjust = -0.4, size = 6.5, fontface = "bold", color = clr_median,
             family = "Fira Sans Condensed") +
+  scale_fill_manual(values = c(clr_blue_fill, clr_gold_fill, clr_green_fill), guide = "none") +
   scale_y_continuous(expand = expansion(mult = c(0, 0.14))) +
   labs(x = "Mindspark center", y = "Students (f)") +
   theme_slides()
@@ -730,7 +680,7 @@ shapes <- bind_rows(
   mutate(shape = fct_inorder(shape))
 
 ggplot(shapes, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft, color = clr_bar, linewidth = 1.1) +
+  geom_area(fill = clr_curve_fill, color = clr_curve, linewidth = 1.1) +
   facet_wrap(vars(shape), nrow = 1) +
   labs(x = NULL, y = NULL) +
   theme_slides(18) +
@@ -772,13 +722,13 @@ skews <- bind_rows(
   tibble(x = shape_grid, y = dgamma(10 - shape_grid, 3, 1), shape = "Skewed left"),
   tibble(x = shape_grid, y = dgamma(shape_grid, 3, 1), shape = "Skewed right")
 )
-tails <- tibble(shape = c("Skewed left", "Skewed right"), x = c(1.9, 8.1), y = c(0.07, 0.07),
-                label = c("Long tail", "Long tail"))
+tails <- tibble(shape = c("Skewed left", "Skewed right"), x = c(1.9, 8.1), y = c(0.085, 0.085),
+                label = c("long tail!", "long tail!"))
 
 ggplot(skews, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft, color = clr_bar, linewidth = 1.1) +
-  geom_text(data = tails, aes(label = label), color = clr_median, size = 6, fontface = "bold",
-            family = "Fira Sans Condensed") +
+  geom_area(fill = clr_curve_fill, color = clr_curve, linewidth = 1.1) +
+  geom_text(data = tails, aes(label = label), color = clr_note, size = 9.5, fontface = "bold",
+            family = "Caveat") +
   facet_wrap(vars(shape), nrow = 1) +
   labs(x = NULL, y = NULL) +
   theme_slides(18) +
@@ -852,12 +802,13 @@ rounds <- bind_rows(tibble(score = math, round = "Baseline"),
                     tibble(score = endline$tot_math, round = "Endline"))
 
 ggplot(rounds, aes(x = score, color = round, linetype = round)) +
-  geom_density(aes(y = after_stat(density) * 100), linewidth = 1.5, bw = 1.5) +
-  annotate("text", x = 5.3, y = 9.2, label = paste0("Baseline, n = ", n_all), hjust = 1, color = clr_median,
+  geom_density(aes(y = after_stat(density) * 100, fill = round), linewidth = 1.6, bw = 1.5, alpha = 0.45) +
+  annotate("text", x = 5.3, y = 9.2, label = paste0("Baseline, n = ", n_all), hjust = 1, color = clr_blue,
            size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
   annotate("text", x = 24.5, y = 6.5, label = paste0("Endline, n = ", n_end), hjust = 0, color = clr_mean,
            size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
-  scale_color_manual(values = c(Baseline = clr_median, Endline = clr_mean), guide = "none") +
+  scale_color_manual(values = c(Baseline = clr_blue, Endline = clr_mean), guide = "none") +
+  scale_fill_manual(values = c(Baseline = clr_blue_fill, Endline = clr_red_fill), guide = "none") +
   scale_linetype_manual(values = c(Baseline = "solid", Endline = "dashed"), guide = "none") +
   scale_x_continuous(breaks = seq(0, 35, 5)) +
   labs(x = "Math score", y = "% of students") +
@@ -1093,5 +1044,13 @@ strong.peak {
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }
+}
+
+/* The Mindspark photo beside the facts */
+.picture-study img {
+  display: block;
+  margin: 0 auto;
+  height: 335px;
+  border-radius: 8px;
 }
 ```

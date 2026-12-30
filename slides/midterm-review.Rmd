@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -33,20 +33,7 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 ```{r packages-data, include=FALSE}
 library(tidyverse)
 library(knitr)
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
+source(here::here("R", "slide-things.R"))
 
 fmt <- function(x, d = 2) str_replace(formatC(x, format = "f", digits = d), "-", "−")
 pct <- function(x, d = 0) paste0(fmt(100 * x, d), "%")
@@ -394,13 +381,15 @@ class: title title-8
 ```{r means-plot, fig.width=11, fig.height=3.3, out.width="88%", fig.alt=paste0("Two normal curves centered at ", fmt(mu), ". The wide one is the population of single scores, with SD ", fmt(sigma), ". The tall narrow one is the distribution of means of ", n2, " students, with SD ", fmt(se2, 3), ". A dashed line at ", cut_M, " cuts off a thin tail of the narrow curve, shaded red, which is ", fmt(tail_M, 4), " of its area.")}
 curves <- pivot_longer(curve_grid, -x, names_to = "curve", values_to = "y")
 ggplot(curves, aes(x = x, y = y)) +
+  geom_area(data = filter(curves, curve == "Population"), fill = clr_blue_fill, alpha = 0.6) +
+  geom_area(data = filter(curves, curve == "Means of 16"), fill = clr_curve_fill, alpha = 0.8) +
   geom_area(data = filter(curves, curve == "Means of 16", x >= cut_M), fill = clr_mean) +
   geom_line(aes(color = curve, linetype = curve), linewidth = 1.3) +
   geom_vline(xintercept = cut_M, color = clr_mean, linewidth = 1, linetype = "dashed") +
-  scale_color_manual(values = c(Population = clr_bar, `Means of 16` = clr_median), guide = "none") +
+  scale_color_manual(values = c(Population = clr_bar, `Means of 16` = clr_curve), guide = "none") +
   scale_linetype_manual(values = c(Population = "solid", `Means of 16` = "solid"), guide = "none") +
   label_text(16.5, dnorm(16.5, mu, sigma) + 0.03, "One student", clr_bar, hjust = 0) +
-  label_text(mu - 1.3, dnorm(mu, mu, se2) * 0.9, paste("Means of", n2), clr_median, hjust = 1) +
+  label_text(mu - 1.3, dnorm(mu, mu, se2) * 0.9, paste("Means of", n2), clr_curve, hjust = 1) +
   label_text(cut_M + 0.3, dnorm(mu, mu, se2) * 0.55, paste("M >", cut_M), clr_mean, hjust = 0) +
   scale_x_continuous(breaks = seq(0, 22, 4)) +
   labs(x = "Math score at baseline", y = NULL) +
@@ -626,6 +615,8 @@ class: title title-8
 .box-inv-8.small.sp-after-half[Make your own notes: you can bring them, so build one page per topic]
 
 .box-8.small[Practise with the tables we attach: z first, then t]
+
+<div class="we-are-here"><span class="hand">You've<br>got this!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 
 ???
 

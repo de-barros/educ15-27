@@ -4,7 +4,7 @@
     <title>z-scores</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -70,9 +71,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-middle-3[
@@ -590,7 +589,9 @@ Why not stop at z? People don't like being told their score is −0.54. So test 
 
 # Score reports are tables like this one
 
-&lt;table class="deck-table tight"&gt;
+.guide[![Cover of the GRE Guide to the Use of Scores, in purple, with a photo of a man thinking over a page](img/gre-guide.png)]
+
+&lt;table class="deck-table tight beside"&gt;
  &lt;thead&gt;
   &lt;tr&gt;
    &lt;th style="text-align:center;"&gt; Math score &lt;/th&gt;
@@ -641,7 +642,7 @@ Why not stop at z? People don't like being told their score is −0.54. So test 
 
 .box-inv-3.small[The study's scaled math scores do this too: mean 0.00, SD 1.00 at baseline]
 
-.source[Data: Muralidharan, Singh, and Ganimian (2019).]
+.source[Data: Muralidharan, Singh, and Ganimian (2019). Cover: ETS, *GRE Guide to the Use of Scores, 2024–25*.]
 
 ???
 
@@ -910,6 +911,13 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+/* The GRE guide beside the table */
+.guide img { float: right; height: 330px; margin: 0.3em 0.6em 0 0; }
+
+table.deck-table.beside { width: 70%; margin-left: 0; }
+
+table.deck-table.beside td { padding: 0.35em 0.4em; }
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

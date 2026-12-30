@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) str_replace(formatC(if_else(round(x, d) == 0, 0, x), format = "f", digits = d), "-", "−")
 comma <- function(x, d = 2) formatC(x, format = "f", digits = d, big.mark = ",")
@@ -301,9 +286,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause it?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 ???
@@ -433,14 +416,15 @@ ANOVA and regression grew up in different fields, so they use different words. I
 
 # With two groups, one column will do
 
-```{r treat-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("Dots for ", n_all, " students' endline math scores in two columns, at X = 0 for control and X = 1 for Mindspark. A red diamond marks each group's mean: ", fmt(m_control), " and ", fmt(m_treated), ". A straight line joins the two diamonds, and its slope is ", fmt(treat$b), ".")}
+```{r treat-plot, fig.width=10, fig.height=4.1, out.width="80%", fig.alt=paste0("Dots for ", n_all, " students' endline math scores in two columns, at X = 0 for control and X = 1 for Mindspark. A red diamond marks each group's mean: ", fmt(m_control), " and ", fmt(m_treated), ". A straight red line joins the two diamonds, and its slope is ", fmt(treat$b), ".")}
 ggplot(mindspark, aes(x = treat, y = endline_math)) +
-  geom_point(position = position_jitter(width = 0.1, height = 0.25, seed = 15), color = clr_bar, alpha = 0.45, size = 2.2) +
-  annotate("segment", x = 0, xend = 1, y = m_control, yend = m_treated, color = clr_median, linewidth = 1.6) +
+  geom_point(aes(color = factor(treat)), position = position_jitter(width = 0.1, height = 0.25, seed = 15), alpha = 0.5, size = 2.4) +
+  scale_color_manual(values = c(`0` = clr_gold, `1` = clr_blue), guide = "none") +
+  annotate("segment", x = 0, xend = 1, y = m_control, yend = m_treated, color = clr_curve, linewidth = 2) +
   annotate("point", x = c(0, 1), y = c(m_control, m_treated), color = clr_mean, shape = 18, size = 9) +
   label_text(-0.17, m_control, paste("a =", fmt(m_control)), clr_mean, hjust = 1) +
   label_text(1.17, m_treated, paste("a + b =", fmt(m_treated)), clr_mean, hjust = 0) +
-  label_text(0.5, m_control - 3, paste("b =", fmt(treat$b)), clr_median) +
+  label_text(0.5, m_control - 3, paste("b =", fmt(treat$b)), clr_curve) +
   scale_x_continuous(breaks = c(0, 1), labels = c("X = 0: control", "X = 1: Mindspark"), limits = c(-0.5, 1.5)) +
   scale_y_continuous(breaks = seq(0, 32, 8)) +
   labs(x = NULL, y = "Math score at endline") +
@@ -627,7 +611,7 @@ class: title title-6
 
 ---
 
-# Dairy Queen sells hot dogs
+# Dairy Queen sells hot dogs <img class="flag" src="img/flag-us.png" alt="" role="presentation"><img class="flag" src="img/flag-us.png" alt="" role="presentation"><img class="flag" src="img/flag-us.png" alt="" role="presentation">
 
 .pull-left[
 .picture[![Screenshot of the Dairy Queen menu app. Treats: Blizzard treats and classic treats. Food: combos and hot dogs.](img/dq-menu.png)]
@@ -647,24 +631,30 @@ Do we have to pay extra for this culinary synergy?
 
 # Does chili cheese cost extra?
 
+.news-left[
+.picture[![Photo of a hot dog sign with four pictures. Plain, $2.00. Cheese, $2.35. Chili, $2.35. Chili cheese, $2.70.](img/hot-dogs.png)]
+]
+
+.news-right[
 ```{r price-table, results="asis"}
 tribble(
   ~` `, ~`No cheese`, ~Cheese,
   "No chili", paste0("$", fmt(price_plain)), paste0("$", fmt(price_plain + price_each)),
   "Chili", paste0("$", fmt(price_plain + price_each)), paste0("$", fmt(price_plain + 2 * price_each))
 ) %>%
-  kable(format = "html", align = "lcc", table.attr = 'class="deck-table"')
+  kable(format = "html", align = "lcc", table.attr = 'class="deck-table price-table"')
 ```
 
-.pull-left[
 .box-inv-6.small[Chili alone adds $`r fmt(price_each)`. Cheese alone adds $`r fmt(price_each)`]
-]
 
-.pull-right[
 .box-inv-6.small[Both together add $`r fmt(2 * price_each)`: the sum of the two]
+
+<div class="hand">Nothing extra. Thank you, DQ!</div>
 ]
 
-.box-6.small[An **interaction** is what a combination adds beyond the sum of its parts. Here, it's $0]
+.box-6.small.wide-box[An **interaction** is what a combination adds beyond the sum of its parts. Here, it's $0]
+
+.source[Sign: Dairy Queen.]
 
 ???
 
@@ -684,8 +674,12 @@ ggplot(prices, aes(x = x, y = price, color = chili, linetype = chili)) +
   geom_point(size = 4.5) +
   geom_text(data = price_ends, aes(label = paste0(chili, ": $", fmt(price))), nudge_x = 0.05, hjust = 0, size = 6,
             fontface = "bold", family = "Fira Sans Condensed", show.legend = FALSE) +
+  geom_text(data = tibble(x = 0.22, price = 2.68, panel = levels(factor(prices$panel))[1]) %>%
+              mutate(panel = factor(panel, levels = levels(factor(prices$panel)))),
+            aes(x = x, y = price), label = "no interaction!", inherit.aes = FALSE, angle = 4, size = 10, color = clr_note,
+            family = "Caveat", fontface = "bold") +
   facet_wrap(vars(panel), nrow = 1) +
-  scale_color_manual(values = c(Chili = clr_mean, `No chili` = clr_median), guide = "none") +
+  scale_color_manual(values = c(Chili = clr_red, `No chili` = clr_blue), guide = "none") +
   scale_linetype_manual(values = c(Chili = "solid", `No chili` = "dashed"), guide = "none") +
   scale_x_continuous(breaks = 0:1, labels = c("No cheese", "Cheese"), limits = c(-0.15, 1.75)) +
   scale_y_continuous(labels = ~ paste0("$", fmt(.x)), limits = c(1.95, 2.8)) +
@@ -717,11 +711,11 @@ cell_plot <- cells %>%
 ggplot(cell_plot, aes(x = treat, y = M, color = group, linetype = group)) +
   geom_line(linewidth = 1.5) +
   geom_point(size = 4.5) +
-  label_text(1.03, cell(1, 0) + 0.1, paste0("Boys: ", fmt(cell(1, 0)), ", up ", fmt(eff_boys)), clr_mean, hjust = 0) +
-  label_text(1.03, cell(1, 1) - 0.1, paste0("Girls: ", fmt(cell(1, 1)), ", up ", fmt(eff_girls)), clr_median, hjust = 0) +
-  label_text(-0.03, cell(0, 0) + 0.45, paste("Boys:", fmt(cell(0, 0))), clr_mean, hjust = 1) +
-  label_text(-0.03, cell(0, 1) - 0.45, paste("Girls:", fmt(cell(0, 1))), clr_median, hjust = 1) +
-  scale_color_manual(values = c(Boys = clr_mean, Girls = clr_median), guide = "none") +
+  label_text(1.03, cell(1, 0) + 0.1, paste0("Boys: ", fmt(cell(1, 0)), ", up ", fmt(eff_boys)), "#c2570c", hjust = 0) +
+  label_text(1.03, cell(1, 1) - 0.1, paste0("Girls: ", fmt(cell(1, 1)), ", up ", fmt(eff_girls)), clr_purple, hjust = 0) +
+  label_text(-0.03, cell(0, 0) + 0.45, paste("Boys:", fmt(cell(0, 0))), "#c2570c", hjust = 1) +
+  label_text(-0.03, cell(0, 1) - 0.45, paste("Girls:", fmt(cell(0, 1))), clr_purple, hjust = 1) +
+  scale_color_manual(values = c(Boys = "#c2570c", Girls = clr_purple), guide = "none") +
   scale_linetype_manual(values = c(Boys = "solid", Girls = "dashed"), guide = "none") +
   scale_x_continuous(breaks = 0:1, labels = c("Control", "Mindspark"), limits = c(-0.3, 1.55)) +
   scale_y_continuous(limits = c(15, 20.5), breaks = 15:20) +
@@ -829,7 +823,8 @@ class: title title-3
 
 ```{r spread-plot, fig.width=11, fig.height=3.2, out.width="84%", fig.alt="Two panels, each with two rows of dots for a control group and a program group. In both, the group means are 10 and 14, marked with a tick. In the left panel, each group's dots spread widely and the groups overlap heavily. In the right panel, each group's dots sit tight around its mean, so the gap stands out."}
 ggplot(toy_all, aes(x = score, y = group)) +
-  geom_point(color = clr_bar, size = 4, alpha = 0.85) +
+  geom_point(aes(color = group), size = 4.5) +
+  scale_color_manual(values = c(clr_gold, clr_blue), guide = "none") +
   geom_point(data = toy_means, aes(x = center, y = group), shape = 124, size = 11, color = clr_mean) +
   facet_wrap(vars(spread), nrow = 1) +
   scale_x_continuous(breaks = seq(4, 20, 4)) +
@@ -966,17 +961,18 @@ Typical miss is R's Residual standard error.
 
 # The lottery earns the word "caused"
 
-.box-inv-3.small.sp-after-half[We can't watch the same student both with and without Mindspark]
-
-.box-inv-3.small.sp-after-half[A lottery sorts students by chance. So motivation, family and past scores balance out on average, even the things nobody measured]
-
-.box-inv-3.small.sp-after-half[Apart from chance, the program is then the only thing that differs between the groups]
+```{r lottery-people, results="asis"}
+people_figure(population = "Everyone who applied", sampling = "", assign = "Lottery",
+              control = "Control<br>The same mix of students", treatment = "Mindspark<br>The same mix, + the program")
+```
 
 .box-3.small[And our test deals with chance: t(`r treat$df`) = `r fmt(treat$t)`. What's left is the program]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
+
+We can't watch the same student both with and without Mindspark. A lottery sorts students by chance. So motivation, family and past scores balance out on average, even the things nobody measured. Apart from chance, the program is then the only thing that differs between the groups.
 
 Topic 9 said this for one gap. Now it holds for a whole family of models.
 
@@ -1170,7 +1166,7 @@ class: title title-8
 
 .box-inv-3.small[A lottery lets us answer yes]
 
-.center[**All three, done**]
+<div class="we-are-here"><span class="hand">All three,<br>done!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 ???
@@ -1395,4 +1391,10 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+.wide-box { clear: both; }
+
+table.deck-table.price-table tr td:nth-child(n+2) { background-color: #fff3cc; font-weight: bold; }
+
+table.deck-table.price-table tr:nth-child(2) td:nth-child(3) { background-color: #ffd98a; }
 ```

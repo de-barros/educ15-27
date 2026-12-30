@@ -19,7 +19,9 @@
   frame.src = "../slides/" + deck + ".html?nocache=" + Date.now();
   await new Promise(r => { frame.onload = r; });
   const win = frame.contentWindow;
-  for (let i = 0; i < 100 && !win.slideshow; i++) await wait(100);
+  for (let i = 0; i < 600 && !win.slideshow; i++) await wait(100);
+  // Pictures load late when several checks run side by side, so wait for them
+  await Promise.all([...win.document.images].map(img => img.decode().catch(() => {})));
   await wait(3000);
   const axeSrc = document.querySelector('script[src*="axe"]').src;
   await new Promise(r => { const s = win.document.createElement("script"); s.src = axeSrc; s.onload = r; win.document.head.appendChild(s); });
@@ -50,7 +52,8 @@
     if (lines > 1 && !main && !section && !long) add("title wraps to " + lines + " lines");
     el.querySelectorAll("img").forEach(img => {
       if (!img.complete || !img.naturalWidth) add("broken image " + img.getAttribute("src"));
-      if (!img.alt && !img.closest(".sim-slide")) add("image without alt text");
+      // A decorative picture has an empty alt text, and says so with its role
+      if (!img.alt && img.getAttribute("role") !== "presentation" && !img.closest(".sim-slide")) add("image without alt text");
     });
     if (/`r |\.box-|\.pull-|\.option\[|\$\$/.test(el.innerText)) add("leftover markup in the text");
     const result = await win.axe.run(el.closest(".remark-slide-container"), rules);

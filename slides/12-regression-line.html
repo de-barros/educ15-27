@@ -4,7 +4,7 @@
     <title>Regression: the line</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -78,9 +79,7 @@ class: title title-8
 
 .box-inv-6.small[Use one score to predict another]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -179,7 +178,7 @@ Topic 7 used β for the chance of a Type 2 error. That's a different β, and the
 # Our line, read in points
 
 .pull-left[
-&lt;img src="12-regression-line_files/figure-html/anatomy-plot-1.png" alt="The same line, with the dots faded. A red dot marks where the line meets a baseline of 0, at 8.87. A gold step shows that moving 10 points to the right, from a baseline of 10 to 20, raises the line by 7.6 points." width="100%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/anatomy-plot-1.png" alt="The same line, with the dots faded. A dark blue dot marks where the line meets a baseline of 0, at 8.87. A gold step shows that moving 10 points to the right, from a baseline of 10 to 20, raises the line by 7.6 points." width="100%" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
@@ -202,7 +201,7 @@ Both numbers are in points. b compares students: among students who are one poin
 
 # It predicts an average, not a student
 
-&lt;img src="12-regression-line_files/figure-html/tens-plot-1.png" alt="The scatter plot again, with the 59 students who scored 10 at baseline in dark blue. Their endline scores run from 7 to 32. A red diamond on the line marks the prediction, 16.47, in the middle of them." width="76%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/tens-plot-1.png" alt="The scatter plot again, with the 59 students who scored 10 at baseline in blue. Their endline scores run from 7 to 32. A purple diamond on the line marks the prediction, 16.47, in the middle of them." width="76%" style="display: block; margin: auto;" /&gt;
 
 .box-1.small[8.87 + 0.76 × 10 = **16.47**. Yet these 59 students ended anywhere from 7 to 32]
 
@@ -272,7 +271,7 @@ class: title title-6
 # A residual is how far the line missed
 
 .pull-left[
-&lt;img src="12-regression-line_files/figure-html/residual-plot-1.png" alt="The scatter plot with faded dots and the line. One student at a baseline of 13 and an endline of 30 sits above the line, joined to it by a vertical red segment. Another at a baseline of 15 and an endline of 12 sits below the line, joined to it the same way." width="100%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/residual-plot-1.png" alt="The scatter plot with faded dots and the line. One student at a baseline of 13 and an endline of 30 sits above the line, joined to it by a vertical gold segment. Another at a baseline of 15 and an endline of 12 sits below the line, joined to it the same way. Handwritten notes say better than predicted, and worse than predicted." width="100%" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
@@ -372,7 +371,7 @@ So the squares are a way to see fit. Small squares mean the line fits well, and 
 
 # Least squares picks the smallest total
 
-&lt;img src="12-regression-line_files/figure-html/three-lines-1.png" alt="Three copies of the same scatter plot of eight students, each with a different line and red squares showing each squared residual. A flat line has large squares and a total of 180.0. A line that is too steep has a total of 132.0. The least squares line has the smallest squares and a total of 58.5." width="86%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/three-lines-1.png" alt="Three copies of the same scatter plot of eight students, each with a different line and gold squares showing each squared residual. A flat line has large squares and a total of 180.0. A line that is too steep has a total of 132.0. The least squares line has the smallest squares and a total of 58.5." width="86%" style="display: block; margin: auto;" /&gt;
 
 .box-6.small[Regression chooses the a and b that make Σ(Y − Ŷ)² as small as it can be]
 
@@ -545,7 +544,7 @@ In Lab 9, a spreadsheet's `SLOPE` and `INTERCEPT` do this for all 539 students.
 
 # The line runs through the two means
 
-&lt;img src="12-regression-line_files/figure-html/means-plot-1.png" alt="The eight students with their line. Dashed lines mark the mean baseline of 10.5 and the mean endline of 22.5. The regression line passes exactly through the point where the dashed lines cross, shown as a red diamond." width="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/means-plot-1.png" alt="The eight students with their line. Dashed lines mark the mean baseline of 10.5 and the mean endline of 22.5. The regression line passes exactly through the point where the dashed lines cross, shown as a dark blue diamond." width="80%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-3.small[A student at M&lt;sub&gt;X&lt;/sub&gt; is predicted to land at M&lt;sub&gt;Y&lt;/sub&gt;. That's where a's formula comes from]
 
@@ -559,7 +558,7 @@ Now students know where the line comes from. The same is true for all 539 studen
 
 # Don't trust the line past the data
 
-&lt;img src="12-regression-line_files/figure-html/extrapolate-plot-1.png" alt="The eight students, whose baseline scores run from 8 to 13, inside a shaded band. Their line is solid inside the band and dashed outside it. The dashed part reaches a baseline of 0 at a predicted score of −1.125, which is below zero and marked with a red dot." width="80%" style="display: block; margin: auto;" /&gt;
+&lt;img src="12-regression-line_files/figure-html/extrapolate-plot-1.png" alt="The eight students, whose baseline scores run from 8 to 13, inside a shaded band. Their line is solid inside the band and dashed outside it. The dashed part reaches a baseline of 0 at a predicted score of −1.125, which is below zero and marked with a dark blue dot." width="80%" style="display: block; margin: auto;" /&gt;
 
 .box-inv-3.small[A score below 0 is impossible. Predict only inside the scores you saw]
 

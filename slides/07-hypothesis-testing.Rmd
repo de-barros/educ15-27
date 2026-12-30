@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -35,22 +35,6 @@ library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
 
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-clr_gold <- "#ecd9a6"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
-
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 pct <- function(x, d = 0) paste0(fmt(100 * x, d), "%")
 minus <- function(x) str_replace(as.character(x), "-", "−")
@@ -65,6 +49,15 @@ deck_table <- function(df, class = "deck-table", align = NULL) {
     mutate(across(everything(), ~ sub_h(as.character(.x)))) %>%
     rename_with(sub_h) %>%
     kable(format = "html", escape = FALSE, align = align, table.attr = paste0('class="', class, '"'))
+}
+
+# The two-by-two of decisions and truths, with one color per kind of outcome ----
+error_table <- function(df) {
+  cells <- as.character(deck_table(df, "deck-table error-table", "lcc"))
+  for (kind in c("false-alarm", "catch", "right", "miss")) {
+    cells <- sub('<td style="text-align:center;">', paste0('<td class="', kind, '" style="text-align:center;">'), cells, fixed = TRUE)
+  }
+  cat(cells, "\n")
 }
 
 label_text <- function(x, y, label, color = clr_median, hjust = 0.5, size = 6.5) {
@@ -192,10 +185,10 @@ step_row <- function(s1, s2, s3, s4) {
 # The sampling distribution of z, with the critical region and one sample marked
 decide_plot <- function(z_obs, top_label, label_hjust = 0.5, fig_base = 18) {
   ggplot(grid_z, aes(x = z, y = y)) +
-    geom_area(fill = clr_soft) +
+    geom_area(fill = clr_curve_fill) +
     geom_area(data = filter(grid_z, z >= z_crit), fill = clr_mean) +
     geom_area(data = filter(grid_z, z <= -z_crit), fill = clr_mean) +
-    geom_line(color = clr_median, linewidth = 1) +
+    geom_line(color = clr_curve, linewidth = 1.2) +
     geom_vline(xintercept = c(-z_crit, z_crit), color = clr_mean, linewidth = 1, linetype = "dashed") +
     annotate("segment", x = z_obs, xend = z_obs, y = 0, yend = 0.455, color = clr_median, linewidth = 1.6) +
     label_text(z_obs, 0.485, top_label, hjust = label_hjust, size = 6) +
@@ -230,11 +223,12 @@ two_worlds <- function(mean_1 = mu_1) {
 pop_plot <- function(gap_arrow = FALSE) {
   pops <- tibble(x = seq(50, 165, 0.25), h0 = dnorm(x, mu_0, sigma_ex), h1 = dnorm(x, mu_1, sigma_ex))
   p <- ggplot(pops, aes(x = x)) +
-    geom_area(aes(y = h0), fill = clr_soft) +
-    geom_line(aes(y = h0), color = clr_median, linewidth = 1.2) +
-    geom_line(aes(y = h1), color = clr_mean, linewidth = 1.2, linetype = "dashed") +
-    label_text(70, 0.021, "H₀ says: μ = 100", hjust = 0.5) +
-    label_text(146, 0.021, paste0("Maybe: μ = ", mu_1, "?"), clr_mean) +
+    geom_area(aes(y = h0), fill = clr_curve_fill) +
+    geom_area(aes(y = h1), fill = clr_blue_fill, alpha = 0.45) +
+    geom_line(aes(y = h0), color = clr_curve, linewidth = 1.2) +
+    geom_line(aes(y = h1), color = clr_blue, linewidth = 1.2, linetype = "dashed") +
+    label_text(70, 0.021, "H₀ says: μ = 100", clr_curve, hjust = 0.5) +
+    label_text(146, 0.021, paste0("Maybe: μ = ", mu_1, "?"), clr_blue) +
     scale_x_continuous(breaks = seq(60, 160, 20)) +
     coord_cartesian(ylim = c(0, 0.033)) +
     labs(x = "Test score in the population", y = NULL) +
@@ -287,9 +281,7 @@ class: title title-8
 
 .box-inv-6.small[From a sample to a population]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-right-3[
@@ -308,11 +300,15 @@ class: title title-8
 
 # The question we keep asking
 
-.box-8.medium.sp-after-half[If what I think about the population is true, how weird is my sample?]
+.picture-medium[![Cartoon of a large green hump labeled population, with a small purple pile on each side, labeled sample 1 and sample 2. A note reads p = 0.02. Sample 1 asks, OK, what about now? The population sighs: Yes. I'm still sure I birthed both of you.](img/horst-p-value.png)]
+
+.box-8.small.sp-after-half[If what I think about the population is true, how weird is my sample?]
 
 .box-inv-8.small.sp-after-half[Topic 6 gave us the tool: z = (M − μ) / σ<sub>M</sub> says how far a mean is from μ]
 
 .box-inv-8.small[Today's new question: how weird must it be before I change my mind?]
+
+.source[Artwork by Allison Horst, [allisonhorst.com](https://allisonhorst.com/everything-else).]
 
 ???
 
@@ -351,15 +347,13 @@ class: title title-1
 
 # The four steps of a hypothesis test
 
-```{r steps-table, results="asis"}
-tribble(
-  ~Step, ~`What we do`, ~`On the blueprint`,
-  "1. State a null hypothesis, H₀", "Say what we assume about the population", "Panel 1",
-  "2. Set criteria", "Say what would be too unexpected if H₀ is true", "Panel 3",
-  "3. Observe a sample", "Ask how unexpected this one sample is", "Panel 2",
-  "4. Reject or maintain H₀", "Decide what to believe about the population", "Back to panel 1"
-) %>%
-  deck_table()
+```{r cycle-plot, fig.width=11.5, fig.height=4.6, out.width="96%", fig.alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps of a hypothesis test. At the population: 1, state a null hypothesis, panel 1. At selecting a sample: 2, set criteria for what is too unexpected, panel 3. At the sample: 3, observe a sample and ask how unexpected it is, panel 2. At generalizing: 4, reject or maintain the null hypothesis, back to panel 1."}
+cycle_plot(c(
+  "1. State a null hypothesis\nabout the population\n(panel 1)",
+  "2. Set criteria: what\nwould be too weird?\n(panel 3)",
+  "3. Observe a sample:\nhow weird is it?\n(panel 2)",
+  "4. Reject or\nmaintain it\n(back to panel 1)"
+))
 ```
 
 .box-1.small[These same four steps return in every test this quarter: z, t, F and regression]
@@ -416,10 +410,10 @@ H<sub>0</sub> might be true or false. All we'll ever get is a sample. So the log
 
 ```{r alpha-plot, fig.width=10, fig.height=3.4, out.width="84%", fig.alt="The standard normal curve of z-scores for sample means if the null hypothesis is true. The tail below z of minus 1.96 and the tail above z of 1.96 are shaded red. Each tail holds 2.5 percent of means."}
 ggplot(grid_z, aes(x = z, y = y)) +
-  geom_area(fill = clr_soft) +
+  geom_area(fill = clr_curve_fill) +
   geom_area(data = filter(grid_z, z >= z_crit), fill = clr_mean) +
   geom_area(data = filter(grid_z, z <= -z_crit), fill = clr_mean) +
-  geom_line(color = clr_median, linewidth = 1) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
   label_text(0, 0.14, "95% of means", size = 7) +
   label_text(-2.75, 0.13, "2.5% of means\nz < −1.96", clr_mean, size = 6) +
   label_text(2.75, 0.13, "2.5% of means\nz > 1.96", clr_mean, size = 6) +
@@ -618,10 +612,10 @@ The z-score is our *test statistic*: one number that says how far the sample is 
 
 ```{r p-plot, fig.width=10, fig.height=3.8, out.width="86%", fig.alt=paste0("Standard normal curve. The area above z of ", fmt(z_a), " and the mirror area below minus ", fmt(z_a), " are shaded blue, ", pct(p_a / 2, 1), " in each tail. Dashed lines mark the cutoffs at plus and minus 1.96, farther out than the shaded edges.")}
 ggplot(grid_z, aes(x = z, y = y)) +
-  geom_area(fill = "#eef1f4") +
+  geom_area(fill = clr_curve_fill) +
   geom_area(data = filter(grid_z, z >= z_a), fill = clr_bar) +
   geom_area(data = filter(grid_z, z <= -z_a), fill = clr_bar) +
-  geom_line(color = clr_median, linewidth = 1) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
   geom_vline(xintercept = c(-z_crit, z_crit), color = clr_mean, linewidth = 1, linetype = "dashed") +
   annotate("segment", x = c(-z_a, z_a), xend = c(-z_a, z_a), y = 0, yend = dnorm(z_a), color = clr_median, linewidth = 1.3) +
   label_text(z_a - 0.08, 0.14, paste0("Our z = ", fmt(z_a)), hjust = 1, size = 6) +
@@ -629,6 +623,9 @@ ggplot(grid_z, aes(x = z, y = y)) +
   label_text(2.95, 0.125, paste0(pct(p_a / 2, 1), " of means\nfrom here out"), size = 5.5) +
   label_text(-2.95, 0.125, paste0(pct(p_a / 2, 1), " of means\nfrom here out"), size = 5.5) +
   label_text(0, 0.03, paste0("p = ", fmt(p_a, 3)), size = 7) +
+  hand_note(-2.9, 0.33, "both tails\ncount!", size = 11) +
+  hand_arrow(-2.6, 0.27, -1.75, 0.07, curvature = 0.15) +
+  hand_arrow(-2.1, 0.33, 1.45, 0.17, curvature = -0.3) +
   scale_x_continuous(breaks = c(-4, -z_crit, 0, z_crit, 4), labels = c("−4", "−1.96", "0", "1.96", "4")) +
   labs(x = "z-score of the sample mean, if H₀ is true", y = NULL) +
   theme_slides(18) +
@@ -850,10 +847,10 @@ This is what a simulator gives us that real data can't: we know the truth, so we
 ```{r error-table, results="asis"}
 tribble(
   ~`Our decision`, ~`If H₀ is true`, ~`If H₀ is false`,
-  "Reject H₀", "<b>Type 1 error</b>: a false alarm", "Correct",
-  "Maintain H₀", "Correct", "<b>Type 2 error</b>: a miss"
+  "Reject H₀", "<b>Type 1 error</b>: a false alarm 🚨", "Correct 🥳",
+  "Maintain H₀", "Correct 🥳", "<b>Type 2 error</b>: a miss 🙈"
 ) %>%
-  deck_table("deck-table error-table", "lcc")
+  error_table()
 ```
 
 .pull-left[
@@ -1070,14 +1067,15 @@ Cohen's d is a z-score for the effect: how far the true mean moved, in standard 
 
 ```{r worlds-plain, fig.width=10, fig.height=4.1, out.width="86%", fig.alt=paste0("Two bell curves of sample means with n of 10. The H0 world is centered at 100 and the H1 world at 113.4. Dashed lines mark the critical values at ", fmt(cut_lo, 1), " and ", fmt(cut_hi, 1), ", worked out under H0.")}
 two_worlds() +
-  geom_area(aes(y = h0), fill = clr_soft, alpha = 0.7) +
-  geom_line(aes(y = h0), color = clr_median, linewidth = 1.2) +
-  geom_line(aes(y = h1), color = clr_mean, linewidth = 1.2) +
+  geom_area(aes(y = h0), fill = clr_curve_fill, alpha = 0.7) +
+  geom_area(aes(y = h1), fill = clr_blue_fill, alpha = 0.6) +
+  geom_line(aes(y = h0), color = clr_curve, linewidth = 1.2) +
+  geom_line(aes(y = h1), color = clr_blue, linewidth = 1.2) +
   geom_vline(xintercept = c(cut_lo, cut_hi), color = clr_median, linewidth = 1, linetype = "dashed") +
   label_text(cut_hi + 0.3, 0.106, paste0("Critical value: ", fmt(cut_hi, 1)), hjust = 0, size = 5.5) +
   label_text(cut_lo - 0.3, 0.106, fmt(cut_lo, 1), hjust = 1, size = 5.5) +
-  label_text(94.5, 0.092, "H₀ world", size = 6.5) +
-  label_text(120, 0.09, "H₁ world", clr_mean, size = 6.5)
+  label_text(94.5, 0.092, "H₀ world", clr_curve, size = 6.5) +
+  label_text(120, 0.09, "H₁ world", clr_blue, size = 6.5)
 ```
 
 .box-inv-5.small[Critical values come from the H<sub>0</sub> world. Any mean past them gets "reject"]
@@ -1095,20 +1093,20 @@ A test doesn't know which world it's in. It just checks where M landed.
 ```{r worlds-shaded, fig.width=10, fig.height=4.1, out.width="86%", fig.alt=paste0("The same two curves. Under the H0 curve, the tails past the critical values are red and labeled alpha, the Type 1 error rate. Under the H1 curve, the part left of ", fmt(cut_hi, 1), " is gold and labeled beta, the Type 2 error rate. The part right of ", fmt(cut_hi, 1), " is blue and labeled power, one minus beta.")}
 two_worlds() +
   geom_area(aes(y = if_else(M >= cut_hi, h1, 0)), fill = clr_bar, alpha = 0.75) +
-  geom_area(aes(y = if_else(M <= cut_hi, h1, 0)), fill = clr_gold) +
+  geom_area(aes(y = if_else(M <= cut_hi, h1, 0)), fill = clr_gold_fill) +
   geom_area(aes(y = if_else(M >= cut_hi, h0, 0)), fill = clr_mean) +
   geom_area(aes(y = if_else(M <= cut_lo, h0, 0)), fill = clr_mean) +
-  geom_line(aes(y = h0), color = clr_median, linewidth = 1.2) +
-  geom_line(aes(y = h1), color = clr_median, linewidth = 1.2) +
+  geom_line(aes(y = h0), color = clr_curve, linewidth = 1.2) +
+  geom_line(aes(y = h1), color = clr_blue, linewidth = 1.2) +
   annotate("segment", x = cut_hi, xend = cut_hi, y = 0, yend = 0.086, color = clr_median, linewidth = 1, linetype = "dashed") +
   annotate("segment", x = 86.5, xend = 89.6, y = 0.036, yend = 0.004, color = clr_mean, linewidth = 0.9) +
-  annotate("segment", x = 106.7, xend = 106.9, y = 0.088, yend = 0.018, color = clr_mode, linewidth = 0.9) +
-  annotate("segment", x = 122, xend = 117, y = 0.052, yend = 0.04, color = clr_median, linewidth = 0.9) +
+  annotate("segment", x = 106.7, xend = 106.9, y = 0.088, yend = 0.018, color = clr_gold, linewidth = 0.9) +
+  annotate("segment", x = 122, xend = 117, y = 0.052, yend = 0.04, color = clr_blue, linewidth = 0.9) +
   label_text(85.5, 0.043, "α: Type 1 error", clr_mean, size = 6) +
-  label_text(92, 0.104, "H₀ world", size = 6) +
-  label_text(121, 0.104, "H₁ world", size = 6) +
-  label_text(106.7, 0.095, "β: Type 2 error", clr_mode, size = 6) +
-  label_text(125, 0.062, "Power: 1 − β", size = 6)
+  label_text(92, 0.104, "H₀ world", clr_curve, size = 6) +
+  label_text(121, 0.104, "H₁ world", clr_blue, size = 6) +
+  label_text(106.7, 0.095, "β: Type 2 error", clr_gold, size = 6) +
+  label_text(125, 0.062, "Power: 1 − β", clr_blue, size = 6)
 ```
 
 .box-inv-5.small[**Power** is the chance of rejecting H<sub>0</sub> when it's false. It's the opposite of a miss]
@@ -1247,10 +1245,10 @@ Power of 0.80 is the usual target, in the same way α = 0.05 is: a convention. D
 ```{r count-table, results="asis"}
 tribble(
   ~`Our decision`, ~`H₀ is true (μ = 100)`, ~`H₀ is false (μ = 113.4)`,
-  "Reject H₀", paste0("<b>", rej_h0, "</b> Type 1 errors"), paste0("<b>", rej_h1, "</b> correct"),
-  "Maintain H₀", paste0("<b>", count_each - rej_h0, "</b> correct"), paste0("<b>", count_each - rej_h1, "</b> Type 2 errors")
+  "Reject H₀", paste0("<b>", rej_h0, "</b> Type 1 errors 🚨"), paste0("<b>", rej_h1, "</b> correct 🥳"),
+  "Maintain H₀", paste0("<b>", count_each - rej_h0, "</b> correct 🥳"), paste0("<b>", count_each - rej_h1, "</b> Type 2 errors 🙈")
 ) %>%
-  deck_table("deck-table error-table", "lcc")
+  error_table()
 ```
 
 .pull-left[
@@ -1322,9 +1320,9 @@ tail_labels <- tibble(
   label = c("2.5%\nz < −1.96", "2.5%\nz > 1.96", paste0("5%\nz > ", fmt(z_table)))
 )
 ggplot(tails, aes(x = z, y = y)) +
-  geom_area(fill = clr_soft) +
+  geom_area(fill = clr_curve_fill) +
   geom_area(aes(y = shade), fill = clr_mean) +
-  geom_line(color = clr_median, linewidth = 1) +
+  geom_line(color = clr_curve, linewidth = 1.2) +
   geom_text(data = tail_labels, aes(label = label), color = clr_mean, size = 5.5, fontface = "bold",
             family = "Fira Sans Condensed", lineheight = 0.9) +
   facet_wrap(vars(panel), nrow = 1) +
@@ -1511,17 +1509,18 @@ Both answers rest on one fact, which is on the next slide. Funders ask these que
 
 ```{r why-280, fig.width=10, fig.height=4, out.width="84%", fig.alt=paste0("Two bell curves of sample means, centered at 100 and at ", fmt(mu_mde, 1), ". A line marks the critical value at ", fmt(cut_hi, 1), ". A bracket shows 1.96 standard errors from the H0 mean to the critical value, and ", fmt(z_pw), " standard errors from the critical value to the H1 mean, for ", fmt(z_sum), " in all.")}
 two_worlds(mu_mde) +
-  geom_area(aes(y = if_else(M >= cut_hi, dnorm(M, mu_mde, se_ex), 0)), fill = clr_soft) +
-  geom_line(aes(y = h0), color = clr_median, linewidth = 1.2) +
-  geom_line(aes(y = dnorm(M, mu_mde, se_ex)), color = clr_mean, linewidth = 1.2) +
+  geom_area(aes(y = h0), fill = clr_curve_fill, alpha = 0.7) +
+  geom_area(aes(y = if_else(M >= cut_hi, dnorm(M, mu_mde, se_ex), 0)), fill = clr_blue_fill) +
+  geom_line(aes(y = h0), color = clr_curve, linewidth = 1.2) +
+  geom_line(aes(y = dnorm(M, mu_mde, se_ex)), color = clr_blue, linewidth = 1.2) +
   geom_vline(xintercept = cut_hi, color = clr_median, linewidth = 1, linetype = "dashed") +
-  annotate("segment", x = mu_0, xend = cut_hi, y = 0.093, yend = 0.093, color = clr_median, linewidth = 1.3,
+  annotate("segment", x = mu_0, xend = cut_hi, y = 0.093, yend = 0.093, color = clr_curve, linewidth = 1.3,
            arrow = arrow(ends = "both", length = unit(0.1, "inches"))) +
-  annotate("segment", x = cut_hi, xend = mu_mde, y = 0.093, yend = 0.093, color = clr_mean, linewidth = 1.3,
+  annotate("segment", x = cut_hi, xend = mu_mde, y = 0.093, yend = 0.093, color = clr_blue, linewidth = 1.3,
            arrow = arrow(ends = "both", length = unit(0.1, "inches"))) +
-  label_text((mu_0 + cut_hi) / 2, 0.103, "1.96 SE", size = 6) +
-  label_text((cut_hi + mu_mde) / 2 + 2.2, 0.103, paste0(fmt(z_pw), " SE"), clr_mean, size = 6) +
-  label_text(123, 0.06, "80% of means", clr_median, size = 6, hjust = 0.5)
+  label_text((mu_0 + cut_hi) / 2, 0.103, "1.96 SE", clr_curve, size = 6) +
+  label_text((cut_hi + mu_mde) / 2 + 2.2, 0.103, paste0(fmt(z_pw), " SE"), clr_blue, size = 6) +
+  label_text(123, 0.06, "80% of means", clr_blue, size = 6, hjust = 0.5)
 ```
 
 .box-inv-4.small[For 80% power, μ must sit 1.96 + `r fmt(z_pw)` = `r fmt(z_sum)` standard errors from 100]
@@ -1873,5 +1872,12 @@ table.error-table td {
   .remark-slide-container:has(.press-slide) {
     display: none !important;
   }
+}
+
+.picture-medium img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 265px;
 }
 ```

@@ -4,7 +4,7 @@
     <title>Hypothesis testing</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -76,9 +77,7 @@ class: title title-8
 
 .box-inv-6.small[From a sample to a population]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -97,11 +96,15 @@ class: title title-8
 
 # The question we keep asking
 
-.box-8.medium.sp-after-half[If what I think about the population is true, how weird is my sample?]
+.picture-medium[![Cartoon of a large green hump labeled population, with a small purple pile on each side, labeled sample 1 and sample 2. A note reads p = 0.02. Sample 1 asks, OK, what about now? The population sighs: Yes. I'm still sure I birthed both of you.](img/horst-p-value.png)]
+
+.box-8.small.sp-after-half[If what I think about the population is true, how weird is my sample?]
 
 .box-inv-8.small.sp-after-half[Topic 6 gave us the tool: z = (M − μ) / σ&lt;sub&gt;M&lt;/sub&gt; says how far a mean is from μ]
 
 .box-inv-8.small[Today's new question: how weird must it be before I change my mind?]
+
+.source[Artwork by Allison Horst, [allisonhorst.com](https://allisonhorst.com/everything-else).]
 
 ???
 
@@ -140,37 +143,7 @@ class: title title-1
 
 # The four steps of a hypothesis test
 
-&lt;table class="deck-table"&gt;
- &lt;thead&gt;
-  &lt;tr&gt;
-   &lt;th&gt; Step &lt;/th&gt;
-   &lt;th&gt; What we do &lt;/th&gt;
-   &lt;th&gt; On the blueprint &lt;/th&gt;
-  &lt;/tr&gt;
- &lt;/thead&gt;
-&lt;tbody&gt;
-  &lt;tr&gt;
-   &lt;td&gt; 1. State a null hypothesis, H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td&gt; Say what we assume about the population &lt;/td&gt;
-   &lt;td&gt; Panel 1 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td&gt; 2. Set criteria &lt;/td&gt;
-   &lt;td&gt; Say what would be too unexpected if H&lt;sub&gt;0&lt;/sub&gt; is true &lt;/td&gt;
-   &lt;td&gt; Panel 3 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td&gt; 3. Observe a sample &lt;/td&gt;
-   &lt;td&gt; Ask how unexpected this one sample is &lt;/td&gt;
-   &lt;td&gt; Panel 2 &lt;/td&gt;
-  &lt;/tr&gt;
-  &lt;tr&gt;
-   &lt;td&gt; 4. Reject or maintain H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td&gt; Decide what to believe about the population &lt;/td&gt;
-   &lt;td&gt; Back to panel 1 &lt;/td&gt;
-  &lt;/tr&gt;
-&lt;/tbody&gt;
-&lt;/table&gt;
+&lt;img src="07-hypothesis-testing_files/figure-html/cycle-plot-1.png" alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps of a hypothesis test. At the population: 1, state a null hypothesis, panel 1. At selecting a sample: 2, set criteria for what is too unexpected, panel 3. At the sample: 3, observe a sample and ask how unexpected it is, panel 2. At generalizing: 4, reject or maintain the null hypothesis, back to panel 1." width="96%" style="display: block; margin: auto;" /&gt;
 
 .box-1.small[These same four steps return in every test this quarter: z, t, F and regression]
 
@@ -636,16 +609,16 @@ This is what a simulator gives us that real data can't: we know the truth, so we
 &lt;tbody&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Reject H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;Type 1 error&lt;/b&gt;: a false alarm &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; Correct &lt;/td&gt;
+   &lt;td class="false-alarm" style="text-align:center;"&gt; &lt;b&gt;Type 1 error&lt;/b&gt;: a false alarm 🚨 &lt;/td&gt;
+   &lt;td class="catch" style="text-align:center;"&gt; Correct 🥳 &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Maintain H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; Correct &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;Type 2 error&lt;/b&gt;: a miss &lt;/td&gt;
+   &lt;td class="right" style="text-align:center;"&gt; Correct 🥳 &lt;/td&gt;
+   &lt;td class="miss" style="text-align:center;"&gt; &lt;b&gt;Type 2 error&lt;/b&gt;: a miss 🙈 &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;
-&lt;/table&gt;
+&lt;/table&gt; 
 
 .pull-left[
 .box-inv-3.small[**Type 1 error:** rejecting H&lt;sub&gt;0&lt;/sub&gt; when it's true]
@@ -1029,16 +1002,16 @@ Power of 0.80 is the usual target, in the same way α = 0.05 is: a convention. D
 &lt;tbody&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Reject H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;29&lt;/b&gt; Type 1 errors &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;412&lt;/b&gt; correct &lt;/td&gt;
+   &lt;td class="false-alarm" style="text-align:center;"&gt; &lt;b&gt;29&lt;/b&gt; Type 1 errors 🚨 &lt;/td&gt;
+   &lt;td class="catch" style="text-align:center;"&gt; &lt;b&gt;412&lt;/b&gt; correct 🥳 &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Maintain H&lt;sub&gt;0&lt;/sub&gt; &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;471&lt;/b&gt; correct &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; &lt;b&gt;88&lt;/b&gt; Type 2 errors &lt;/td&gt;
+   &lt;td class="right" style="text-align:center;"&gt; &lt;b&gt;471&lt;/b&gt; correct 🥳 &lt;/td&gt;
+   &lt;td class="miss" style="text-align:center;"&gt; &lt;b&gt;88&lt;/b&gt; Type 2 errors 🙈 &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;
-&lt;/table&gt;
+&lt;/table&gt; 
 
 .pull-left[
 .box-inv-7.small[First column: 29 of 500 is 5.8%. That estimates α = 5%]
@@ -1695,6 +1668,13 @@ table.error-table td {
   .remark-slide-container:has(.press-slide) {
     display: none !important;
   }
+}
+
+.picture-medium img {
+  display: block;
+  margin: 0 auto;
+  max-width: 100%;
+  max-height: 265px;
 }
 &lt;/style&gt;
     </textarea>

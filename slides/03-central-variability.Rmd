@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 
@@ -123,9 +108,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-middle-3[
@@ -177,6 +160,8 @@ class: title title-1
 ggplot(score_pct, aes(x = score, y = pct)) +
   geom_col(fill = clr_bar, width = 0.85) +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
+  hand_note(21.3, 10.6, "Which one number\nwould you pick?", size = 11) +
+  hand_arrow(16.3, 10.9, 12.8, 11.6, curvature = 0.1) +
   labs(x = "Math score at baseline (out of 35)", y = "% of students") +
   theme_slides()
 ```
@@ -356,7 +341,7 @@ shapes <- bind_rows(
   mutate(shape = fct_inorder(shape))
 
 ggplot(shapes, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft, color = clr_bar, linewidth = 1.1) +
+  geom_area(fill = clr_curve_fill, color = clr_curve, linewidth = 1.1) +
   facet_wrap(vars(shape), nrow = 1) +
   labs(x = NULL, y = NULL) +
   theme_slides(18) +
@@ -403,7 +388,7 @@ curves <- bind_rows(
   mutate(panel = factor(panel, levels = c("Skewed right", "Skewed left")))
 
 ggplot(curves, aes(x = x, y = y)) +
-  geom_area(fill = clr_soft, color = clr_bar, linewidth = 1.1) +
+  geom_area(fill = clr_curve_fill, color = clr_curve, linewidth = 1.1) +
   geom_segment(data = marks, aes(x = x, xend = x, y = 0, yend = top, color = I(clr)), linewidth = 1.1) +
   geom_text(data = marks, aes(x = x + (0.5 - side) * 0.25, y = top + 0.022, label = stat, hjust = side, color = I(clr)),
             size = 6, fontface = "bold", family = "Fira Sans Condensed") +
@@ -418,7 +403,7 @@ ggplot(curves, aes(x = x, y = y)) +
 
 ---
 
-class: title title-6 long-title
+class: title title-6 long-title one-line
 
 # So which one should you report?
 
@@ -436,15 +421,29 @@ tribble(
 
 # The range: how far the scores stretch
 
-.box-6.medium.sp-after-half[Range = highest score − lowest score]
+```{r range-plot, fig.width=10, fig.height=3.5, out.width="82%", fig.alt=paste0("Bar chart of baseline math scores. The bars at the lowest score, ", min(math), ", and the highest score, ", max(math), ", are gold. An arrow above the bars stretches from one to the other and is labeled ", max(math) - min(math), " points.")}
+score_pct %>%
+  mutate(end = score %in% range(math)) %>%
+  ggplot(aes(x = score, y = pct)) +
+  geom_col(aes(fill = end, color = end), width = 0.85, linewidth = 0.8) +
+  annotate("segment", x = min(math), xend = max(math), y = 14.4, yend = 14.4, color = clr_note, linewidth = 1.4,
+           arrow = arrow(ends = "both", length = unit(0.16, "inches"), type = "closed")) +
+  annotate("segment", x = range(math), xend = range(math), y = 0.6, yend = 14.4, color = clr_note, linewidth = 0.7,
+           linetype = "dashed") +
+  hand_note(20.5, 12.3, paste0(max(math), " − ", min(math), " = ", max(math) - min(math), " points"), size = 11) +
+  scale_fill_manual(values = c(`FALSE` = clr_blue_fill, `TRUE` = clr_gold_fill), guide = "none") +
+  scale_color_manual(values = c(`FALSE` = clr_blue_fill, `TRUE` = clr_gold), guide = "none") +
+  scale_x_continuous(breaks = seq(0, 26, 2)) +
+  scale_y_continuous(limits = c(0, 15.2)) +
+  labs(x = "Math score at baseline (out of 35)", y = "% of students") +
+  theme_slides(18)
+```
 
-.box-inv-6.small.sp-after-half[
-In our data: `r max(math)` − `r min(math)` = `r max(math) - min(math)` points
-]
+.box-6.small.sp-after-half[Range = highest score − lowest score]
 
-.box-inv-6.small[
-It's easy to find, but only two scores set it
-]
+.box-inv-6.small[It's easy to find, but only two scores set it]
+
+.source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
 
@@ -454,17 +453,20 @@ The book also defines the range with real limits for continuous variables. That 
 
 # The interquartile range: the middle 50%
 
-```{r iqr-plot, fig.width=10, fig.height=4.3, out.width="86%", fig.alt="Bar chart of baseline math scores. Bars from 9 to 14, the middle of the scores, are dark, and the rest are pale. Vertical lines mark the first quartile at 9 and the third quartile at 14."}
+```{r iqr-plot, fig.width=10, fig.height=4.3, out.width="86%", fig.alt="Bar chart of baseline math scores. Bars from 9 to 14, the middle of the scores, are gold, and the rest are light blue. Vertical lines mark the first quartile at 9 and the third quartile at 14."}
 score_pct %>%
   mutate(middle = score >= score_q[1] & score <= score_q[2]) %>%
-  ggplot(aes(x = score, y = pct, fill = middle)) +
-  geom_col(width = 0.85) +
+  ggplot(aes(x = score, y = pct, fill = middle, color = middle)) +
+  geom_col(width = 0.85, linewidth = 0.8) +
   geom_vline(xintercept = score_q, color = clr_median, linewidth = 1.1, linetype = "dashed") +
   annotate("text", x = score_q[1] - 0.3, y = 13.6, label = paste("Q1 =", score_q[1]), hjust = 1,
            color = clr_median, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
   annotate("text", x = score_q[2] + 0.3, y = 13.6, label = paste("Q3 =", score_q[2]), hjust = 0,
            color = clr_median, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
-  scale_fill_manual(values = c(`FALSE` = clr_soft, `TRUE` = clr_bar), guide = "none") +
+  scale_fill_manual(values = c(`FALSE` = clr_blue_fill, `TRUE` = clr_gold_fill), guide = "none") +
+  scale_color_manual(values = c(`FALSE` = clr_blue_fill, `TRUE` = clr_gold), guide = "none") +
+  hand_note(20.8, 9, "the middle half\nof the students", size = 11) +
+  hand_arrow(17.6, 8.6, 14.6, 6.2) +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
   scale_y_continuous(limits = c(0, 14.5)) +
   labs(x = "Math score at baseline (out of 35)", y = "% of students") +
@@ -553,15 +555,15 @@ Why square? Deviations from the mean always add up to zero, so their plain avera
 # Four steps to the standard deviation
 
 ```{r four-steps, results="asis"}
-tribble(
-  ~Step, ~`In symbols`, ~`Our five students`,
-  "1. Find each deviation", "\\(X - \\mu\\)", "The table we just built",
-  "2. Square them and add them up", "\\(SS = \\sum (X - \\mu)^2\\)", paste("SS =", fmt(five_ss, 1)),
-  "3. Average them: the variance", "\\(\\sigma^2 = SS / N\\)", paste0(fmt(five_ss, 1), " / 5 = ", fmt(five_ss / 5)),
-  "4. Take the root: the SD", "\\(\\sigma = \\sqrt{\\sigma^2}\\)", paste0("√", fmt(five_ss / 5), " = ", fmt(sqrt(five_ss / 5)))
-) %>%
-  kable(format = "html", escape = FALSE, table.attr = 'class="deck-table"')
+step_cards(
+  c("1. Find each deviation", "\\(X - \\mu\\)", "The table we just built"),
+  c("2. Square them and add them up", "\\(SS = \\sum (X - \\mu)^2\\)", paste("SS =", fmt(five_ss, 1))),
+  c("3. Average them: the variance", "\\(\\sigma^2 = SS / N\\)", paste0(fmt(five_ss, 1), " / 5 = ", fmt(five_ss / 5))),
+  c("4. Take the root: the SD", "\\(\\sigma = \\sqrt{\\sigma^2}\\)", paste0("√", fmt(five_ss / 5), " = ", fmt(sqrt(five_ss / 5))))
+)
 ```
+
+.hand.center[SS stands for the "sum of squares"]
 
 .box-3.small[Variance is the average squared distance. The SD puts it back in points]
 
@@ -569,12 +571,12 @@ tribble(
 
 # We rarely see the whole population
 
-```{r spread-plot, fig.width=10, fig.height=3.5, out.width="86%", fig.alt="Bar chart of all 619 baseline math scores, spanning 0 to 26, with five dark diamonds below it showing one random sample of five students. The five diamonds cover a narrower span than the full set of scores."}
+```{r spread-plot, fig.width=10, fig.height=3.5, out.width="86%", fig.alt="Bar chart of all 619 baseline math scores, spanning 0 to 26, with five pink diamonds below it showing one random sample of five students. The five diamonds cover a narrower span than the full set of scores."}
 ggplot(score_pct, aes(x = score, y = pct)) +
   geom_col(fill = clr_soft, width = 0.85) +
-  geom_point(data = tibble(score = one_sample, pct = -1.6), shape = 18, size = 8, color = clr_median) +
-  annotate("text", x = 26, y = -1.6, label = "One sample of 5", hjust = 1, color = clr_median,
-           size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  geom_point(data = tibble(score = one_sample, pct = -1.6), shape = 18, size = 9, color = clr_note) +
+  hand_note(22.6, 4.3, "one sample of 5", size = 10.5) +
+  hand_arrow(20.4, 3.6, max(one_sample) + 0.7, -1.2) +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
   labs(x = "Math score at baseline (out of 35)", y = "% of students") +
   theme_slides()
@@ -587,7 +589,7 @@ ggplot(score_pct, aes(x = score, y = pct)) +
 ---
 
 layout: false
-class: title title-8 long-title
+class: title title-8 long-title one-line
 
 # Predict it: Treat the 619 students as a population
 
@@ -882,5 +884,10 @@ table.deck-table td {
   .remark-slide-container:has(.poll-answer) {
     display: none !important;
   }
+}
+
+.remark-slide-content.long-title.one-line h1 {
+  margin-top: -78px;
+  margin-bottom: 77px;
 }
 ```

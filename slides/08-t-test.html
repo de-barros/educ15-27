@@ -4,7 +4,7 @@
     <title>Introduction to the t-test</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -74,9 +75,7 @@ class: title title-8
 .pull-middle-3[
 .box-6.medium[Prediction]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -93,13 +92,7 @@ class: title title-8
 
 # The four steps stay. Step 3 changes
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the population: H₀]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: choose α and find the critical region]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample and compute a test statistic]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+&lt;img src="08-t-test_files/figure-html/cycle-plot-1.png" alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a null hypothesis about the population. 2, set the criteria: choose alpha and find the critical region. 3, observe a sample and compute a test statistic, a t if we do not know the population SD. 4, reject or maintain the null hypothesis." width="96%" style="display: block; margin: auto;" /&gt;
 
 ???
 
@@ -155,12 +148,12 @@ class: title title-1
    &lt;td style="text-align:left;"&gt; μ ≤ 100 &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Laptops in class &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Laptops 💻 &lt;/td&gt;
    &lt;td style="text-align:left;"&gt; Laptops don't affect learning &lt;/td&gt;
    &lt;td style="text-align:left;"&gt; Laptops don't improve learning &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Cat videos &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Cat videos 🐱 &lt;/td&gt;
    &lt;td style="text-align:left;"&gt; Cat videos don't change your happiness &lt;/td&gt;
    &lt;td style="text-align:left;"&gt; Cat videos don't make you happier &lt;/td&gt;
   &lt;/tr&gt;
@@ -948,13 +941,23 @@ class: title title-7
 
 # You already know the margin of error
 
-.box-7.medium.sp-after-half[A poll: 52% say yes, ± 3 points]
+.pull-left[
+.picture-poll[![Chart of national polls for the 2024 presidential election, from July to October 15, 2024. A blue line for Harris ends at 48.5 percent and a red line for Trump ends at 46.1 percent. Each line has a shaded band around it.](img/poll-538.png)]
 
-.box-inv-7.small.sp-after-half[Election polls report one, and charts draw it as a band around the line]
+&lt;div class="hand"&gt;See the shaded bands?&lt;/div&gt;
+]
 
-.box-inv-7.small.sp-after-half[It's about two standard errors: how far off this estimate might be]
+.pull-right[
+.box-7.small[A poll: 52% say yes, ± 3 points]
+
+.box-inv-7.small[Election polls report one, and charts draw it as a band around the line]
+
+.box-inv-7.small[It's about two standard errors: how far off this estimate might be]
 
 .box-7.small[That's the standard error's first job from Topic 6. Now, for a mean]
+]
+
+.source[Chart: FiveThirtyEight, national polling averages, October 15, 2024.]
 
 ???
 
@@ -1565,6 +1568,8 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+.picture-poll img { display: block; width: 100%; }
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

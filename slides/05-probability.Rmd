@@ -7,7 +7,7 @@ output:
   xaringan::moon_reader:
     lib_dir: "libs"
     chakra: "libs/remark-latest.min.js"
-    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/simulator.css"]
+    css: ["default", "css/ath-slides.css", "css/ath-inferno-fonts.css", "css/animate.css", "css/look.css", "css/simulator.css"]
     seal: false
     anchor_sections: false
     includes:
@@ -34,21 +34,6 @@ knitr::opts_chunk$set(warning = FALSE, message = FALSE, echo = FALSE,
 library(tidyverse)
 library(knitr)
 source(here::here("R", "slide-things.R"))
-
-# Colors from the slide theme, all readable on white ----
-clr_bar <- "#538ba2"
-clr_soft <- "#c5d9e2"
-clr_mean <- "#a93e31"
-clr_median <- "#244a70"
-clr_mode <- "#8a6100"
-
-theme_slides <- function(base_size = 20) {
-  theme_minimal(base_size = base_size, base_family = "Fira Sans Condensed") +
-    theme(panel.grid.minor = element_blank(),
-          panel.grid.major.x = element_blank(),
-          axis.title = element_text(face = "bold"),
-          strip.text = element_text(face = "bold", size = rel(1)))
-}
 
 fmt <- function(x, d = 2) formatC(x, format = "f", digits = d)
 pct <- function(x, d = 0) paste0(fmt(100 * x, d), "%")
@@ -100,18 +85,18 @@ shade <- function(lo, hi, ...) {
 
 bell <- function(base = 20) {
   ggplot(curve_z, aes(x = z, y = y)) +
-    geom_area(fill = clr_soft) +
+    geom_area(fill = clr_curve_fill) +
     scale_x_continuous(breaks = -3:3, labels = minus) +
     labs(x = "z-score", y = NULL) +
     theme_slides(base) +
     theme(panel.grid = element_blank(), axis.text.y = element_blank())
 }
 
-add_area <- function(data, fill = clr_bar) {
+add_area <- function(data, fill = clr_curve) {
   geom_ribbon(data = data, aes(x = z, ymin = 0, ymax = y), fill = fill, inherit.aes = FALSE)
 }
 
-add_line <- function() geom_line(data = curve_z, aes(x = z, y = y), color = clr_median, linewidth = 1)
+add_line <- function() geom_line(data = curve_z, aes(x = z, y = y), color = clr_curve, linewidth = 1.2)
 
 label_text <- function(x, y, label, color = clr_median, hjust = 0.5, size = 6.5) {
   annotate("text", x = x, y = y, label = label, color = color, hjust = hjust, size = size,
@@ -179,9 +164,7 @@ class: title title-8
 
 .box-inv-1.small[Visualize data]
 
-.center[**We are here, heading right**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+<div class="we-are-here"><span class="hand">We are<br>here →</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 ]
 
 .pull-middle-3[
@@ -202,19 +185,8 @@ class: title title-8
 
 # Where are we? From sample to everyone
 
-```{r cycle-plot, fig.width=10, fig.height=3.9, out.width="84%", fig.alt="Diagram with two boxes, the population on the left and the sample on the right. An arrow along the top runs from population to sample and is labeled, we draw a sample. A darker arrow along the bottom runs from sample back to population and is labeled, we generalize, and today's groundwork."}
-tibble(x = c(0, 1), y = 0, label = c("The population\neveryone we care about", "The sample\nthe people we observe")) %>%
-  ggplot(aes(x = x, y = y)) +
-  geom_curve(aes(x = 0.12, xend = 0.88, y = 0.2, yend = 0.2), curvature = -0.22, color = clr_bar,
-             linewidth = 1.6, arrow = arrow(length = unit(0.25, "in"), type = "closed")) +
-  geom_curve(aes(x = 0.88, xend = 0.12, y = -0.2, yend = -0.2), curvature = -0.22, color = clr_mean,
-             linewidth = 2.2, arrow = arrow(length = unit(0.25, "in"), type = "closed")) +
-  geom_label(aes(label = label), size = 7, fontface = "bold", family = "Fira Sans Condensed", color = clr_median,
-             fill = "white", linewidth = 0.6, label.padding = unit(0.5, "lines")) +
-  label_text(0.5, 0.74, "We draw a sample", clr_bar) +
-  label_text(0.5, -0.78, "We generalize: today's groundwork", clr_mean) +
-  coord_cartesian(xlim = c(-0.25, 1.25), ylim = c(-1, 1)) +
-  theme_void()
+```{r cycle-plot, fig.width=11.5, fig.height=4.7, out.width="88%", fig.alt="A cycle of four arrows, from the population, to selecting a sample, to the sample, to generalizing the results, and back to the population. A handwritten note points at generalizing the results and says, today's groundwork."}
+cycle_plot(c(NA, NA, NA, "today's\ngroundwork!"))
 ```
 
 .box-inv-8.small[A sample is never the whole story. Probability says how much it can fool us]
@@ -507,12 +479,12 @@ Think of time spent on a test. Exactly 12.000000 minutes never happens. The bars
 ```{r density-plot, fig.width=10, fig.height=4, out.width="82%", fig.alt="A smooth bell curve of density over scores from 0 to 26. A label near the peak says scores crowd together here. A label near the right tail says they thin out here."}
 tibble(x = seq(-1, 24, by = 0.05), y = dnorm(x, mu, sigma)) %>%
   ggplot(aes(x = x, y = y)) +
-  geom_area(fill = clr_soft) +
-  geom_line(color = clr_median, linewidth = 1.1) +
-  annotate("text", x = mu + 3.7, y = 0.098, label = "Scores crowd together here", hjust = 0, color = clr_median,
-           size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
-  annotate("text", x = 18.2, y = 0.034, label = "They thin out here", hjust = 0, color = clr_median,
-           size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+  geom_area(fill = clr_curve_fill) +
+  geom_line(color = clr_curve, linewidth = 1.1) +
+  hand_note(mu + 4.3, 0.098, "scores crowd\ntogether here", hjust = 0, size = 11) +
+  hand_arrow(mu + 4, 0.097, mu + 1.4, 0.093) +
+  hand_note(19, 0.05, "they thin\nout here", hjust = 0, size = 11) +
+  hand_arrow(20.5, 0.037, 19.6, 0.013, curvature = -0.2) +
   labs(x = "Score", y = "Density") +
   theme_slides() +
   theme(axis.text.y = element_blank(), panel.grid = element_blank())
@@ -559,10 +531,10 @@ class: title title-8
 ```{r tall-wide, fig.width=10, fig.height=3, out.width="74%", fig.alt="A bell curve with two shaded regions. Region A is a thin slice around the peak, where the curve is tallest. Region B is a wide stretch to the right, where the curve is lower."}
 bell() +
   add_area(shade(-0.25, 0.25)) +
-  add_area(shade(0.5, 3), clr_mode) +
+  add_area(shade(0.5, 3), clr_blue) +
   add_line() +
   label_text(0, 0.44, "A") +
-  label_text(1.1, 0.27, "B", clr_mode) +
+  label_text(1.1, 0.27, "B", clr_blue) +
   coord_cartesian(ylim = c(0, 0.46)) +
   labs(x = NULL) +
   theme(axis.text.x = element_blank())
@@ -592,10 +564,10 @@ class: title title-8
 ```{r tall-wide-answer, fig.width=10, fig.height=3.5, out.width="82%", fig.alt=paste0("The same curve. Region A holds ", pct(pnorm(0.25) - pnorm(-0.25)), " of the area and region B holds ", pct(pnorm(3) - pnorm(0.5)), ".")}
 bell() +
   add_area(shade(-0.25, 0.25)) +
-  add_area(shade(0.5, 3), clr_mode) +
+  add_area(shade(0.5, 3), clr_blue) +
   add_line() +
   label_text(0, 0.44, paste("A:", pct(pnorm(0.25) - pnorm(-0.25)))) +
-  label_text(1.35, 0.27, paste("B:", pct(pnorm(3) - pnorm(0.5))), clr_mode) +
+  label_text(1.35, 0.27, paste("B:", pct(pnorm(3) - pnorm(0.5))), clr_blue) +
   coord_cartesian(ylim = c(0, 0.46)) +
   labs(x = NULL) +
   theme(axis.text.x = element_blank())
@@ -661,6 +633,10 @@ sections <- tibble(z = c(-2.5, -1.5, -0.5, 0.5, 1.5, 2.5),
                    y = c(0.085, 0.055, 0.19, 0.19, 0.055, 0.085))
 
 bell() +
+  add_area(shade(-2, -1), "#f7a08d") +
+  add_area(shade(1, 2), "#f7a08d") +
+  add_area(shade(-Inf, -2), clr_curve) +
+  add_area(shade(2, Inf), clr_curve) +
   geom_segment(data = tibble(z = -2:2), aes(x = z, xend = z, y = 0, yend = dnorm(z)), color = "white", linewidth = 1.2) +
   add_line() +
   geom_text(data = sections, aes(x = z, y = y, label = pct(p, 2)), color = clr_median, size = 6.5,
@@ -698,9 +674,9 @@ This is Topic 4's z-score. A standard normal distribution is a normal distributi
 ```{r check-plot, fig.width=10, fig.height=3.9, out.width="82%", fig.alt=paste0("Bars of the Mindspark scores as proportions, with a normal curve of mean ", fmt(mu), " and standard deviation ", fmt(sigma), " drawn over them. The curve follows the bars closely.")}
 ggplot(score_tab, aes(x = score, y = prop)) +
   geom_col(fill = clr_soft, width = 0.85) +
-  geom_line(data = tibble(score = seq(-1, 27, by = 0.05), prop = dnorm(score, mu, sigma)), color = clr_median, linewidth = 1.2) +
+  geom_line(data = tibble(score = seq(-1, 27, by = 0.05), prop = dnorm(score, mu, sigma)), color = clr_curve, linewidth = 1.2) +
   annotate("text", x = 16.5, y = 0.095, label = paste0("Normal curve with\nμ = ", fmt(mu), " and σ = ", fmt(sigma)),
-           hjust = 0, lineheight = 0.9, color = clr_median, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
+           hjust = 0, lineheight = 0.9, color = clr_curve, size = 6.5, fontface = "bold", family = "Fira Sans Condensed") +
   scale_x_continuous(breaks = seq(0, 26, 2)) +
   labs(x = "Math score at baseline (out of 35)", y = "Proportion of students") +
   theme_slides()
@@ -824,10 +800,10 @@ class: title title-8 poll-answer
 ```{r halfway-plot, fig.width=10, fig.height=2.6, out.width="72%", fig.alt="A normal curve with the area from z equals 1 to 1.5 shaded, about 9 percent, and the whole tail beyond 1.5 shaded, about 7 percent, because the curve keeps falling."}
 bell(18) +
   add_area(shade(1, 1.5)) +
-  add_area(shade(1.5, Inf), clr_mode) +
+  add_area(shade(1.5, Inf), clr_blue) +
   add_line() +
   label_text(1.25, 0.26, pct(pnorm(1.5) - pnorm(1), 1), size = 6) +
-  label_text(2.2, 0.16, pct(tail_p(1.5), 1), clr_mode, size = 6)
+  label_text(2.2, 0.16, pct(tail_p(1.5), 1), clr_blue, size = 6)
 ```
 
 .box-8.small[The curve keeps falling, so more of that section sits near z = 1. To get exact values for any z, we need a table]
@@ -958,7 +934,7 @@ mirror <- bind_rows(
   mutate(panel = fct_inorder(panel))
 
 bell(18) +
-  add_area(mirror, clr_median) +
+  add_area(mirror) +
   add_line() +
   facet_wrap(vars(panel), nrow = 1)
 ```
@@ -978,7 +954,7 @@ backwards <- bind_rows(
   mutate(panel = factor(panel, levels = c("Top 5%", "Middle 95%")))
 
 bell(18) +
-  geom_ribbon(data = backwards, aes(x = z, ymin = 0, ymax = y, group = grp), fill = clr_bar, inherit.aes = FALSE) +
+  geom_ribbon(data = backwards, aes(x = z, ymin = 0, ymax = y, group = grp), fill = clr_curve, inherit.aes = FALSE) +
   add_line() +
   scale_x_continuous(breaks = c(-3, -1.96, 0, 1.645, 1.96, 3), labels = function(b) ifelse(abs(b) == 3, minus(b), "")) +
   geom_text(data = tibble(panel = factor(c("Top 5%", "Middle 95%", "Middle 95%"), levels = levels(backwards$panel)),

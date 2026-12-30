@@ -4,7 +4,7 @@
     <title>ANOVA</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-28" />
+    <meta name="date" content="2026-12-29" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -76,9 +77,7 @@ class: title title-8
 
 .box-inv-6.small[Do these groups differ in the population?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 .pull-right-3[
@@ -95,13 +94,7 @@ class: title title-8
 
 # Same four steps, more means
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the means of two or more populations]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: how large must F be to count as unexpected?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample from each population. How unexpected is the spread between the group means, given the spread within the groups?]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+&lt;img src="10-anova_files/figure-html/cycle-plot-1.png" alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps. 1, state a hypothesis about the means of two or more populations. 2, set the criteria: how large must F be to count as unexpected? 3, observe a sample from each population: how unexpected is the spread between the group means, given the spread within the groups? 4, reject or maintain the null hypothesis." width="96%" style="display: block; margin: auto;" /&gt;
 
 ???
 
@@ -203,7 +196,7 @@ With α = 0.05, 20 true null hypotheses give an average of one false alarm. That
 # One question about all the means
 
 &lt;div class="math-display"&gt;\[
-H_0\!: \mu_1 = \mu_2 = \mu_3
+H_0\!: \color{#0078c8}{\mu_1} = \color{#8f5f00}{\mu_2} = \color{#1d7a37}{\mu_3}
 \]&lt;/div&gt;
 
 .pull-left[
@@ -451,25 +444,7 @@ class: title title-6
 
 # The total splits into two parts
 
-.box-6.medium.tree-top[Total variability]
-
-&lt;div class="tree-arrows" aria-hidden="true"&gt;&lt;span&gt;↙&lt;/span&gt;&lt;span&gt;↘&lt;/span&gt;&lt;/div&gt;
-
-.pull-left[
-.box-inv-6.medium[Between the groups]
-
-.box-inv-6.small[Any real differences, plus chance]
-
-.box-6.small[Goes on top of F]
-]
-
-.pull-right[
-.box-inv-6.medium[Within the groups]
-
-.box-inv-6.small[Chance only]
-
-.box-6.small[Goes on the bottom of F]
-]
+&lt;img src="10-anova_files/figure-html/split-plot-1.png" alt="A tree. Total variability, or how far every score sits from the overall mean, splits into two parts. Between the groups: any real differences, plus chance. It goes on top of F. Within the groups: chance only. It goes on the bottom of F. A handwritten note calls the second part the error term." width="90%" style="display: block; margin: auto;" /&gt;
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e.]
 
@@ -982,19 +957,23 @@ There are many such tests. The book covers Tukey's and Scheffé's. We use Bonfer
 
 # Bonferroni: split α across tests
 
+.news-left[
+.picture[![A newspaper front page: Green jelly beans linked to acne! 95% confidence. Only 5% chance of coincidence.](img/xkcd-news.png)]
+]
+
+.news-right[
 &lt;div class="math-display"&gt;\[
 \alpha_{\text{adjusted}} = \frac{\alpha}{\text{tests}} = \frac{0.05}{3} = 0.0167
 \]&lt;/div&gt;
 
-.pull-left[
 .box-inv-3.small[Test each pair at 0.0167, not 0.05]
-]
 
-.pull-right[
 .box-inv-3.small[Overall: 1 − (1 − 0.0167)³ = 0.049]
-]
 
 .box-3.small[That's just under 0.05, as we wanted. Bonferroni plays it a little safe]
+]
+
+.source[Randall Munroe, "Significant," [xkcd 882](https://xkcd.com/882/), CC BY-NC 2.5.]
 
 ???
 
@@ -1333,6 +1312,8 @@ table.deck-table td {
     display: none !important;
   }
 }
+
+
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>

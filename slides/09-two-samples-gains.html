@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/ath-slides.css" type="text/css" />
     <link rel="stylesheet" href="css/ath-inferno-fonts.css" type="text/css" />
     <link rel="stylesheet" href="css/animate.css" type="text/css" />
+    <link rel="stylesheet" href="css/look.css" type="text/css" />
     <link rel="stylesheet" href="css/simulator.css" type="text/css" />
   </head>
   <body>
@@ -80,9 +81,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause the gap?]
 
-.center[**We are here**]
-
-.anteater[![Peter the Anteater, UC Irvine's mascot, pointing up](img/anteater.jpg)]
+&lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;We are&lt;br&gt;here!&lt;/span&gt;&lt;img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 ]
 
 ???
@@ -95,13 +94,7 @@ class: title title-8
 
 # The four steps stay, for a gap
 
-.box-inv-8.small.sp-after-half[Step 1: State a hypothesis about the difference between two populations]
-
-.box-inv-8.small.sp-after-half[Step 2: Set the criteria: what's unexpected among differences?]
-
-.box-8.small.sp-after-half[Step 3: Observe a sample from each population, and compute their difference]
-
-.box-inv-8.small[Step 4: Reject or maintain H₀]
+&lt;img src="09-two-samples-gains_files/figure-html/cycle-plot-1.png" alt="A cycle with four stops. The population leads to: we select a sample. That leads to the sample, then to: we generalize the results, and back to the population. Handwritten notes add the four steps for a gap. 1, state a hypothesis about the difference between two populations. 2, set the criteria: what is unexpected among differences? 3, observe a sample from each population and compute their difference. 4, reject or maintain the null hypothesis." width="96%" style="display: block; margin: auto;" /&gt;
 
 ???
 
@@ -218,9 +211,9 @@ Panel 2 has two samples. Even with identical populations, their means differ. Pa
 # H₀ now says the gap is zero
 
 &lt;div class="math-display"&gt;\[
-H_0\!: \mu_1 - \mu_2 = 0
+H_0\!: \color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2} = 0
 \qquad\qquad
-H_1\!: \mu_1 - \mu_2 \neq 0
+H_1\!: \color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2} \neq 0
 \]&lt;/div&gt;
 
 .pull-left[
@@ -230,6 +223,8 @@ H_1\!: \mu_1 - \mu_2 \neq 0
 .pull-right[
 .box-inv-1.small[H₁: the two populations differ. Gaps pile up around some other value]
 ]
+
+&lt;div class="hand"&gt;Blue: group 1. Gold: group 2&lt;/div&gt;
 
 .box-1.small[A gap of 2.69 under H₀ can only be sampling error. How unusual would that be?]
 
@@ -329,7 +324,7 @@ Mindspark's gap of 2.69 wouldn't be strange with groups of 10. But Mindspark's g
 # A gap has its own standard error
 
 &lt;div class="math-display"&gt;\[
-\sigma_{M_1 - M_2} = \sqrt{\frac{\sigma^2}{n_1} + \frac{\sigma^2}{n_2}}
+\sigma_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}} = \sqrt{\frac{\sigma^2}{\color{#0078c8}{n_1}} + \frac{\sigma^2}{\color{#8f5f00}{n_2}}}
 \]&lt;/div&gt;
 
 .pull-left[
@@ -397,7 +392,7 @@ Just like Topic 8. We can't see σ, so we estimate it, and z becomes t. With two
 &lt;div class="math-display"&gt;\[
 t = \frac{M - \mu}{\hat{\sigma}_M}
 \qquad \text{becomes} \qquad
-t = \frac{(M_1 - M_2) - (\mu_1 - \mu_2)}{\hat{\sigma}_{M_1 - M_2}}
+t = \frac{(\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}) - (\color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2})}{\hat{\sigma}_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}}}
 \]&lt;/div&gt;
 
 .pull-left[
@@ -419,7 +414,7 @@ Same logic as every test so far: what we saw, over what sampling error alone wou
 # Pool the two estimates of σ²
 
 &lt;div class="math-display"&gt;\[
-\hat{\sigma}_p^2 = \frac{SS_1 + SS_2}{df_1 + df_2}
+\hat{\sigma}_p^2 = \frac{\color{#0078c8}{SS_1} + \color{#8f5f00}{SS_2}}{\color{#0078c8}{df_1} + \color{#8f5f00}{df_2}}
 \]&lt;/div&gt;
 
 .pull-left[
@@ -445,9 +440,9 @@ The assumption has a name, homogeneity of variance. The test also needs independ
 # Then the bottom of the fraction, and df
 
 &lt;div class="math-display"&gt;\[
-\hat{\sigma}_{M_1 - M_2} = \sqrt{\frac{\hat{\sigma}_p^2}{n_1} + \frac{\hat{\sigma}_p^2}{n_2}}
+\hat{\sigma}_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}} = \sqrt{\frac{\hat{\sigma}_p^2}{\color{#0078c8}{n_1}} + \frac{\hat{\sigma}_p^2}{\color{#8f5f00}{n_2}}}
 \qquad\qquad
-df = (n_1 - 1) + (n_2 - 1)
+df = (\color{#0078c8}{n_1} - 1) + (\color{#8f5f00}{n_2} - 1)
 \]&lt;/div&gt;
 
 .pull-left[
@@ -480,27 +475,27 @@ The most common slip is using n1 + n2 − 1 for df. There are two means, so two 
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Estimate &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; \(M\) &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; \(M_1 - M_2\) &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; \(\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}\) &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Under H₀ &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; \(\mu\) &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; \(\mu_1 - \mu_2 = 0\) &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; \(\color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2} = 0\) &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Variance &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; \(\hat{\sigma}^2 = SS / df\) &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; \(\hat{\sigma}^2_p = (SS_1 + SS_2) / (df_1 + df_2)\) &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; \(\hat{\sigma}^2_p = (\color{#0078c8}{SS_1} + \color{#8f5f00}{SS_2}) / (\color{#0078c8}{df_1} + \color{#8f5f00}{df_2})\) &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Standard error &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; \(\hat{\sigma}_M = \sqrt{\hat{\sigma}^2 / n}\) &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; \(\hat{\sigma}_{M_1 - M_2} = \sqrt{\hat{\sigma}^2_p / n_1 + \hat{\sigma}^2_p / n_2}\) &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; \(\hat{\sigma}_{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}} = \sqrt{\hat{\sigma}^2_p / \color{#0078c8}{n_1} + \hat{\sigma}^2_p / \color{#8f5f00}{n_2}}\) &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; df &lt;/td&gt;
    &lt;td style="text-align:center;"&gt; \(n - 1\) &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; \((n_1 - 1) + (n_2 - 1)\) &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; \((\color{#0078c8}{n_1} - 1) + (\color{#8f5f00}{n_2} - 1)\) &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
@@ -661,9 +656,9 @@ If the two populations were the same, a gap this large would almost never happen
 # How big is the gap? g = 0.46
 
 &lt;div class="math-display"&gt;\[
-d = \frac{\mu_1 - \mu_2}{\sigma}
+d = \frac{\color{#0078c8}{\mu_1} - \color{#8f5f00}{\mu_2}}{\sigma}
 \qquad \text{is estimated by} \qquad
-g = \frac{M_1 - M_2}{\hat{\sigma}_p}
+g = \frac{\color{#0078c8}{M_1} - \color{#8f5f00}{M_2}}{\hat{\sigma}_p}
 \]&lt;/div&gt;
 
 .box-inv-3.small.sp-after-half[σ̂&lt;sub&gt;p&lt;/sub&gt; = √33.83 = 5.82, so g = 2.69 / 5.82 = **0.46**]
@@ -813,7 +808,7 @@ class: title title-5
 .pull-left[
 .box-5.medium[Two samples]
 
-.box-inv-5.small[Different people in each group]
+.box-inv-5.small[Different people in each group 🧑🏽 👩🏻]
 
 .box-inv-5.small[One score per person]
 
@@ -823,7 +818,7 @@ class: title title-5
 .pull-right[
 .box-5.medium[Paired scores]
 
-.box-inv-5.small[The same people, before and after]
+.box-inv-5.small[The same people, before and after 👩🏻 👩🏻]
 
 .box-inv-5.small[Two scores per person]
 
@@ -1255,13 +1250,13 @@ This is what a study without a control group would report. Ask students to name 
 # Mindspark wasn't all that happened
 
 .pull-left[
-.box-inv-4.small.sp-after-half[School went on for 4.5 months]
+.box-inv-4.small.sp-after-half[School went on for 4.5 months 🏫]
 
-.box-inv-4.small[Children got older]
+.box-inv-4.small[Children got older 🎂]
 ]
 
 .pull-right[
-.box-inv-4.small.sp-after-half[They had seen a math test like this one before]
+.box-inv-4.small.sp-after-half[They had seen a math test like this one before 📝]
 
 .box-inv-4.small[The endline test wasn't the same test]
 ]
@@ -1429,17 +1424,24 @@ The two estimates, 2.69 and 3.09, give the same story, and this is the same two-
 
 # This is why control groups exist
 
-.box-4.medium.sp-after-half[What would have happened without the program?]
+&lt;div class="people "&gt;
+&lt;img src="img/people.png" alt="A large circle filled with many people in five colors. Two arrows lead to two smaller circles, each with a mix of the same colors. A laptop sits next to the lower one."&gt;
+&lt;span style="left: 143px; top: 366px;"&gt;Everyone who applied&lt;/span&gt;
+&lt;span style="left: 440px; top: 180px;"&gt;&lt;/span&gt;
+&lt;span style="left: 612px; top: 166px;"&gt;Lottery&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 68px;"&gt;Control&lt;br&gt;School + growing up&lt;/span&gt;
+&lt;span class="side" style="left: 705px; top: 250px;"&gt;Mindspark&lt;br&gt;The same, + the program&lt;/span&gt;
+&lt;/div&gt;
 
-.box-inv-4.small.sp-after-half[We can't watch the same students both with and without Mindspark]
-
-.box-inv-4.small.sp-after-half[The lottery gave us the next best thing: similar students, who lived through the same months]
-
-.box-4.small[The control group's rise is what would have happened anyway. Whatever goes beyond it is the program]
+.box-4.small[The control group shows what would have happened anyway]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
 ???
+
+The control group's rise is what would have happened anyway. Whatever goes beyond it is the program.
+
+We can't watch the same students both with and without Mindspark. The lottery gave us the next best thing: similar students, who lived through the same months.
 
 This is the idea behind the whole study. The word for that missing world is the counterfactual. School, growing up and the new test all hit both groups. The only thing the lottery let differ was the program.
 
