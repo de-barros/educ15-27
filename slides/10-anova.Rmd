@@ -679,7 +679,7 @@ cen %>%
 
 .box-6.small[Check the split: `r fmt(base$ss_within, 1)` + `r fmt(base$ss_between, 1)` = `r fmt(base$ss_total, 1)`. The parts add up to SS<sub>total</sub>]
 
-.book-tag[In the book: SS<sub>between</sub> = ΣT² / n − G² / N. It's the same number]
+.book-tag[In the book, with sums, not means: SS<sub>between</sub> = Σ(T² / n) − G² / N. It's the same number]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 

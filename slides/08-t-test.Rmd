@@ -307,7 +307,7 @@ ggplot(curve_z, aes(x = x, y = y)) +
   theme(panel.grid = element_blank(), axis.text.y = element_blank())
 ```
 
-.box-1.small[With α = 0.05 in one tail, the critical z is `r fmt(z_one)`, not `r fmt(z_two)`. Type I errors stay at 5%]
+.box-1.small[With α = 0.05 in one tail, the critical z is `r fmt(z_one)`, not `r fmt(z_two)`. Type 1 errors stay at 5%]
 
 ???
 
@@ -398,7 +398,7 @@ class: title title-1
 
 ???
 
-The second point is the one to land. If you look first and then put all of α on the side the data went, you've quietly doubled your Type I error rate.
+The second point is the one to land. If you look first and then put all of α on the side the data went, you've quietly doubled your Type 1 error rate.
 
 ---
 
@@ -597,7 +597,7 @@ With samples of 5, it's `r pct(beyond_5)`, more than twice the 5% we signed up f
 ]
 
 .box-8.small[
-If we kept using ±1.96, we'd make far too many Type I errors
+If we kept using ±1.96, we'd make far too many Type 1 errors
 ]
 
 ---
@@ -1407,7 +1407,7 @@ sim_frame(
 
 Here the true effect is d = 0.4, so the true mean really is 106, our example's M. The solid line is the truth, and the dashed line is what H₀ claims.
 
-"Exclude the H₀ mean: reject H₀" is the share of samples that reject. That's power. Our example's sample is one of the many whose interval still holds 100, so maintaining H₀ there was a Type II error in this world. Drag n up to watch the share climb.
+"Exclude the H₀ mean: reject H₀" is the share of samples that reject. That's power. Our example's sample is one of the many whose interval still holds 100, so maintaining H₀ there was a Type 2 error in this world. Drag n up to watch the share climb.
 
 ---
 
