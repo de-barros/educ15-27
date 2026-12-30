@@ -5,7 +5,7 @@
 <title>Deck check</title>
 </head>
 <body>
-<!-- Checks every slide of a deck at its real size: overflow, wrapped titles,
+<!-- Checks every slide of a deck at its real size: overflow, wrapped titles, anything over a source line,
      broken images, leftover markup and accessibility. Serve the repo root over
      HTTP and open tests/deck-qa.html?deck=03-central-variability -->
 <pre id="out">running</pre>
@@ -15,6 +15,8 @@
 (async function () {
   const out = document.getElementById("out"), frame = document.getElementById("deck");
   const deck = new URLSearchParams(location.search).get("deck");
+  // &fast=1 checks only the layout, which takes a few seconds
+  const fast = new URLSearchParams(location.search).has("fast");
   const wait = ms => new Promise(r => setTimeout(r, ms));
   frame.src = "../slides/" + deck + ".html?nocache=" + Date.now();
   await new Promise(r => { frame.onload = r; });
@@ -30,17 +32,22 @@
   const rules = { runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] };
   for (let i = 1; i <= n; i++) {
     win.slideshow.gotoSlide(i);
-    await wait(250);
+    await wait(fast ? 60 : 250);
     const el = win.document.querySelector(".remark-visible .remark-slide-content");
     if (!el) continue;
     const box = el.getBoundingClientRect();
-    let bottom = 0, right = 0;
+    let bottom = 0, right = 0, clash = 0;
+    // Where the words of the source line are, not the full-width line itself
+    const source = el.querySelector(".source"), words = win.document.createRange();
+    if (source) words.selectNodeContents(source);
+    const src = source && words.getBoundingClientRect();
     el.querySelectorAll("*").forEach(c => {
       if (c.closest(".remark-slide-number") || c.closest(".mjx-assistive-mml") || /^(SCRIPT|STYLE)$/.test(c.tagName)) return;
       const r = c.getBoundingClientRect();
       if (!r.height) return;
       bottom = Math.max(bottom, r.bottom - box.top);
       right = Math.max(right, r.right - box.left);
+      if (source && !c.contains(source) && !c.closest(".source") && r.left < src.right && r.right > src.left) clash = Math.max(clash, r.bottom - src.top);
     });
     const h1 = el.querySelector("h1"), main = el.closest(".main-title") || el.classList.contains("main-title");
     const section = /section-title/.test(el.className);
@@ -48,6 +55,7 @@
     const long = el.classList.contains("long-title");
     const add = what => issues.push("slide " + i + ": " + what);
     if (bottom > 681) add("overflows the bottom, " + Math.round(bottom) + " of 681 px");
+    if (clash > 2) add("runs into the source line by " + Math.round(clash) + " px");
     if (right > 1210) add("overflows the right, " + Math.round(right) + " of 1210 px");
     if (lines > 1 && !main && !section && !long) add("title wraps to " + lines + " lines");
     el.querySelectorAll("img").forEach(img => {
@@ -56,6 +64,7 @@
       if (!img.alt && img.getAttribute("role") !== "presentation" && !img.closest(".sim-slide")) add("image without alt text");
     });
     if (/`r |\.box-|\.pull-|\.option\[|\$\$/.test(el.innerText)) add("leftover markup in the text");
+    if (fast) continue;
     const result = await win.axe.run(el.closest(".remark-slide-container"), rules);
     result.violations.forEach(v => v.nodes.forEach(x => {
       const d = (x.any[0] && x.any[0].data) || {};

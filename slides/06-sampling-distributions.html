@@ -4,7 +4,7 @@
     <title>Sampling distributions</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -141,15 +141,15 @@ class: title title-1
 
 .box-1.medium[Panel 1: The population]
 
-.center.small[Everyone we care about. Its μ and σ are fixed, and usually hidden from us]
+.box-inv-1.small[Everyone we care about. Its μ and σ are fixed, and usually hidden from us]
 
 .box-1.medium[Panel 2: One sample]
 
-.center.small[We draw n people and compute one statistic, such as their mean M]
+.box-inv-1.small[We draw n people and compute one statistic, such as their mean M]
 
 .box-1.medium[Panel 3: That statistic, across samples]
 
-.center.small[We repeat, and watch how the statistics stack up]
+.box-inv-1.small[We repeat, and watch how the statistics stack up]
 
 ???
 
@@ -181,15 +181,15 @@ The tool opens at a fixed seed, so the first press always gives 106.2. Use Clear
 # That gap is called sampling error
 
 .pull-left[
-.box-inv-1.medium[In points]
+.box-1.medium[In points]
 
-.center[M − μ = 106.2 − 100 = **6.2**]
+.box-inv-1.small[M − μ = 106.2 − 100 = **6.2**]
 ]
 
 .pull-right[
-.box-inv-1.medium[In SDs: a z-score]
+.box-1.medium[In SDs: a z-score]
 
-.center[(106.2 − 100) / 15 = **0.41**]
+.box-inv-1.small[(106.2 − 100) / 15 = **0.41**]
 ]
 
 .box-1.small.sp-after-half[Sampling error is the gap between a statistic and the parameter it estimates]
@@ -286,13 +286,13 @@ class: title title-6
 
 .box-6.medium.sp-after-half[Sampling distribution]
 
-.center.small[The distribution of a statistic, across all possible samples of size n]
+.box-inv-6.small[The distribution of a statistic, across all possible samples of size n]
 
 .box-6.medium.sp-after-half[Distribution of sample means]
 
-.center.small[The same thing, when the statistic is the mean M]
+.box-inv-6.small[The same thing, when the statistic is the mean M]
 
-.box-inv-6.small[Each dot is a whole sample, not a person]
+.box-6.small[Each dot is a whole sample, not a person]
 
 ???
 
@@ -304,7 +304,7 @@ class: title title-6
 
 &lt;img src="06-sampling-distributions_files/figure-html/count-plot-1.png" alt="Histogram of 551 means of samples of one person, bell-shaped around 100. Bars below 106.2 are dark and the rest are pale. 357 of the 551 means are below 106.2." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[357 of 551 means are below 106.2. So p(M &lt; 106.2) is about 0.65]
+.box-6.small[357 of 551 means are below 106.2. So p(M &lt; 106.2) is about 0.65]
 
 ???
 
@@ -336,14 +336,14 @@ z = \frac{M - \mu}{\sigma} = \frac{106.2 - 100}{15} = 0.41
 $$
 
 .pull-left[
-.box-6.small[Table: the body at z = 0.41 is 0.6591]
+.box-inv-6.small[Table: the body at z = 0.41 is 0.6591]
 ]
 
 .pull-right[
 .box-inv-6.small[Counting gave 0.65]
 ]
 
-.box-inv-6.small[A mean like ours isn't weird. About 66% of samples fall below it]
+.box-6.small[A mean like ours isn't weird. About 66% of samples fall below it]
 
 ???
 
@@ -441,11 +441,19 @@ class: title title-8
 
 # Before Tuesday
 
-.box-inv-8.medium.sp-after-half[Friday, January 22: Lab 3 is a quiz. Bring a calculator and your questions]
+.pull-left[
+.box-1.small[Friday, January 22: Lab 3]
 
-.box-inv-8.medium.sp-after-half[Sunday, January 24 at 6 PM: Problem Set for Chapter 6]
+.box-inv-1.small[Quiz. Bring a calculator and your questions]
+]
 
-.box-8.medium[Read sections 7-3 to 7-5 for Tuesday]
+.pull-right[
+.box-6.small[Sunday, January 24 at 6 PM]
+
+.box-inv-6.small[The Problem Set for Chapter 6 is due]
+]
+
+.box-3.small[For Tuesday, read sections 7-3 to 7-5]
 
 ???
 
@@ -535,7 +543,7 @@ n = 10. "Pointier" is the word to use, because the whole pile now sits closer to
 
 &lt;img src="06-sampling-distributions_files/figure-html/pile-plot-1.png" alt="Three histograms of sample means from the 619 baseline math scores, each from 5,000 samples, on the same axes. Samples of 1 spread from about 0 to 26, with an SD of 3.88. Samples of 5 are narrower, with an SD of 1.74. Samples of 25 are a tall spike near 11, with an SD of 0.78." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[The law of large numbers: the bigger the sample, the closer M tends to be to μ]
+.box-3.small[The law of large numbers: the bigger the sample, the closer M tends to be to μ]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -554,15 +562,15 @@ $$
 $$
 
 .pull-left[
-.box-inv-3.small[Sampling error]
+.box-3.small[Sampling error]
 
-.center.small[The gap for one sample: M − μ]
+.box-inv-3.small[The gap for one sample: M − μ]
 ]
 
 .pull-right[
-.box-inv-3.small[Standard error]
+.box-3.small[Standard error]
 
-.center.small[The typical gap, across all samples]
+.box-inv-3.small[The typical gap, across all samples]
 ]
 
 .box-3.small[With n = 1, σ&lt;sub&gt;M&lt;/sub&gt; is just σ. As n grows, σ&lt;sub&gt;M&lt;/sub&gt; shrinks]
@@ -591,7 +599,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Same population, with σ = 15. With samples of 1, σ&lt;sub&gt;M&lt;/sub&gt; = 15. Now each sample has 4 people. What's σ&lt;sub&gt;M&lt;/sub&gt;?
+Same population, with σ = 15. With samples of 1, σ&lt;sub&gt;M&lt;/sub&gt; = 15. Now each sample has 4 people
+]
+
+.box-8.small[
+What's σ&lt;sub&gt;M&lt;/sub&gt;?
 ]
 
 .options[
@@ -702,26 +714,26 @@ The curve falls fast and then flattens, which is why going from 100 to 200 peopl
 # The whole central limit theorem
 
 .pull-left-3[
-.box-inv-5.medium[Shape]
+.box-5.medium[Shape]
 
-.center.small[Close to normal as n grows, for any population]
+.box-inv-5.small[Close to normal as n grows, for any population]
 ]
 
 .pull-middle-3[
-.box-inv-5.medium[Center]
+.box-5.medium[Center]
 
-.center.small[The mean of all sample means is μ]
+.box-inv-5.small[The mean of all sample means is μ]
 ]
 
 .pull-right-3[
-.box-inv-5.medium[Spread]
+.box-5.medium[Spread]
 
-.center.small[The SD of all sample means is σ / √n]
+.box-inv-5.small[The SD of all sample means is σ / √n]
 ]
 
 .box-5.small.sp-after-half[Center and spread hold at any n. Only the shape needs a large n]
 
-.book-tag[In the book: the mean of all sample means is the *expected value of M*, and σ&lt;sub&gt;M&lt;/sub&gt; is the *standard error of M*]
+.book-tag[In the book: that mean is the *expected value of M*, and σ&lt;sub&gt;M&lt;/sub&gt; is the *standard error of M*]
 
 ???
 
@@ -907,16 +919,16 @@ class: title title-7
 .pull-left[
 .box-7.medium[Job 1: Uncertainty]
 
-.center.small[How far off might this estimate be?]
+.box-inv-7.small[How far off might this estimate be?]
 ]
 
 .pull-right[
 .box-7.medium[Job 2: Surprise]
 
-.center.small[If I'm right about the population, how weird is this mean?]
+.box-inv-7.small[If I'm right about the population, how weird is this mean?]
 ]
 
-.box-inv-7.small[The first job leads to confidence intervals. The second leads to hypothesis tests]
+.box-7.small[The first job leads to confidence intervals. The second leads to hypothesis tests]
 
 ???
 
@@ -928,7 +940,7 @@ Confidence intervals are in Topic 8, and hypothesis tests start on Thursday.
 
 &lt;img src="06-sampling-distributions_files/figure-html/job1-plot-1.png" alt="Normal curve of sample means for samples of 25 from the 619 math scores, centered at 11.12. The middle 95 percent is shaded, from 9.59 to 12.65." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-7.small[μ ± 1.96 σ&lt;sub&gt;M&lt;/sub&gt; = 11.12 ± 1.96 × 0.78. So 95% of samples land within 1.53 points of μ]
+.box-7.small[μ ± 1.96 σ&lt;sub&gt;M&lt;/sub&gt; = 11.12 ± 1.96 × 0.78. So 95% of samples land within 1.53 points of μ]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1022,7 +1034,7 @@ The cutoffs at ±1.96 are finally starting to make sense, but keep ignoring them
 ]
 
 .pull-right[
-.box-7.small[
+.box-inv-7.small[
 z = (10.984 − 11.121) / 0.220 = **−0.62**
 ]
 
@@ -1139,13 +1151,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Thursday]
 
-Read sections 8-1 to 8-3. Topic 7 is hypothesis testing
+.box-inv-1.small[Read sections 8-1 to 8-3. Topic 7 is hypothesis testing]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 4]
 
-Sampling distributions and the four steps. Bring a calculator and a laptop
+.box-inv-6.small[Sampling distributions and the four steps. Bring a calculator and a laptop]
 ]
 
 .box-3.small[The Problem Set for Chapter 7 is due Sunday, January 31 at 6 PM]
@@ -1191,13 +1203,6 @@ Sampling distributions and the four steps. Bring a calculator and a laptop
   color: #47505a;
 }
 
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
-}
-
 table.deck-table {
   width: 92%;
   margin: 0.4em auto;
@@ -1225,6 +1230,7 @@ table.deck-table td {
   grid-template-columns: 1fr 1fr;
   gap: 0.35em 1em;
   margin-top: 0.6em;
+  margin-bottom: 0.8em;
   font-size: 0.65em;
 }
 

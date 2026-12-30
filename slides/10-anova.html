@@ -4,7 +4,7 @@
     <title>ANOVA</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -135,7 +135,7 @@ class: title title-1
 
 &lt;img src="10-anova_files/figure-html/center-plot-1.png" alt="Three histograms of baseline math scores, one per Mindspark center. All three are bell-shaped, span about the same scores, and overlap almost fully. The means are 11.67 in Chhatarpur, 11.60 in Govindpuri and 10.78 in Tekhand." width="90%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[Did the centers differ before the program, or is this sampling error?]
+.box-1.small[Did the centers differ before the program, or is this sampling error?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -217,7 +217,7 @@ H_0\!: \color{#0078c8}{\mu_1} = \color{#8f5f00}{\mu_2} = \color{#1d7a37}{\mu_3}
 .box-inv-1.small[**Levels:** the groups of that factor. Here, 3 centers]
 ]
 
-.book-tag[ANOVA stands for analysis of variance]
+.box-inv-1.small[ANOVA stands for analysis of variance]
 
 ???
 
@@ -231,7 +231,7 @@ Two or more factors at once is a factorial design. Regression picks that up in T
 
 &lt;img src="10-anova_files/figure-html/spread-plot-1.png" alt="Two panels, each with three rows of dots for three groups. In both, the group means are 8, 12 and 16, marked with a tick. In the left panel, each group's dots sit tight around its mean, so the groups are clearly apart. In the right panel, each group's dots spread widely and the groups overlap heavily." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[On the left, the gaps stand out. On the right, they could be chance]
+.box-1.small[On the left, the gaps stand out. On the right, they could be chance]
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e. Scores made up.]
 
@@ -270,7 +270,7 @@ Why chance only? Everyone in a group is treated the same way, so differences wit
 
 # Step 5: three populations
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=5&amp;n=10&amp;mu=100&amp;sd=15&amp;draws=1&amp;seed=15" title="Simulator at step 5 with one sample of ten people drawn from each of three identical normal populations with a mean of 100 and an SD of 15. Panel 2 shows the three samples and reports their means, MS between, MS within and F. Panel 3 holds one dot for that F on an F curve with 2 and 27 degrees of freedom." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/782c72018393.png" alt="Simulator at step 5 with one sample of ten people drawn from each of three identical normal populations with a mean of 100 and an SD of 15. Panel 2 shows the three samples and reports their means, MS between, MS within and F. Panel 3 holds one dot for that F on an F curve with 2 and 27 degrees of freedom."&gt;
 &lt;/div&gt;
@@ -303,7 +303,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-All three population means are the same, so H₀ is true. Draw three samples, compute F, and repeat thousands of times. What does F average out to?
+All three population means are the same, so H₀ is true. Draw three samples, compute F, and repeat thousands of times
+]
+
+.box-8.small[
+What does F average out to?
 ]
 
 .options[
@@ -365,7 +369,7 @@ class: title title-1
 
 # Under H₀, F averages about 1
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=5&amp;n=10&amp;mu=100&amp;sd=15&amp;draws=551&amp;seed=15" title="Simulator at step 5 with 551 sets of three samples of ten and no true differences. Panel 3 shows F values stacked along an F curve with 2 and 27 degrees of freedom. Most sit between 0 and 2, and about 5 percent lie beyond the cutoff near 3.35." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/0a53e9eced13.png" alt="Simulator at step 5 with 551 sets of three samples of ten and no true differences. Panel 3 shows F values stacked along an F curve with 2 and 27 degrees of freedom. Most sit between 0 and 2, and about 5 percent lie beyond the cutoff near 3.35."&gt;
 &lt;/div&gt;
@@ -380,7 +384,7 @@ Same world, 551 draws. Most F values fall between 0 and 2, and they average abou
 
 # When means differ, the pile moves
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=5&amp;n=10&amp;mu=100&amp;sd=15&amp;gm=100,100,115&amp;draws=551&amp;seed=15" title="Simulator at step 5 with 551 sets of three samples of ten. The population means are now 100, 100 and 115. Panel 3 shows the F values spread far to the right of the F curve, with many of them beyond the cutoff." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/ad6114572f0e.png" alt="Simulator at step 5 with 551 sets of three samples of ten. The population means are now 100, 100 and 115. Panel 3 shows the F values spread far to the right of the F curve, with many of them beyond the cutoff."&gt;
 &lt;/div&gt;
@@ -506,7 +510,7 @@ Every score sits some distance from the overall mean. Part of that distance is i
 
 .box-inv-6.small.sp-after-half[SS&lt;sub&gt;within&lt;/sub&gt; adds up each group's SS: every score against its **own** group's mean]
 
-.box-6.small[SS&lt;sub&gt;total&lt;/sub&gt; treats everyone as one group, against the overall mean. Here it's 9,419.9]
+.box-inv-6.small[SS&lt;sub&gt;total&lt;/sub&gt; treats everyone as one group, against the overall mean. Here it's 9,419.9]
 
 .book-tag[In the book: k = 3 groups, N = 619 students, and G = 6,884 is the grand total of T]
 
@@ -637,7 +641,7 @@ MS_{\text{within}} = SS_{\text{within}} \,/\, df_{\text{within}} = 9309.39 \,/\,
 F = MS_{\text{between}} \,/\, MS_{\text{within}} = 55.26 \,/\, 15.11 = 3.66
 \]&lt;/div&gt;
 
-.box-inv-6.small[MS&lt;sub&gt;within&lt;/sub&gt; is the pooled variance from Topic 9, now with three groups]
+.box-6.small[MS&lt;sub&gt;within&lt;/sub&gt; is the pooled variance from Topic 9, now with three groups]
 
 .book-tag[In the book: each MS is also written s². Both are estimates, like σ̂²]
 
@@ -738,9 +742,9 @@ class: title title-8
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-inv-8.small.sp-after-half[3 centers, 539 students. The cutoff is F(2, 536) = 3.01. Fill in the table, then decide]
+.box-8.small.sp-after-half[3 centers, 539 students. The cutoff is F(2, 536) = 3.01. Fill in the table, then decide]
 
-.box-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote: reject or maintain?]
+.box-inv-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1002,9 +1006,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[MS within is our pooled variance. Find the standard error of the gap, then t]
 
-.box-inv-8.small.sp-after-half[With α = 0.0167, the cutoff is t(616) = ±2.40. Decide: reject or maintain?]
+.box-8.small.sp-after-half[With α = 0.0167, the cutoff is t(616) = ±2.40. Decide: reject or maintain?]
 
-.box-8.small[Work alone, compare with a neighbor, then we vote]
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1155,13 +1159,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, February 26: Lab 8]
 
-A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop
+.box-inv-1.small[A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Tuesday, March 2: Topic 11]
 
-Correlation. Read sections 14-1 to 14-4, and skim 14-5
+.box-inv-6.small[Correlation. Read sections&lt;br&gt;14-1 to 14-4, and skim 14-5]
 ]
 
 .box-3.small[Sunday, February 28, 6 PM: Chapters 11 and 12 are due in MindTap]
@@ -1210,13 +1214,6 @@ Correlation. Read sections 14-1 to 14-4, and skim 14-5
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

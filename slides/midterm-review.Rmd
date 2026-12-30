@@ -270,13 +270,13 @@ class: title title-8
 
 # Practice 1: Answers c and d
 
-.box-8.medium.sp-after-half[z = (`r six_top` − `r six_M`) / `r fmt(six_sd)` = `r fmt(six_z)`]
+.box-inv-8.small.sp-after-half[**c.** z = (`r six_top` − `r six_M`) / `r fmt(six_sd)` = **`r fmt(six_z)`**]
 
-.box-inv-8.small.sp-after-half[The `r six_top` sits `r fmt(six_z)` standard deviations above the mean of these six]
+.box-8.small.sp-after-half[The `r six_top` sits `r fmt(six_z)` standard deviations above the mean of these six]
 
-.box-inv-8.small.sp-after-half[**Math score:** ratio. A score of 0 means no answers right]
+.box-inv-8.small.sp-after-half[**d.** Math score: ratio. A score of 0 means no answers right]
 
-.box-inv-8.small[**Center:** nominal. It's a name, with no order]
+.box-inv-8.small[**d.** Center: nominal. It's a name, with no order]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -614,7 +614,7 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Make your own notes: you can bring them, so build one page per topic]
 
-.box-8.small[Practise with the tables we attach: z first, then t]
+.box-inv-8.small[Practice with the tables we attach: z first, then t]
 
 <div class="we-are-here"><span class="hand">You've<br>got this!</span><img src="img/anteater.jpg" alt="Peter the Anteater, UC Irvine's mascot, pointing up"></div>
 
@@ -631,13 +631,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, February 12: Lab 6]
 
-Quiz, as midterm review. Bring a calculator and your questions
+.box-inv-1.small[Quiz, as midterm review. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Tuesday, February 16]
 
-The midterm, in class. Bring a calculator and your notes
+.box-inv-6.small[The midterm, in class. Bring a calculator and your notes]
 ]
 
 .box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9]

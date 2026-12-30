@@ -307,7 +307,7 @@ ggplot(curve_z, aes(x = x, y = y)) +
   theme(panel.grid = element_blank(), axis.text.y = element_blank())
 ```
 
-.box-inv-1.small[With α = 0.05 in one tail, the critical z is `r fmt(z_one)`, not `r fmt(z_two)`. Type I errors stay at 5%]
+.box-1.small[With α = 0.05 in one tail, the critical z is `r fmt(z_one)`, not `r fmt(z_two)`. Type I errors stay at 5%]
 
 ???
 
@@ -352,7 +352,7 @@ class: title title-8 press-slide
 ```{r sim-power-two, results="asis"}
 sim_frame(
   alt = "Simulator's power view for a two-tailed test with d of 0.89 and n of 10. Two normal curves, H0 and H1, with critical values on both sides. Power reads 80 percent.",
-  tab = "power", n = pow_n, d = pow_d, tails = "two", height = 505
+  tab = "power", n = pow_n, d = pow_d, tails = "two", height = 492
 )
 ```
 
@@ -371,7 +371,7 @@ class: title title-8
 ```{r sim-power-one, results="asis"}
 sim_frame(
   alt = "Simulator's power view for a one-tailed test with d of 0.89 and n of 10. There's one critical value, closer to H0 than before. Power reads 88 percent.",
-  tab = "power", n = pow_n, d = pow_d, tails = "one", height = 505
+  tab = "power", n = pow_n, d = pow_d, tails = "one", height = 492
 )
 ```
 
@@ -443,7 +443,7 @@ The standard error's second job from Topic 6: how surprising is this mean, if H�
 ```{r sim-known, results="asis"}
 sim_frame(
   alt = "Simulator at step 2 with one sample of ten people drawn. Panel 1 shows the normal population with mean 100 and SD 15. Panel 2 shows the sample, with a mean of 105.5 and a z of 1.17. Panel 3 holds one dot at that z, inside the cutoffs.",
-  step = 2, n = 10, view = "stat", draws = 1, seed = sim_seed, height = 505
+  step = 2, n = 10, view = "stat", draws = 1, seed = sim_seed, height = 492
 )
 ```
 
@@ -460,7 +460,7 @@ This is step 2 of the blueprint. M is 105.5, z is 1.17, and p is 0.24. About a q
 ```{r sim-hidden, results="asis"}
 sim_frame(
   alt = "Simulator at step 3a with the same sample of ten people. Panel 1 is greyed out and marked with a question mark. Panel 2 shows the same mean of 105.5, with an estimated SD of 11.5 and a t of 1.52. Panel 3 holds one dot at that t.",
-  step = 3, n = 10, draws = 1, hide = 1, seed = sim_seed, height = 505
+  step = 3, n = 10, draws = 1, hide = 1, seed = sim_seed, height = 492
 )
 ```
 
@@ -543,7 +543,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Treat our `r N` students as a population. Draw samples of 5, and use σ̂ in place of σ. With the true σ, `r pct(beyond[["The true σ"]][1])` of samples land beyond ±1.96. With σ̂?
+Treat our `r N` students as a population. Draw samples of 5, and use σ̂ in place of σ
+]
+
+.box-8.small[
+With the true σ, `r pct(beyond[["The true σ"]][1])` of samples land beyond ±1.96.<br>With σ̂?
 ]
 
 .options[
@@ -624,7 +628,7 @@ ggplot(beyond_long, aes(x = using, y = 100 * share, fill = using)) +
   theme_slides(18)
 ```
 
-.box-inv-6.small[As n grows, σ̂ gets closer to σ, and the problem fades]
+.box-6.small[As n grows, σ̂ gets closer to σ, and the problem fades]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -652,7 +656,7 @@ ggplot(five, aes(x = sd_hat)) +
   theme(panel.grid.major.y = element_blank())
 ```
 
-.box-inv-6.small[`r pct(share_low)` of samples give a σ̂ below σ. Then the bottom shrinks and the score grows]
+.box-6.small[`r pct(share_low)` of samples give a σ̂ below σ. Then the bottom shrinks and the score grows]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -679,7 +683,7 @@ class: title title-3
 ```{r sim-tails, results="asis"}
 sim_frame(
   alt = "Simulator at step 3a with 5,000 samples of five people and panel 1 greyed out. Panel 3 shows the t-scores stacked along a dashed t curve with 4 degrees of freedom, with cutoffs at minus 2.78 and 2.78.",
-  step = 3, n = 5, draws = 5000, hide = 1, seed = sim_seed, height = 505
+  step = 3, n = 5, draws = 5000, hide = 1, seed = sim_seed, height = 492
 )
 ```
 
@@ -716,7 +720,7 @@ ggplot(curve_t, aes(x = x)) +
   theme(panel.grid = element_blank(), axis.text.y = element_blank())
 ```
 
-.box-inv-3.small[A family of curves, one for each df. Near df = 30, it's hard to tell from z]
+.box-3.small[A family of curves, one for each df. Near df = 30, it's hard to tell from z]
 
 ???
 
@@ -753,7 +757,7 @@ The test also assumes independent observations and a roughly normal population. 
 
 # One example, with and without σ
 
-.box-inv-3.small[n = `r ex_n`, M = `r ex_M`, SS = `r format(ex_SS, big.mark = ",")`. H₀: μ = `r ex_mu`. α = 0.05, two tails]
+.box-3.small[n = `r ex_n`, M = `r ex_M`, SS = `r format(ex_SS, big.mark = ",")`. H₀: μ = `r ex_mu`. α = 0.05, two tails]
 
 ```{r four-steps-table, results="asis"}
 tribble(
@@ -834,7 +838,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[Test H₀: μ = `r fmt(mu)`, the mean of all `r N` students. Use α = 0.05 and two tails. The cutoff is t(`r few$df`) = ±`r fmt(few$crit, 3)`]
 
-.box-inv-8.small[Find σ̂, σ̂<sub>M</sub> and t, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find σ̂, σ̂<sub>M</sub> and t, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -874,11 +880,19 @@ class: title title-8
 
 # Before Tuesday
 
-.box-inv-8.medium.sp-after-half[Friday, February 5: Lab 5, power and the one-sample t-test. Bring a calculator and a laptop]
+.pull-left[
+.box-1.small[Friday, February 5: Lab 5]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 7 at 6 PM: Problem Set for Chapter 8]
+.box-inv-1.small[Power and the one-sample t-test. Bring a calculator and a laptop]
+]
 
-.box-8.medium[Read section 9-3 for Tuesday]
+.pull-right[
+.box-6.small[Sunday, February 7 at 6 PM]
+
+.box-inv-6.small[The Problem Set for Chapter 8 is due]
+]
+
+.box-3.small[For Tuesday, read section 9-3]
 
 ???
 
@@ -944,7 +958,7 @@ ggplot(d_curves, aes(x = x, y = y, linetype = pop, color = pop, fill = pop)) +
   theme(panel.grid = element_blank(), axis.text.y = element_blank())
 ```
 
-.box-inv-5.small[Cohen's d = (true μ − H₀ μ) / σ = (`r pow_mean` − `r sim_mu`) / `r sim_sd` = `r fmt(d_pop)`. It's a parameter: it doesn't depend on n]
+.box-5.small[Cohen's d = (true μ − H₀ μ) / σ = (`r pow_mean` − `r sim_mu`) / `r sim_sd` = `r fmt(d_pop)`. It's a parameter: it doesn't depend on n]
 
 ???
 
@@ -994,7 +1008,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Our example has n = `r ex_n`, M = `r ex_M` and σ̂ = `r ex_sd_hat`, so t = `r fmt(ex_t, 3)` and g = `r fmt(ex_g, 3)`. Now keep M and σ̂, and make n = `r big_n`. What happens?
+Our example has n = `r ex_n`, M = `r ex_M` and σ̂ = `r ex_sd_hat`, so t = `r fmt(ex_t, 3)` and g = `r fmt(ex_g, 3)`
+]
+
+.box-8.small[
+Now keep M and σ̂, and make n = `r big_n`. What happens?
 ]
 
 .options[
@@ -1182,7 +1200,7 @@ class: title title-8 press-slide
 ```{r sim-ci-press, results="asis"}
 sim_frame(
   alt = "Simulator's confidence interval view with one interval drawn from a sample of 25, around a vertical line at the true mean of 100.",
-  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 1, seed = ci_seed, height = 505
+  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 1, seed = ci_seed, height = 492
 )
 ```
 
@@ -1204,7 +1222,7 @@ class: title title-7
 ```{r sim-ci-many, results="asis"}
 sim_frame(
   alt = "Simulator's confidence interval view with 500 intervals drawn from samples of 25, with the latest 60 shown. Nearly all of them cross the vertical line at the true mean of 100, and a few miss it and carry a square marker.",
-  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 500, seed = ci_seed, height = 505
+  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 500, seed = ci_seed, height = 492
 )
 ```
 
@@ -1271,7 +1289,7 @@ class: title title-8 press-slide
 ```{r sim-ci-level, results="asis"}
 sim_frame(
   alt = "Simulator's confidence interval view with 60 intervals from samples of 25 at a 95 percent level, ready for the level to be changed.",
-  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 60, seed = ci_seed, height = 505
+  tab = "intervals", n = ex_n, level = 0.95, known = 0, draws = 60, seed = ci_seed, height = 492
 )
 ```
 
@@ -1366,7 +1384,7 @@ ggplot(two_ci, aes(y = how)) +
   theme(panel.grid.major.y = element_blank())
 ```
 
-.box-inv-4.small[The t interval is wider, for two reasons: a bigger σ̂ and a bigger cutoff]
+.box-4.small[The t interval is wider, for two reasons: a bigger σ̂ and a bigger cutoff]
 
 ???
 
@@ -1379,7 +1397,7 @@ The left end of the first interval only just clears 100. That's why z was only j
 ```{r sim-ci-d, results="asis"}
 sim_frame(
   alt = "Simulator's confidence interval view with 500 intervals from samples of 25 and a true effect d of 0.4. A solid line marks the true mean of 106, and a dashed line marks the H0 mean of 100. Many intervals stop short of the dashed line, which means rejecting H0.",
-  tab = "intervals", n = ex_n, level = 0.95, known = 0, d = 0.4, draws = 500, seed = ci_seed, height = 505
+  tab = "intervals", n = ex_n, level = 0.95, known = 0, d = 0.4, draws = 500, seed = ci_seed, height = 492
 )
 ```
 
@@ -1402,7 +1420,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[Find g, then a 95% confidence interval]
 
-.box-inv-8.small[Does the interval hold `r fmt(mu)`? Does that match Thursday's decision? Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Does the interval hold `r fmt(mu)`? Does that match Thursday's decision?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1443,28 +1463,28 @@ class: title title-8
 .pull-left-3[
 .box-1.medium[The t-test]
 
-.center.small[Is this mean surprising under H₀?]
+.box-inv-1.small[Is this mean surprising under H₀?]
 
-.center[t(`r few$df`) = `r fmt(few$t)`]
+.box-inv-1.small[t(`r few$df`) = `r fmt(few$t)`]
 ]
 
 .pull-middle-3[
 .box-6.medium[Effect size]
 
-.center.small[How big is the gap, in SDs?]
+.box-inv-6.small[How big is the gap, in SDs?]
 
-.center[g = `r fmt(few$g)`]
+.box-inv-6.small[g = `r fmt(few$g)`]
 ]
 
 .pull-right-3[
 .box-3.medium[The interval]
 
-.center.small[Which values of μ fit the data?]
+.box-inv-3.small[Which values of μ fit the data?]
 
-.center[[`r fmt(few$lo)`, `r fmt(few$hi)`]]
+.box-inv-3.small[[`r fmt(few$lo)`, `r fmt(few$hi)`]]
 ]
 
-.box-inv-8.small[Report all three. Each one says something the others don't]
+.box-8.small[Report all three. Each one says something the others don't]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1542,13 +1562,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, February 11: Midterm review]
 
-Practice problems in pairs. Bring a calculator and your questions
+.box-inv-1.small[Practice problems in pairs. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Friday, February 12: Lab 6]
 
-Quiz, as midterm review. Bring a calculator and your questions
+.box-inv-6.small[Quiz, as midterm review. Bring a calculator and your questions]
 ]
 
 .box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9. The midterm is Tuesday, February 16]
@@ -1592,13 +1612,6 @@ Quiz, as midterm review. Bring a calculator and your questions
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

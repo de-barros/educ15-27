@@ -4,7 +4,7 @@
     <title>Introduction and measurement</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4876,6 +4876,7 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 
 .poll-btn:hover { background-color: #005C99; }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8,
 .poll-slide .options {
   width: calc(100% - 360px);
@@ -4883,11 +4884,42 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
   margin-right: 0;
 }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
 
 /* An answer that wraps lines up with its text, not with its letter */
 .poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
 .poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
   </head>
   <body>
@@ -4952,27 +4984,23 @@ class: title title-1
 
 .portrait[![Portrait of Andy de Barros, smiling, wearing glasses](data:,asset-6)]
 
-.center[
-Lectures
+.box-inv-1.small[Lectures]
 
-[Student hours on Calendly](https://calendly.com/de-barros/student-hours-andy-de-barros)
+.box-inv-1.small[[Student hours on Calendly](https://calendly.com/de-barros/student-hours-andy-de-barros)]
 
-[adb@uci.edu](mailto:adb@uci.edu)
-]
+.box-inv-1.small[[adb@uci.edu](mailto:adb@uci.edu)]
 ]
 
 .pull-right[
-.box-inv-1.medium[TA: Pritha Sengupta]
+.box-1.medium[TA: Pritha Sengupta]
 
 .portrait[![Portrait of Pritha Sengupta, smiling, in front of a sandstone building](data:,asset-7)]
 
-.center[
-Friday labs
+.box-inv-1.small[Friday labs]
 
-[Student hours on Calendly](https://calendly.com/prithas-uci/30min)
+.box-inv-1.small[[Student hours on Calendly](https://calendly.com/prithas-uci/30min)]
 
-[prithas@uci.edu](mailto:prithas@uci.edu)
-]
+.box-inv-1.small[[prithas@uci.edu](mailto:prithas@uci.edu)]
 ]
 
 ---
@@ -5028,7 +5056,7 @@ class: title title-1 long-title
 
 # My work promotes large-scale research-practice partnerships, particularly in Sub-Saharan Africa and South Asia
 
-.box-inv-1.tiny-box[Educational technology]
+.box-1.tiny-box[Educational technology]
 
 &lt;table class="deck-table tight work"&gt;
  &lt;thead&gt;
@@ -5053,7 +5081,7 @@ class: title title-1 long-title
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-inv-1.tiny-box[Assisting teachers in adjusting and improving their instruction]
+.box-1.tiny-box[Assisting teachers in adjusting and improving their instruction]
 
 &lt;table class="deck-table tight work"&gt;
  &lt;thead&gt;
@@ -5086,7 +5114,7 @@ class: title title-1 long-title
 
 # What you'll take from this course
 
-.box-1.medium.sp-after-half[Read and explain statistics in education research]
+.box-inv-1.medium.sp-after-half[Read and explain statistics in education research]
 
 .box-inv-1.medium.sp-after-half[Describe and define the key ideas]
 
@@ -5139,7 +5167,7 @@ Every week comes back to the same question: is this number a fact about the popu
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-1.small[Go to all classes. Go to your own lab. Lecture activities aren't scored]
+.box-1.small[Attendance counts, in lecture and in lab. Your lecture answers aren't scored]
 
 ???
 
@@ -5150,34 +5178,30 @@ Every week comes back to the same question: is this number a fact about the popu
 .pull-left[
 .box-1.small[Regular labs]
 
-.small[
-Your questions, answered
+.box-inv-1.small[Your questions, answered]
 
-The week's key ideas again
+.box-inv-1.small[The week's key ideas again]
 
-A by-hand problem in pairs
+.box-inv-1.small[A by-hand problem in pairs]
 
-The same idea on real data
+.box-inv-1.small[The same idea on real data]
 
-One written sentence on what it means
-]
+.box-inv-1.small[One written sentence on what it means]
 ]
 
 .pull-right[
 .box-1.small[Quiz days]
 
-.small[
-A quiz in Labs 3, 6 and 10
+.box-inv-1.small[A quiz in Labs 3, 6 and 10]
 
-Then we go over the answers
+.box-inv-1.small[Then we go over the answers]
 
-Time for your questions
+.box-inv-1.small[Time for your questions]
 
-Labs 6 and 10 also review for the exams
-]
+.box-inv-1.small[Labs 6 and 10 also review for the exams]
 ]
 
-.box-inv-1.small[Labs 2 and 8 start with a 15-minute individual check. Use Google Sheets or Excel]
+.box-1.small[Labs 2 and 8 start with a 15-minute individual check. Use Google Sheets or Excel]
 
 ???
 
@@ -5197,9 +5221,9 @@ Pritha leads the labs. Every lab, quiz days included, has time for students' que
  &lt;/thead&gt;
 &lt;tbody&gt;
   &lt;tr&gt;
-   &lt;td style="text-align:left;"&gt; Quizzes &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 40 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; Best 4 of 5 Friday events, 10 points each &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Lectures &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 14 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Best 14 of 17 lectures, 1 point each &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Labs &lt;/td&gt;
@@ -5207,9 +5231,14 @@ Pritha leads the labs. Every lab, quiz days included, has time for students' que
    &lt;td style="text-align:left;"&gt; Best 7 of 10 labs, 3 points each &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
+   &lt;td style="text-align:left;"&gt; Quizzes &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 40 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Best 4 of 5 Friday events, 10 points each &lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Problem Sets &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 80 &lt;/td&gt;
-   &lt;td style="text-align:left;"&gt; Best 8 of 9, 10 points each &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 70 &lt;/td&gt;
+   &lt;td style="text-align:left;"&gt; Best 7 of 9, 10 points each &lt;/td&gt;
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Midterm &lt;/td&gt;
@@ -5223,17 +5252,53 @@ Pritha leads the labs. Every lab, quiz days included, has time for students' que
   &lt;/tr&gt;
   &lt;tr&gt;
    &lt;td style="text-align:left;"&gt; Course evaluation &lt;/td&gt;
-   &lt;td style="text-align:center;"&gt; 9 &lt;/td&gt;
+   &lt;td style="text-align:center;"&gt; 5 &lt;/td&gt;
    &lt;td style="text-align:left;"&gt; For completing it &lt;/td&gt;
   &lt;/tr&gt;
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-1.small[You earn 261 of the 350 points in person. Lecture attendance isn't graded]
+.box-1.small[You earn 275 of the 350 points in person]
 
 ???
 
 A lab's 3 points are for being there and handing in a real attempt at the sentence, not for being correct. On quiz days, being there earns the lab's 3 points, and the quiz is scored on top of that.
+
+---
+
+# Attendance is required to pass
+
+.pull-left[
+.box-1.medium[Lectures]
+
+.box-inv-1.small[Attend at least 10 of 17]
+
+.box-inv-1.small[1 point each, your best 14 count]
+
+.box-inv-1.small[Sign in by 12:40 PM, from Week 2 on]
+]
+
+.pull-right[
+.box-1.medium[Labs]
+
+.box-inv-1.small[Attend at least 6 of 10]
+
+.box-inv-1.small[3 points each, your best 7 count]
+
+.box-inv-1.small[Go to your own lab, from Week 1 on]
+]
+
+.box-1.small.sp-after-half[You can miss 3 lectures and 3 labs at no cost. No need to email us]
+
+.box-inv-1.small[Only the Disability Services Center (DSC) can approve an exception]
+
+???
+
+Below 10 lectures or 6 labs, you can't pass the course, no matter how many points you have. The midterm doesn't count as a lecture, and there are no make-ups.
+
+The three free misses are there for illness, religious holidays, travel and emergencies. If you're sick, stay home.
+
+For a longer medical absence, or a pregnancy-related condition, contact the DSC early. They look at the documentation and send me a letter. Please don't send Pritha or me doctor's notes: we don't need to know your diagnosis. The syllabus has the steps and the links.
 
 ---
 
@@ -5242,21 +5307,17 @@ A lab's 3 points are for being there and handing in a real attempt at the senten
 .pull-left[
 .box-1.small[Midterm]
 
-.small[
-Tuesday, February 16, in class
+.box-inv-1.small[Tuesday, February 16, in class]
 
-80 minutes, Chapters 1 to 9
-]
+.box-inv-1.small[80 minutes, Chapters 1 to 9]
 ]
 
 .pull-right[
 .box-1.small[Final]
 
-.small[
-Friday, March 19, 10:30 AM to 12:30 PM
+.box-inv-1.small[Friday, March 19, 10:30 AM to 12:30 PM]
 
-Cumulative
-]
+.box-inv-1.small[Cumulative]
 ]
 
 .box-inv-1.small.sp-after-half[Each is 100 points of free response]
@@ -5277,21 +5338,19 @@ For a translated exam, students email me by Friday, February 12 for the midterm,
 
 .box-1.small[Problem Sets in MindTap]
 
-.small.center[
-3 attempts, full credit at 75%
-]
+.box-inv-1.small[3 attempts, full credit at 75%]
 
 .box-inv-1.small.sp-after-half[Chapters 5 to 12 and 14. The first set is due Sunday, January 17]
 
 .box-inv-1.small.sp-after-half[An automatic one-day extension, to Monday at 6 PM]
 
-.box-inv-1.small.sp-after-half[Your lowest Problem Set drops]
+.box-inv-1.small.sp-after-half[Your two lowest Problem Sets drop]
 
 .box-1.small[Get access to Cengage MindTap now, through Canvas]
 
 ???
 
-There are 9 Problem Sets, 10 points each. No other extensions, and no need to email. Chapters 1 to 4 are open as ungraded practice. MindTap is practice: the Friday lab's by-hand problem is what looks like the exams.
+There are 9 Problem Sets, 10 points each, and the best 7 count. No other extensions, and no need to email. Chapters 1 to 4 are open as ungraded practice. MindTap is practice: the Friday lab's by-hand problem is what looks like the exams.
 
 ---
 
@@ -5300,28 +5359,24 @@ There are 9 Problem Sets, 10 points each. No other extensions, and no need to em
 .pull-left[
 .box-1.small[You're welcome to use AI to]
 
-.small[
-Explain an idea
+.box-inv-1.small[Explain an idea]
 
-Make practice problems
+.box-inv-1.small[Make practice problems]
 
-Help with a spreadsheet formula
-]
+.box-inv-1.small[Help with a spreadsheet formula]
 ]
 
 .pull-right[
 .box-1.small[Don't use it to]
 
-.small[
-Get answers to MindTap questions
-]
+.box-inv-1.small[Get answers to MindTap questions]
 ]
 
-.box-inv-1.small.sp-after-half[Homework is your practice for exams and quizzes, where you'll have no AI]
+.box-inv-1.small.sp-after-half[AI makes mistakes in statistics, so check what it tells you]
 
-.box-inv-1.small.sp-after-half[AI also makes mistakes in statistics, so check what it tells you]
+.box-inv-1.small.sp-after-half[UCI's academic integrity rules still apply]
 
-.center.small[UCI's academic integrity rules still apply]
+.box-1.small[Homework is your practice for exams and quizzes, where you'll have no AI]
 
 ???
 
@@ -5334,24 +5389,20 @@ The full wording is in the syllabus. There's no take-home writing in this course
 .pull-left[
 .box-1.small[Course website]
 
-.small.center[
-[educ15.de-barros.com](https://educ15.de-barros.com)
+.box-inv-1.small[[educ15.de-barros.com](https://educ15.de-barros.com)]
 
-Syllabus, schedule, slides, lab handouts
-]
+.box-inv-1.small[Syllabus, schedule, slides, lab handouts]
 ]
 
 .pull-right[
 .box-1.small[Canvas]
 
-.small.center[
-MindTap and the ebook
+.box-inv-1.small[MindTap and the ebook]
 
-Grades, solutions, and slide files
-]
+.box-inv-1.small[Grades, solutions, and slide files]
 ]
 
-.box-inv-1.medium[Not sure about a rule? It's in the syllabus]
+.box-1.medium[Not sure about a rule? It's in the syllabus]
 
 ---
 
@@ -5367,9 +5418,9 @@ Grades, solutions, and slide files
 
 .box-1.medium.sp-after-half[Ask for help, and tell us how you're doing]
 
-.box-inv-1.medium.sp-after-half[Check yourself before you wreck yourself]
+.box-1.medium.sp-after-half[Check yourself before you wreck yourself]
 
-.center.small[(Sorry, Ice Cube)]
+&lt;div class="hand"&gt;(Sorry, Ice Cube)&lt;/div&gt;
 
 .box-inv-1.small[Not sure about your math? Try the Math Skills Assessment in Appendix A]
 
@@ -5381,24 +5432,24 @@ class: title title-8
 # Play it: Course rules
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[The day and time homework is due]
+.box-inv-8.small[The day and time homework is due]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[How many of the ten labs count toward your grade]
+.box-inv-8.small[How many of the ten labs count toward your grade]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[The only device you can use on an exam]
+.box-inv-8.small[The only device you can use on an exam]
 ]
 
-.box-8.small.sp-after-half[Answer with a neighbor, as a question: "What is …?" Nothing is scored]
+.box-inv-8.small.sp-after-half[Answer with a neighbor, as a question: "What is …?" Nothing is scored]
 
 ???
 
@@ -5411,27 +5462,27 @@ class: title title-8
 # Play it: Answers
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[**What is Sunday at 6 PM?**]
+.box-inv-8.small[**What is Sunday at 6 PM?**]
 
-.center[Extended automatically to Monday]
+.box-inv-8.small[Extended automatically to Monday]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[**What is 7?**]
+.box-inv-8.small[**What is 7?**]
 
-.center[Your best 7 of 10 labs, 3 points each]
+.box-inv-8.small[Your best 7 of 10 labs, 3 points each]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[**What is a calculator?**]
+.box-inv-8.small[**What is a calculator?**]
 
-.center[Plus any print materials and your notes]
+.box-inv-8.small[Plus any print materials and your notes]
 ]
 
 .box-8.small[That's the rhythm of every lecture: some talk, then your turn]
@@ -5544,11 +5595,11 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 ]
 
 .pull-right[
-.number[**619** students]
+.box-inv-6.stat[**619** students]
 
-.number[**3** centers]
+.box-inv-6.stat[**3** centers]
 
-.number[**95%** in grades 6 to 9]
+.box-inv-6.stat[**95%** in grades 6 to 9]
 ]
 
 .box-6.small[You'll work with the real data in the labs]
@@ -5568,11 +5619,9 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 
 &lt;img class="group-of-people" src="data:,asset-2" alt="" role="presentation"&gt;
 
-.center.small[314 students got the program]
+.box-inv-6.small[314 students got the program]
 
-.box-inv-6.medium[18.68]
-
-.center.small[average math score at endline]
+.box-inv-6.small.stat[**18.68**&lt;br&gt;average math score at endline]
 ]
 
 .pull-right[
@@ -5580,11 +5629,9 @@ Left: Netflix doesn't care which X matters, as long as the guess is good. Right:
 
 &lt;img class="group-of-people" src="data:,asset-2" alt="" role="presentation"&gt;
 
-.center.small[305 students were promised it later]
+.box-inv-6.small[305 students were promised it later]
 
-.box-inv-6.medium[15.99]
-
-.center.small[average math score at endline]
+.box-inv-6.small.stat[**15.99**&lt;br&gt;average math score at endline]
 ]
 
 .box-6.small[Is a gap of 2.69 points real, or just luck? By March, you'll be able to say]
@@ -5640,7 +5687,7 @@ $$
 
 .box-6.small[A *parameter* describes a population. A *statistic* describes a sample]
 
-.center.small[Greek means population. A Latin letter or a hat means an estimate]
+.box-inv-6.small[Greek means population. A Latin letter or a hat means an estimate]
 
 ???
 
@@ -5766,15 +5813,15 @@ These are four of the 619 students.
 .box-3.small.sp-after-half[A *construct* is an internal attribute that we can't observe directly]
 
 .pull-left[
-.box-inv-3.medium[Construct]
+.box-3.medium[Construct]
 
-.center.small[Math ability, motivation, self-esteem]
+.box-inv-3.small[Math ability, motivation, self-esteem]
 ]
 
 .pull-right[
-.box-inv-3.medium[Variable]
+.box-3.medium[Variable]
 
-.center.small[A test score, a survey answer]
+.box-inv-3.small[A test score, a survey answer]
 ]
 
 .box-3.small[We can't see math ability. We can see how many questions a student gets right]
@@ -5786,9 +5833,7 @@ These are four of the 619 students.
 .pull-left[
 .box-3.small[Conceptualization]
 
-.center.small[**What do you mean?**]
-
-.small[A construct can be understood in many ways, so we have to define it]
+.box-inv-3.small[**What do you mean?**&lt;br&gt;A construct can be understood in many ways, so we have to define it]
 
 .box-inv-3.small[Math ability: which math, at what level?]
 ]
@@ -5796,9 +5841,7 @@ These are four of the 619 students.
 .pull-right[
 .box-3.small[Operationalization]
 
-.center.small[**How do you measure it?**]
-
-.small[Spell out the steps that turn it into something we can observe]
+.box-inv-3.small[**How do you measure it?**&lt;br&gt;Spell out the steps that turn it into something we can observe]
 
 .box-inv-3.small[A test, scored by the number of correct answers]
 ]
@@ -5820,7 +5863,7 @@ Mindspark's total math score is one operationalization. A different test would g
 
 .box-inv-3.small[Dependent variable]
 
-.center.small[What you want to explain or predict]
+.box-3.small[What you want to explain or predict]
 ]
 
 .pull-right[
@@ -5832,14 +5875,14 @@ Mindspark's total math score is one operationalization. A different test would g
 
 .box-inv-3.small[Independent variable]
 
-.center.small[What you use to explain or predict Y]
+.box-3.small[What you use to explain or predict Y]
 ]
 
 ---
 
 # Find the Y and the X
 
-.small[Talk to a neighbor. Is each study prediction or explanation?]
+.box-3.small[Talk to a neighbor. Is each study prediction or explanation?]
 
 .work-grid[
 .option[
@@ -6005,7 +6048,7 @@ SES is socioeconomic status. Treatment group is nominal too, with two categories
 .pull-left[
 .box-3.medium[Discrete]
 
-.small.center[Only limited values, often counts]
+.box-inv-3.small[Only limited values, often counts]
 
 .box-inv-3.small[Students in a class]
 
@@ -6015,7 +6058,7 @@ SES is socioeconomic status. Treatment group is nominal too, with two categories
 .pull-right[
 .box-3.medium[Continuous]
 
-.small.center[Measured, so any value in a range]
+.box-inv-3.small[Measured, so any value in a range]
 
 .box-inv-3.small[Time to finish a test]
 
@@ -6040,7 +6083,7 @@ A raw test score counts correct answers, so strictly it's discrete, while the ab
 
 .picture-medium[![Two wall controls side by side. A plain light switch on the left is labeled categorical variables. A dimmer slider on the right is labeled continuous variables.](data:,asset-13)]
 
-.box-inv-3.small[Getting the program is a switch: on or off. Age is a slider]
+.box-3.small[Getting the program is a switch: on or off. Age is a slider]
 
 .source[Image: Andrew Heiss, *Program Evaluation for Public Service*, [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).]
 
@@ -6050,7 +6093,7 @@ A raw test score counts correct answers, so strictly it's discrete, while the ab
 
 &lt;img src="data:,asset-5" alt="A number line from 148.5 to 152.5 with whole numbers from 149 to 152 at the center of equal cells. The cell for 150 is shaded and runs from 149.5 to 150.5. Two values, 149.6 and 150.3, both fall inside it, so both get recorded as 150." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Recording weight to the nearest pound, 149.6 and 150.3 both become 150]
+.box-3.small[Recording weight to the nearest pound, 149.6 and 150.3 both become 150]
 
 .source[After Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e.]
 
@@ -6078,7 +6121,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Mindspark also records a math quintile for each student, from 1 (the lowest fifth) to 5 (the highest fifth). Which scale is that?
+Mindspark also records a math quintile for each student, from 1 (the lowest fifth) to 5 (the highest fifth)
+]
+
+.box-8.small[
+Which scale is that?
 ]
 
 .options[
@@ -6123,11 +6170,11 @@ class: title title-8 poll-answer
 ]
 ]
 
-.box-inv-8.small.sp-after-half[
+.box-8.small.sp-after-half[
 Quintiles keep the order, but the steps aren't equal
 ]
 
-.box-8.small[
+.box-inv-8.small[
 Step by step, average scores rise 2.5, 1.2, 2.0, then 3.5 points
 ]
 
@@ -6157,13 +6204,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, January 7]
 
-Topic 2, displaying data. Read sections 2-1 to 2-3 first
+.box-inv-1.small[Topic 2, displaying data. Read sections 2-1 to 2-3 first]
 ]
 
 .pull-right[
 .box-6.small[Friday, January 8: Lab 1]
 
-Meet the data. Go to your own lab, and bring a calculator and a laptop
+.box-inv-6.small[Meet the data. Go to your own lab, and bring a calculator and a laptop]
 ]
 
 .box-3.small[Nothing is due this Sunday. Get MindTap through Canvas now]
@@ -6241,13 +6288,6 @@ Meet the data. Go to your own lab, and bring a calculator and a laptop
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {
@@ -6334,9 +6374,6 @@ table.deck-table td {
   border-radius: 8px;
 }
 
-.number { font-size: 1.05em; margin: 0.1em 0; }
-
-.number strong { color: #0078c8; font-size: 1.7em; }
 
 .group-of-people { display: block; margin: 0 auto; height: 105px; }
 

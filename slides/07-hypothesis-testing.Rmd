@@ -306,7 +306,7 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Topic 6 gave us the tool: z = (M − μ) / σ<sub>M</sub> says how far a mean is from μ]
 
-.box-inv-8.small[Today's new question: how weird must it be before I change my mind?]
+.box-8.small[Today's new question: how weird must it be before I change my mind?]
 
 .source[Artwork by Allison Horst, [allisonhorst.com](https://allisonhorst.com/everything-else).]
 
@@ -366,23 +366,23 @@ This is the thread of the course. If students remember one slide from this deck,
 
 # Step 1: State a null hypothesis
 
-.box-inv-1.small.sp-after-half[The null hypothesis, H<sub>0</sub>, says that in the population there's no change, no difference or no relationship, or it names a specific value]
+.box-1.small.sp-after-half[The null hypothesis, H<sub>0</sub>, says that in the population there's no change, no difference or no relationship, or it names a specific value]
 
-.box-1.small.sp-after-half[Our example: a reading test has μ = 100 and σ = 15. A school tries a new program with 10 students]
+.box-inv-1.small.sp-after-half[Our example: a reading test has μ = 100 and σ = 15. A school tries a new program with 10 students]
 
 .pull-left[
-.box-inv-1.medium[H<sub>0</sub>: μ = 100]
+.box-1.medium[H<sub>0</sub>: μ = 100]
 
-.center[The program changes nothing]
+.box-inv-1.small[The program changes nothing]
 ]
 
 .pull-right[
-.box-inv-1.medium[H<sub>1</sub>: μ ≠ 100]
+.box-1.medium[H<sub>1</sub>: μ ≠ 100]
 
-.center[The program changes the mean]
+.box-inv-1.small[The program changes the mean]
 ]
 
-.book-tag[H<sub>1</sub> is the alternative hypothesis. It's everything H<sub>0</sub> rules out]
+.box-inv-1.small[H<sub>1</sub> is the alternative hypothesis. It's everything H<sub>0</sub> rules out]
 
 ???
 
@@ -398,7 +398,7 @@ The numbers match the simulator's defaults on purpose.
 pop_plot()
 ```
 
-.box-inv-1.small[Maybe the program really moved μ to `r mu_1`. We can't see it]
+.box-1.small[Maybe the program really moved μ to `r mu_1`. We can't see it]
 
 ???
 
@@ -493,7 +493,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-H<sub>0</sub> is still true. With n = 10, about 5% of z-scores landed beyond ±1.96. Now each sample has 100 people. What share lands beyond ±1.96?
+H<sub>0</sub> is still true. With n = 10, about 5% of z-scores landed beyond ±1.96. Now each sample has 100 people
+]
+
+.box-8.small[
+What share lands beyond ±1.96?
 ]
 
 .options[
@@ -596,13 +600,13 @@ This is the only sample a real researcher would see. Read panel 2 aloud: M = `r 
 
 # Step 3: How far, in standard errors?
 
-.box-inv-6.small[First, the standard error]
+.box-6.small[First, the standard error]
 
 $$
 \sigma_M = \frac{\sigma}{\sqrt{n}} = \frac{15}{\sqrt{10}} = `r fmt(se_ex)`
 $$
 
-.box-inv-6.small[Then the test statistic: our mean sits `r fmt(z_a)` standard errors above what H<sub>0</sub> says]
+.box-6.small[Then the test statistic: our mean sits `r fmt(z_a)` standard errors above what H<sub>0</sub> says]
 
 $$
 z = \frac{M - \mu}{\sigma_M} = \frac{`r M_a` - 100}{`r fmt(se_ex)`} = `r fmt(z_a)`
@@ -638,7 +642,7 @@ ggplot(grid_z, aes(x = z, y = y)) +
   theme(axis.text.y = element_blank(), panel.grid = element_blank())
 ```
 
-.box-inv-6.small[The **p-value** is the probability of a mean at least this extreme, if H<sub>0</sub> is true]
+.box-6.small[The **p-value** is the probability of a mean at least this extreme, if H<sub>0</sub> is true]
 
 ???
 
@@ -824,7 +828,7 @@ step_row("<b>1. State a hypothesis</b><br>H₀: μ = 100",
 decide_plot(z_b, paste0("Our sample: z = ", fmt(z_b)), 0.32)
 ```
 
-.box-inv-3.small[We'd write: the mean differs from 100, and it's **statistically significant** at the 5% level (p < .05)]
+.box-3.small[We'd write: the mean differs from 100, and it's **statistically significant** at the 5% level (p < .05)]
 
 ???
 
@@ -921,24 +925,24 @@ class: title title-8
 # Play it: Name that error
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[H<sub>0</sub> is true, and you reject it]
+.box-inv-8.small[H<sub>0</sub> is true, and you reject it]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[A program really works, but your small study maintains H<sub>0</sub>]
+.box-inv-8.small[A program really works, but your small study maintains H<sub>0</sub>]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[Lowering α from 0.05 to 0.01 makes this error rarer, and this other one more likely]
+.box-inv-8.small[Lowering α from 0.05 to 0.01 makes this error rarer, and this other one more likely]
 ]
 
-.box-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
+.box-inv-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
 
 ???
 
@@ -951,27 +955,27 @@ class: title title-8
 # Play it: Answers
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[**What is a Type 1 error?**]
+.box-inv-8.small[**What is a Type 1 error?**]
 
-.center[A false alarm]
+.box-inv-8.small[A false alarm]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[**What is a Type 2 error?**]
+.box-inv-8.small[**What is a Type 2 error?**]
 
-.center[A miss]
+.box-inv-8.small[A miss]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[**What are Type 1, then Type 2?**]
+.box-inv-8.small[**What are Type 1, then Type 2?**]
 
-.center[A stricter α means fewer alarms, and more misses]
+.box-inv-8.small[A stricter α means fewer alarms, and more misses]
 ]
 
 ???
@@ -987,13 +991,13 @@ class: title title-8
 .pull-left[
 .box-1.small[This Friday: Lab 4]
 
-Sampling distributions and the four steps. Bring a calculator and a laptop
+.box-inv-1.small[Sampling distributions and the four steps. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Over the weekend]
 
-Read sections 8-4 to 8-6. Tuesday we ask: what if H<sub>0</sub> is false?
+.box-inv-6.small[Read sections 8-4 to 8-6. Tuesday we ask: what if H<sub>0</sub> is false?]
 ]
 
 .box-3.small[The Problem Set for Chapter 7 is due Sunday, January 31 at 6 PM]
@@ -1037,7 +1041,7 @@ class: title title-5
 pop_plot(gap_arrow = TRUE)
 ```
 
-.box-inv-5.small[Suppose the program really works, and the true mean is `r mu_1`]
+.box-5.small[Suppose the program really works, and the true mean is `r mu_1`]
 
 ???
 
@@ -1084,7 +1088,7 @@ two_worlds() +
   label_text(120, 0.09, "H₁ world", clr_blue, size = 6.5)
 ```
 
-.box-inv-5.small[Critical values come from the H<sub>0</sub> world. Any mean past them gets "reject"]
+.box-5.small[Critical values come from the H<sub>0</sub> world. Any mean past them gets "reject"]
 
 ???
 
@@ -1096,7 +1100,7 @@ A test doesn't know which world it's in. It just checks where M landed.
 
 # Each kind of outcome is an area
 
-```{r worlds-shaded, fig.width=10, fig.height=4.1, out.width="86%", fig.alt=paste0("The same two curves. Under the H0 curve, the tails past the critical values are red and labeled alpha, the Type 1 error rate. Under the H1 curve, the part left of ", fmt(cut_hi, 1), " is gold and labeled beta, the Type 2 error rate. The part right of ", fmt(cut_hi, 1), " is blue and labeled power, one minus beta.")}
+```{r worlds-shaded, fig.width=10, fig.height=3.8, out.width="86%", fig.alt=paste0("The same two curves. Under the H0 curve, the tails past the critical values are red and labeled alpha, the Type 1 error rate. Under the H1 curve, the part left of ", fmt(cut_hi, 1), " is gold and labeled beta, the Type 2 error rate. The part right of ", fmt(cut_hi, 1), " is blue and labeled power, one minus beta.")}
 two_worlds() +
   geom_area(aes(y = if_else(M >= cut_hi, h1, 0)), fill = clr_bar, alpha = 0.75) +
   geom_area(aes(y = if_else(M <= cut_hi, h1, 0)), fill = clr_gold_fill) +
@@ -1117,7 +1121,7 @@ two_worlds() +
 
 .box-inv-5.small[**Power** is the chance of rejecting H<sub>0</sub> when it's false. It's the opposite of a miss]
 
-.book-tag[Careful: β here is a probability. In regression, it will be a population slope]
+.box-inv-5.small[Careful: β here is a probability. In regression, it will be a population slope]
 
 ???
 
@@ -1147,7 +1151,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-The program works: μ = `r mu_1`, so d = `r fmt(d_ex)`. We test it with n = 10 and α = 0.05, two-tailed. In what share of samples do we reject H<sub>0</sub>?
+The program works: μ = `r mu_1`, so d = `r fmt(d_ex)`. We test it with n = 10 and α = 0.05, two-tailed
+]
+
+.box-8.small[
+In what share of samples do we reject H<sub>0</sub>?
 ]
 
 .options[
@@ -1502,13 +1510,13 @@ class: title title-4
 .pull-left[
 .box-4.small[I know my n]
 
-How small an effect can I detect with 80% power? This is the **minimal detectable effect**
+.box-inv-4.small[How small an effect can I detect with 80% power? This is the **minimal detectable effect**]
 ]
 
 .pull-right[
 .box-4.small[I know my effect]
 
-How many people do I need for 80% power? This is the **required sample size**
+.box-inv-4.small[How many people do I need for 80% power? This is the **required sample size**]
 ]
 
 ???
@@ -1535,7 +1543,7 @@ two_worlds(mu_mde) +
   label_text(123, 0.06, "80% of means", clr_blue, size = 6, hjust = 0.5)
 ```
 
-.box-inv-4.small[For 80% power, μ must sit 1.96 + `r fmt(z_pw)` = `r fmt(z_sum)` standard errors from 100]
+.box-4.small[For 80% power, μ must sit 1.96 + `r fmt(z_pw)` = `r fmt(z_sum)` standard errors from 100]
 
 ???
 
@@ -1552,7 +1560,7 @@ two_worlds(mu_mde) +
 d = \frac{1.96 + 0.84}{\sqrt{n}}
 \]</div>
 
-.center[With n = 10: 2.80 / √10 = **`r fmt(mde(10))`**]
+.box-inv-4.small[With n = 10: 2.80 / √10 = **`r fmt(mde(10))`**]
 ]
 
 .pull-right[
@@ -1562,10 +1570,10 @@ d = \frac{1.96 + 0.84}{\sqrt{n}}
 n = \left(\frac{1.96 + 0.84}{d}\right)^2
 \]</div>
 
-.center[With d = `r fmt(d_ex)`: (2.80 / `r fmt(d_ex)`)² = **`r fmt((z_sum / d_ex)^2, 1)`**, so `r need_n(d_ex)`]
+.box-inv-4.small[With d = `r fmt(d_ex)`: (2.80 / `r fmt(d_ex)`)² = **`r fmt((z_sum / d_ex)^2, 1)`**, so&nbsp;`r need_n(d_ex)`]
 ]
 
-.box-inv-4.small[That's why n = 10 had 80% power for d = `r fmt(d_ex)`. These use d in SD units, so σ = 1]
+.box-4.small[That's why n = 10 had 80% power for d = `r fmt(d_ex)`. These use d in SD units, so σ = 1]
 
 ???
 
@@ -1636,13 +1644,13 @@ class: title title-8
 .pull-left[
 .box-8.small[Study A]
 
-You can test 25 students. What's the smallest effect you can detect? Is it realistic, by Kraft's table?
+.box-inv-8.small[You can test 25 students. What's the smallest effect you can detect? Is it realistic, by Kraft's table?]
 ]
 
 .pull-right[
 .box-8.small[Study B]
 
-You expect Kraft's median effect, d = `r fmt(kraft_all$Median)`. How many students do you need?
+.box-inv-8.small[You expect Kraft's median effect, d = `r fmt(kraft_all$Median)`. How many students do you need?]
 ]
 
 .box-inv-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote]
@@ -1662,20 +1670,20 @@ class: title title-8
 .pull-left[
 .box-8.small[Study A]
 
-2.80 / √25 = **`r fmt(z_sum / sqrt(25))`** SD
+.box-inv-8.small[2.80 / √25 = **`r fmt(z_sum / sqrt(25))`** SD]
 
-That's above the 90th percentile of all studies in Kraft's table. This study would miss most real programs
+.box-inv-8.small[That's above the 90th percentile of all studies in Kraft's table. This study would miss most real programs]
 ]
 
 .pull-right[
 .box-8.small[Study B]
 
-(2.80 / `r fmt(kraft_all$Median)`)² = **`r format(round((2.8 / kraft_all$Median)^2), big.mark = ",")`** students
+.box-inv-8.small[(2.80 / `r fmt(kraft_all$Median)`)² = **`r format(round((2.8 / kraft_all$Median)^2), big.mark = ",")`** students]
 
-Realistic effects need big samples
+.box-inv-8.small[Realistic effects need big samples]
 ]
 
-.box-inv-8.small[Small studies mostly find nothing, and when they do find something, it tends to be overstated]
+.box-8.small[Small studies mostly find nothing, and when they do find something, it tends to be overstated]
 
 .source[Effects: Kraft (2020), *Educational Researcher*, 49(4).]
 
@@ -1712,13 +1720,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Thursday]
 
-Read sections 9-1, 9-2 and 9-4 on the t-test, for when σ is unknown
+.box-inv-1.small[Read sections 9-1, 9-2 and 9-4 on the t-test, for when σ is unknown]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 5]
 
-Power and the one-sample t-test. Bring a calculator and a laptop
+.box-inv-6.small[Power and the one-sample t-test. Bring a calculator and a laptop]
 ]
 
 .box-3.small[The Problem Set for Chapter 8 is due Sunday, February 7 at 6 PM. The midterm is Tuesday, February 16]
@@ -1762,13 +1770,6 @@ Power and the one-sample t-test. Bring a calculator and a laptop
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.5em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

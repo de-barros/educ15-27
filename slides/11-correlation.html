@@ -4,7 +4,7 @@
     <title>Correlation</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -139,7 +139,7 @@ The dots are nudged so equal scores don't hide each other.
 
 &lt;img src="11-correlation_files/figure-html/features-plot-1.png" alt="Six small scatter plots of made-up data in three columns. Direction: one cloud rises and one falls. Form: one cloud follows a straight line and one follows an arch. Consistency: one cloud hugs a line tightly and one is loose." width="88%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[Which way does it go? Is it straight? How closely do the dots follow it?]
+.box-1.small[Which way does it go? Is it straight? How closely do the dots follow it?]
 
 .source[Made-up data.]
 
@@ -207,7 +207,7 @@ Press Play. It starts paused, so the printed PDF shows the dinosaur.
 
 &lt;img src="11-correlation_files/figure-html/range-plot-1.png" alt="The scatter plot of all 539 students. A band marks baseline scores from 10 to 12, and its dots are blue, while the rest are gray. Across all students r is 0.50. Inside the band the dots show no direction, and r is 0.06." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[Same tests, 181 students. We can only speak for the range we observed]
+.box-1.small[Same tests, 181 students. We can only speak for the range we observed]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -237,7 +237,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-A scatter plot has 12 points and r = 0.60. We add one new point: far to the right, and near the bottom. What happens to r?
+A scatter plot has 12 points and r = 0.60
+]
+
+.box-8.small[
+We add one new point: far to the right, and near the bottom. What happens to r?
 ]
 
 .options[
@@ -337,7 +341,7 @@ class: title title-1
 
 &lt;img src="11-correlation_files/figure-html/ghost-plot-1.png" alt="Two scatter plots of baseline against endline math scores, each with one made-up student added at a baseline of 26 and an endline of 5. With 8 real students, r falls from 0.82 to −0.57. With all 539 students, r falls only from 0.50 to 0.48." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[The same made-up student flips the sign for 8 students, and barely touches the 539. Outliers matter less as n grows]
+.box-1.small[The same made-up student flips the sign for 8 students, and barely touches the 539. Outliers matter less as n grows]
 
 .source[One made-up student added. Other data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -352,21 +356,21 @@ The same lesson as the simulator, on our own students. Only the diamond is inven
 .pull-left[
 .box-1.medium[Prediction]
 
-&lt;div class="hand"&gt;Baseline scores can flag who may need help, whatever the reason&lt;/div&gt;
+.box-inv-1.small[Baseline scores can flag who may need help, whatever the reason]
 
 .box-1.medium[Reliability]
 
-&lt;div class="hand"&gt;The same test, given twice, should give similar scores&lt;/div&gt;
+.box-inv-1.small[The same test, given twice, should give similar scores]
 ]
 
 .pull-right[
 .box-1.medium[Validity]
 
-&lt;div class="hand"&gt;A new math test should correlate with an established one&lt;/div&gt;
+.box-inv-1.small[A new math test should correlate with an established one]
 
 .box-1.medium[Testing theories]
 
-&lt;div class="hand"&gt;A theory says two things go together. Do they?&lt;/div&gt;
+.box-inv-1.small[A theory says two things go together. Do they?]
 ]
 
 ???
@@ -452,7 +456,7 @@ Lab 9 on March 5 does this with `CORREL` on all 539.
 
 &lt;img src="11-correlation_files/figure-html/quadrant-plot-1.png" alt="The eight students' scatter plot, with a dashed vertical line at the mean baseline score of 10.5 and a dashed horizontal line at the mean endline score of 22.5. The upper right and lower left corners are shaded and marked plus. The upper left and lower right are marked minus. The students farthest from the means are in the shaded corners." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[Multiply each student's two deviations. Same side of both means gives a positive product]
+.box-6.small[Multiply each student's two deviations. Same side of both means gives a positive product]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -543,7 +547,7 @@ The dashed lines are M&lt;sub&gt;X&lt;/sub&gt; = 10.5 and M&lt;sub&gt;Y&lt;/sub&
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.book-tag[Shortcut: SP = ΣXY − (ΣX)(ΣY) / n = 1,944 − (84 × 180) / 8 = 54]
+.box-6.small[Shortcut: SP = ΣXY − (ΣX)(ΣY) / n = 1,944 − (84 × 180) / 8 = 54]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -586,13 +590,13 @@ SP alone depends on the scale: score the tests out of 100, and SP grows. Dividin
 # r² is the share we can predict
 
 .pull-left[
-.box-inv-6.small[Our 8 students: r = 0.822]
+.box-6.small[Our 8 students: r = 0.822]
 
 &lt;img src="11-correlation_files/figure-html/share-8-1.png" alt="Two circles, for baseline and endline scores, that overlap in 67.5% of each circle's area." width="92%" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
-.box-inv-6.small[All 539 students: r = 0.502]
+.box-6.small[All 539 students: r = 0.502]
 
 &lt;img src="11-correlation_files/figure-html/share-all-1.png" alt="Two circles, for baseline and endline scores, that overlap in 25.2% of each circle's area." width="92%" style="display: block; margin: auto;" /&gt;
 ]
@@ -916,7 +920,7 @@ With r² = 0.675, t is 3.53. Rounding r to 0.82 first gives 3.51, so keep three 
 
 .box-inv-3.small.sp-after-half[Eight students: t(6) = 3.53, p = 0.012, r = 0.82]
 
-.box-3.small[All 539: t(537) = 13.46, p &lt; 0.001, r = 0.50, 95% CI [0.44, 0.56]]
+.box-inv-3.small[All 539: t(537) = 13.46, p &lt; 0.001, r = 0.50, 95% CI [0.44, 0.56]]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1034,9 +1038,11 @@ class: title title-8
 
 .box-8.small.sp-after-half[Test H₀: ρ = 0 with α = 0.05 and two tails. The cutoff is t(7) = ±2.365]
 
-.box-inv-8.small.sp-after-half[Find σ̂&lt;sub&gt;r&lt;/sub&gt; and t, then decide. Work alone, compare with a neighbor, then vote with hands]
+.box-8.small.sp-after-half[Find σ̂&lt;sub&gt;r&lt;/sub&gt; and t, then decide]
 
-.box-inv-8.small[This r is bigger than the 0.50 from all 539. Does that make it easier to reject?]
+.box-8.small.sp-after-half[This r is bigger than the 0.50 from all 539. Does that make it easier to reject?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then vote with hands]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1168,13 +1174,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, March 4: Topic 12]
 
-Regression: the line. Read the first part of section 14-6
+.box-inv-1.small[Regression: the line. Read the first part of section 14-6]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 5: Lab 9]
 
-Correlation and regression. Bring a calculator and a laptop
+.box-inv-6.small[Correlation and regression. Bring a calculator and a laptop]
 ]
 
 .box-3.small[The Problem Set for Chapter 14 is due Sunday, March 7 at 6 PM]
@@ -1265,13 +1271,6 @@ Correlation and regression. Bring a calculator and a laptop
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

@@ -4,7 +4,7 @@
     <title>Displaying data</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4876,6 +4876,7 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 
 .poll-btn:hover { background-color: #005C99; }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8,
 .poll-slide .options {
   width: calc(100% - 360px);
@@ -4883,11 +4884,42 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
   margin-right: 0;
 }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
 
 /* An answer that wraps lines up with its text, not with its letter */
 .poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
 .poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
   </head>
   <body>
@@ -5025,23 +5057,23 @@ We come back to this picture of population, sample and groups all quarter.
 # We have scores from before and after
 
 .pull-left[
-.box-inv-1.medium[Baseline]
+.box-1.medium[Baseline]
 
-.center[Before the program
+.box-inv-1.small[Before the program]
 
-Math and Hindi tests
+.box-inv-1.small[Math and Hindi tests]
 
-**619 students**]
+.box-inv-1.small[**619 students**]
 ]
 
 .pull-right[
-.box-inv-1.medium[Endline]
+.box-1.medium[Endline]
 
-.center[About 4.5 months later
+.box-inv-1.small[About 4.5 months later]
 
-Math and Hindi tests
+.box-inv-1.small[Math and Hindi tests]
 
-**539 students**]
+.box-inv-1.small[**539 students**]
 ]
 
 .box-1.small[Today we start with one column: math scores at baseline]
@@ -5178,7 +5210,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-You just saw all 619 scores. The test has 35 points. Which score do you think came up most often?
+You just saw all 619 scores. The test has 35 points
+]
+
+.box-8.small[
+Which score do you think came up most often?
 ]
 
 .options[
@@ -5295,7 +5331,7 @@ class: title title-6
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.center.small[Nobody scored 22 or 25]
+.box-inv-6.small[Nobody scored 22 or 25]
 ]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
@@ -5399,7 +5435,7 @@ The book lists the highest score at the top. Either order is fine.
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-inv-6.small[The f column adds up to n = 619, so every student is counted once]
+.box-6.small[The f column adds up to n = 619, so every student is counted once]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5544,7 +5580,7 @@ class: title title-3
 
 &lt;img src="data:,asset-3" alt="Histogram of baseline math scores in intervals of 5, with touching bars labeled with their counts: 0–4 has 28, 5–9 has 175, 10–14 has 311, 15–19 has 93, 20–24 has 11, 25–29 has 1. The tallest bar is 10–14." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Each bar is one row of the table. The bars touch: the scale has no gaps]
+.box-3.small[Each bar is one row of the table. The bars touch: the scale has no gaps]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5554,7 +5590,7 @@ class: title title-3
 
 &lt;img src="data:,asset-4" alt="The same histogram in pale blue, with a pink line on top. Each dot sits at the middle of an interval at the height of its bar, and the line drops to zero at both ends. The line rises to a peak at the interval from 10 to 14 and then falls." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Each dot sits at the middle of its interval. A line is easier to overlay than bars]
+.box-3.small[Each dot sits at the middle of its interval. A line is easier to overlay than bars]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5568,7 +5604,7 @@ The line drops to zero one interval past each end, so the shape closes on the ax
 
 &lt;img src="data:,asset-5" alt="A polygon with one dot for every score from 0 to 26. It rises to a jagged peak of 76 students at a score of 12, with a sharp dip right after it, and then falls to almost nothing above 20." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[With no grouping we keep every count, and the picture gets jagged]
+.box-3.small[With no grouping we keep every count, and the picture gets jagged]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5578,7 +5614,7 @@ The line drops to zero one interval past each end, so the shape closes on the ax
 
 &lt;img src="data:,asset-6" alt="Two polygons of baseline math scores for 470 girls and 149 boys. In the left panel, which shows counts, the line for girls towers over the line for boys. In the right panel, which shows the percent of each group, the two lines have nearly the same height and shape." width="90%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[% = 100 × f / n. On the left, size hides the shape. On the right, we can compare]
+.box-3.small[% = 100 × f / n. On the left, size hides the shape. On the right, we can compare]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5592,7 +5628,7 @@ The shapes are the point. Girls and boys look much alike once we use percentages
 
 &lt;img src="data:,asset-7" alt="The percentage of students at each math score, shown as pale bars, with a smooth red curve running through them. The curve has one peak near 12 and falls away evenly on both sides." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[It adds up a small bump at each score. You'll read these, not compute them]
+.box-3.small[It adds up a small bump at each score. You'll read these, not compute them]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5606,7 +5642,7 @@ The name is fancy, the idea isn't. Smooth curves are how we'll draw distribution
 
 &lt;img src="data:,asset-8" alt="Bar graph of students at the three Mindspark centers, with gaps between the bars: Chhatarpur has 161, Govindpuri has 82, Tekhand has 376." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Scores have an order and even steps, so a histogram's bars touch. Centers are just names, so these bars stand apart]
+.box-3.small[Scores have an order and even steps, so a histogram's bars touch. Centers are just names, so these bars stand apart]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5685,7 +5721,9 @@ class: title title-8
 
 # Predict it: The endline scores
 
-.box-inv-8.small.sp-after-half[The same study, about 4.5 months later. Picture the baseline curve you just saw. What does the endline curve look like?]
+.box-inv-8.small.sp-after-half[The same study, about 4.5 months later. Picture the baseline curve you just saw]
+
+.box-8.small.sp-after-half[What does the endline curve look like?]
 
 .options[
 .option[
@@ -5702,7 +5740,7 @@ class: title title-8
 ]
 ]
 
-.box-8.small[Tell a neighbor why. Half these students had Mindspark, and half didn't]
+.box-inv-8.small[Tell a neighbor why. Half these students had Mindspark, and half didn't]
 
 ???
 
@@ -5716,7 +5754,7 @@ class: title title-8
 
 &lt;img src="data:,asset-11" alt="Two smooth curves of math scores, on a percent scale. The baseline curve, for 619 students, peaks near 12. The endline curve, for 539 students, sits about 6 points to the right. It's wider and lower, with one broad peak." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-8.small[So, B: one wide peak. Half the students scored at least 11 at baseline, and half at least 17 at endline]
+.box-8.small[So, B: one wide peak. Half the students scored at least 11 at baseline, and half at least 17 at endline]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5754,13 +5792,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Tuesday]
 
-Read Chapters 3 and 4
+.box-inv-1.small[Read Chapters 3 and 4]
 ]
 
 .pull-right[
 .box-6.small[Tomorrow: Lab 1]
 
-Meet the data. Go to your own lab, and bring a calculator and a laptop
+.box-inv-6.small[Meet the data. Go to your own lab, and bring a calculator and a laptop]
 ]
 
 .box-3.small[Nothing is due this Sunday. The first MindTap work is due January 17 at 6 PM]
@@ -5809,13 +5847,6 @@ Meet the data. Go to your own lab, and bring a calculator and a laptop
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

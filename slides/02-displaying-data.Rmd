@@ -227,23 +227,23 @@ We come back to this picture of population, sample and groups all quarter.
 # We have scores from before and after
 
 .pull-left[
-.box-inv-1.medium[Baseline]
+.box-1.medium[Baseline]
 
-.center[Before the program
+.box-inv-1.small[Before the program]
 
-Math and Hindi tests
+.box-inv-1.small[Math and Hindi tests]
 
-**`r n_all` students**]
+.box-inv-1.small[**`r n_all` students**]
 ]
 
 .pull-right[
-.box-inv-1.medium[Endline]
+.box-1.medium[Endline]
 
-.center[About 4.5 months later
+.box-inv-1.small[About 4.5 months later]
 
-Math and Hindi tests
+.box-inv-1.small[Math and Hindi tests]
 
-**`r n_end` students**]
+.box-inv-1.small[**`r n_end` students**]
 ]
 
 .box-1.small[Today we start with one column: math scores at baseline]
@@ -321,7 +321,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-You just saw all `r n_all` scores. The test has 35 points. Which score do you think came up most often?
+You just saw all `r n_all` scores. The test has 35 points
+]
+
+.box-8.small[
+Which score do you think came up most often?
 ]
 
 .options[
@@ -406,7 +410,7 @@ score_f %>%
   kable(format = "html", align = "c", table.attr = 'class="deck-table tight"')
 ```
 
-.center.small[Nobody scored `r paste(zero_scores, collapse = " or ")`]
+.box-inv-6.small[Nobody scored `r paste(zero_scores, collapse = " or ")`]
 ]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
@@ -436,7 +440,7 @@ bind_cols(full_table[1:per_col, c("score", "f")],
         table.attr = 'class="deck-table tight tighter"')
 ```
 
-.box-inv-6.small[The f column adds up to n = `r sum(score_f$f)`, so every student is counted once]
+.box-6.small[The f column adds up to n = `r sum(score_f$f)`, so every student is counted once]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -540,7 +544,7 @@ ggplot(grouped, aes(x = mid, y = f)) +
   theme_slides()
 ```
 
-.box-inv-3.small[Each bar is one row of the table. The bars touch: the scale has no gaps]
+.box-3.small[Each bar is one row of the table. The bars touch: the scale has no gaps]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -560,7 +564,7 @@ ggplot(grouped, aes(x = mid, y = f)) +
   theme_slides()
 ```
 
-.box-inv-3.small[Each dot sits at the middle of its interval. A line is easier to overlay than bars]
+.box-3.small[Each dot sits at the middle of its interval. A line is easier to overlay than bars]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -587,7 +591,7 @@ ggplot(poly_full, aes(x = score, y = f)) +
   theme_slides()
 ```
 
-.box-inv-3.small[With no grouping we keep every count, and the picture gets jagged]
+.box-3.small[With no grouping we keep every count, and the picture gets jagged]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -617,7 +621,7 @@ ggplot(panels, aes(x = mid, y = value, color = group, linetype = group)) +
   theme_slides(18)
 ```
 
-.box-inv-3.small[% = 100 × f / n. On the left, size hides the shape. On the right, we can compare]
+.box-3.small[% = 100 × f / n. On the left, size hides the shape. On the right, we can compare]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -640,7 +644,7 @@ ggplot(baseline, aes(x = tot_math)) +
   theme_slides()
 ```
 
-.box-inv-3.small[It adds up a small bump at each score. You'll read these, not compute them]
+.box-3.small[It adds up a small bump at each score. You'll read these, not compute them]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -663,7 +667,7 @@ ggplot(centers, aes(x = ms_center1, y = f)) +
   theme_slides()
 ```
 
-.box-inv-3.small[Scores have an order and even steps, so a histogram's bars touch. Centers are just names, so these bars stand apart]
+.box-3.small[Scores have an order and even steps, so a histogram's bars touch. Centers are just names, so these bars stand apart]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -774,7 +778,9 @@ class: title title-8
 
 # Predict it: The endline scores
 
-.box-inv-8.small.sp-after-half[The same study, about 4.5 months later. Picture the baseline curve you just saw. What does the endline curve look like?]
+.box-inv-8.small.sp-after-half[The same study, about 4.5 months later. Picture the baseline curve you just saw]
+
+.box-8.small.sp-after-half[What does the endline curve look like?]
 
 .options[
 .option[
@@ -791,7 +797,7 @@ class: title title-8
 ]
 ]
 
-.box-8.small[Tell a neighbor why. Half these students had Mindspark, and half didn't]
+.box-inv-8.small[Tell a neighbor why. Half these students had Mindspark, and half didn't]
 
 ???
 
@@ -821,7 +827,7 @@ ggplot(rounds, aes(x = score, color = round, linetype = round)) +
   theme_slides()
 ```
 
-.box-inv-8.small[So, B: one wide peak. Half the students scored at least `r median(math)` at baseline, and half at least `r median(endline$tot_math)` at endline]
+.box-8.small[So, B: one wide peak. Half the students scored at least `r median(math)` at baseline, and half at least `r median(endline$tot_math)` at endline]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -859,13 +865,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Tuesday]
 
-Read Chapters 3 and 4
+.box-inv-1.small[Read Chapters 3 and 4]
 ]
 
 .pull-right[
 .box-6.small[Tomorrow: Lab 1]
 
-Meet the data. Go to your own lab, and bring a calculator and a laptop
+.box-inv-6.small[Meet the data. Go to your own lab, and bring a calculator and a laptop]
 ]
 
 .box-3.small[Nothing is due this Sunday. The first MindTap work is due January 17 at 6 PM]
@@ -914,13 +920,6 @@ Meet the data. Go to your own lab, and bring a calculator and a laptop
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

@@ -4,7 +4,7 @@
     <title>Regression: the line</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4876,6 +4876,7 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 
 .poll-btn:hover { background-color: #005C99; }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8,
 .poll-slide .options {
   width: calc(100% - 360px);
@@ -4883,11 +4884,42 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
   margin-right: 0;
 }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
 
 /* An answer that wraps lines up with its text, not with its letter */
 .poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
 .poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
     <style>
 /* A live simulator on a slide. The printed PDF shows a screenshot instead. */
@@ -5005,7 +5037,7 @@ class: title title-1
 
 &lt;img src="data:,asset-1" alt="Scatter plot of 539 Mindspark students, with baseline math score on the horizontal axis and endline math score on the vertical axis. A straight line rises through the wide cloud of dots, from about 9 at a baseline of 0 to about 29 at a baseline of 26." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[The line shows the pattern, describes it in two numbers, and lets us predict]
+.box-1.small[The line shows the pattern, describes it in two numbers, and lets us predict]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5026,21 +5058,21 @@ The dots are nudged so equal scores don't hide each other.
 \]&lt;/div&gt;
 
 .pull-left-3[
-.box-inv-1.small[Ŷ]
+.box-1.small[Ŷ]
 
-.center[The predicted Y. The hat says it's an estimate]
+.box-inv-1.small[The predicted Y. The hat says it's an estimate]
 ]
 
 .pull-middle-3[
-.box-inv-1.small[a, the intercept]
+.box-1.small[a, the intercept]
 
-.center[The value of Ŷ when X = 0]
+.box-inv-1.small[The value of Ŷ when X&amp;nbsp;=&amp;nbsp;0]
 ]
 
 .pull-right-3[
-.box-inv-1.small[b, the slope]
+.box-1.small[b, the slope]
 
-.center[How much Ŷ changes when X goes up by 1]
+.box-inv-1.small[How much Ŷ changes when X goes up by 1]
 ]
 
 .box-1.small[Greek means population: β is the slope for everyone, and b is our estimate of it]
@@ -5100,11 +5132,11 @@ class: title title-8
 
 # Try it: Use the line
 
-.box-8.medium.sp-after-half[Ŷ = 8.87 + 0.76X]
+.box-inv-8.medium.sp-after-half[Ŷ = 8.87 + 0.76X]
 
-.box-inv-8.small.sp-after-half[Two students scored 6 and 16 at baseline. Predict each one's endline score]
+.box-8.small.sp-after-half[Two students scored 6 and 16 at baseline. Predict each one's endline score]
 
-.box-inv-8.small.sp-after-half[How far apart are the students at baseline? How far apart are the predictions?]
+.box-8.small.sp-after-half[How far apart are the students at baseline? How far apart are the predictions?]
 
 .box-inv-8.small[Work alone, compare with a neighbor, then vote with hands: is the gap bigger, smaller or the same?]
 
@@ -5283,7 +5315,7 @@ Vertical springs, one per student. A spring stores energy with the square of its
 
 &lt;img src="data:,asset-10" alt="A U-shaped curve of the total of squared residuals against the slope of the line. The total is 180.0 at a slope of 0, falls to a minimum of 58.5 at a slope of 2.25, and rises to 132.0 at a slope of 4." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[Every slope has a total. b = 2.25 is the only one at the bottom of the curve]
+.box-6.small[Every slope has a total. b = 2.25 is the only one at the bottom of the curve]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5301,7 +5333,7 @@ Each line goes through the two means.
 
 &lt;img src="data:,asset-11" alt="Two copies of the plot of eight students and their line. On the left, labeled this, each dot is joined to the line by a vertical segment. On the right, labeled not this, each dot is joined to the line by a segment at a right angle to the line." width="66%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[We're predicting Y, so a miss is a distance in Y]
+.box-6.small[We're predicting Y, so a miss is a distance in Y]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5331,7 +5363,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Line A misses four students by 0, 0, 0 and 8 points. Line B misses them by 2, 2, 2 and 2. Each line misses by 8 points in all. Which one does least squares prefer?
+Line A misses four students by 0, 0, 0 and 8 points. Line B misses them by 2, 2, 2 and 2. Each line misses by 8 points in all
+]
+
+.box-8.small[
+Which one does least squares prefer?
 ]
 
 .options[
@@ -5432,7 +5468,7 @@ In Lab 9, a spreadsheet's `SLOPE` and `INTERCEPT` do this for all 539 students.
 
 &lt;img src="data:,asset-12" alt="The eight students with their line. Dashed lines mark the mean baseline of 10.5 and the mean endline of 22.5. The regression line passes exactly through the point where the dashed lines cross, shown as a dark blue diamond." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[A student at M&lt;sub&gt;X&lt;/sub&gt; is predicted to land at M&lt;sub&gt;Y&lt;/sub&gt;. That's where a's formula comes from]
+.box-3.small[A student at M&lt;sub&gt;X&lt;/sub&gt; is predicted to land at M&lt;sub&gt;Y&lt;/sub&gt;. That's where a's formula comes from]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5446,7 +5482,7 @@ Now students know where the line comes from. The same is true for all 539 studen
 
 &lt;img src="data:,asset-13" alt="The eight students, whose baseline scores run from 8 to 13, inside a shaded band. Their line is solid inside the band and dashed outside it. The dashed part reaches a baseline of 0 at a predicted score of −1.125, which is below zero and marked with a dark blue dot." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[A score below 0 is impossible. Predict only inside the scores you saw]
+.box-3.small[A score below 0 is impossible. Predict only inside the scores you saw]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5540,7 +5576,7 @@ The rule is about SDs, not points. Our b of 0.76 happens to be below 1, but the 
 r^2 = \frac{SS_Y - SS_{residual}}{SS_Y} = \frac{180 - 58.5}{180} = 0.675
 \]&lt;/div&gt;
 
-.box-inv-3.small[A flat line ignores X, and its squares total SS&lt;sub&gt;Y&lt;/sub&gt;. For our 8, the best line cuts that by 67.5%]
+.box-3.small[A flat line ignores X, and its squares total SS&lt;sub&gt;Y&lt;/sub&gt;. For our 8, the best line cuts that by 67.5%]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5710,13 +5746,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, March 5: Lab 9]
 
-Correlation and regression. Bring a calculator and a laptop
+.box-inv-1.small[Correlation and regression. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Sunday, March 7, 6 PM]
 
-The Problem Set for Chapter 14 is due
+.box-inv-6.small[The Problem Set for Chapter 14 is due]
 ]
 
 .box-3.small[For Tuesday, March 9: read the rest of section 14-6, for Topic 13]
@@ -5765,13 +5801,6 @@ The Problem Set for Chapter 14 is due
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

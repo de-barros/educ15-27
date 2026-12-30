@@ -4,7 +4,7 @@
     <title>Central tendency and variability</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4876,6 +4876,7 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 
 .poll-btn:hover { background-color: #005C99; }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8,
 .poll-slide .options {
   width: calc(100% - 360px);
@@ -4883,11 +4884,42 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
   margin-right: 0;
 }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
 
 /* An answer that wraps lines up with its text, not with its letter */
 .poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
 .poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
   </head>
   <body>
@@ -4988,27 +5020,27 @@ Ask: which single number would you report? 12, because it's the tallest bar? Why
 # Three ways to name a "typical" value
 
 .pull-left-3[
-.box-inv-1.medium[Mode]
+.box-1.medium[Mode]
 
-The most frequent value
+.box-inv-1.small[The most frequent value]
 
-Find the value that occurs most often
+.box-inv-1.small[Find the value that occurs most often]
 ]
 
 .pull-middle-3[
-.box-inv-1.medium[Median]
+.box-1.medium[Median]
 
-The midpoint of a distribution
+.box-inv-1.small[The midpoint of a distribution]
 
-Rank the scores and take the middle one. With an even number, average the middle two
+.box-inv-1.small[Rank the scores and take the middle one. With an even number, average the middle two]
 ]
 
 .pull-right-3[
-.box-inv-1.medium[Mean]
+.box-1.medium[Mean]
 
-The average, or the balance point
+.box-inv-1.small[The average, or the balance point]
 
-Add up all the scores, then divide by how many there are
+.box-inv-1.small[Add up all the scores, then divide by how many there are]
 ]
 
 ---
@@ -5020,15 +5052,15 @@ $$
 $$
 
 .pull-left[
-.box-inv-1.small[Population]
+.box-1.small[Population]
 
-**μ** is the mean of everyone we care about. There are **N** of them
+.box-inv-1.small[**μ** is the mean of everyone we care about. There are **N** of them]
 ]
 
 .pull-right[
-.box-inv-1.small[Sample]
+.box-1.small[Sample]
 
-**M** is the mean of the **n** people we observed. It estimates μ
+.box-inv-1.small[**M** is the mean of the **n** people we observed. It estimates μ]
 ]
 
 .box-1.small[Greek means population. A Latin letter or a hat means an estimate]
@@ -5065,7 +5097,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Five students scored 8, 12, 12, 13, 13. Their mean is 11.6 and their median is 12. Suppose one 13 becomes a perfect 35. What happens?
+Five students scored 8, 12, 12, 13, 13. Their mean is 11.6 and their median is 12
+]
+
+.box-8.small[
+Suppose one 13 becomes a perfect 35. What happens?
 ]
 
 .options[
@@ -5146,7 +5182,7 @@ class: title title-6
 .dog[![Cartoon dog lying down, with a long tail stretching to the right](data:,asset-11)]
 ]
 
-.box-inv-6.small[Our math scores are almost symmetric, so all three agreed]
+.box-6.small[Our math scores are almost symmetric, so all three agreed]
 
 .source[Dogs: Jawlik, *Statistics from A to Z: Confusing Concepts Clarified* (Wiley, 2016).]
 
@@ -5156,7 +5192,7 @@ class: title title-6
 
 &lt;img src="data:,asset-4" alt="Two skewed curves. In the right-skewed curve, the mode is at the peak, the median is to its right, and the mean is farther right, toward the tail. In the left-skewed curve the order is reversed: the mean is farthest left, toward the tail, then the median, then the mode at the peak." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[The mean gets pulled toward the tail. That's the perfect score you just saw]
+.box-6.small[The mean gets pulled toward the tail. That's the perfect score you just saw]
 
 ---
 
@@ -5213,7 +5249,7 @@ The book also defines the range with real limits for continuous variables. That 
 
 &lt;img src="data:,asset-6" alt="Bar chart of baseline math scores. Bars from 9 to 14, the middle of the scores, are gold, and the rest are light blue. Vertical lines mark the first quartile at 9 and the third quartile at 14." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[IQR = 14 − 9 = 5 points. One extreme student can't move it]
+.box-6.small[IQR = 14 − 9 = 5 points. One extreme student can't move it]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5241,21 +5277,21 @@ class: title title-8
 # Try it: Answer
 
 .pull-left-3[
-.box-inv-8.medium[Mean]
+.box-8.medium[Mean]
 
-.center[(8 + 13 + 12 + 12 + 16) / 5 = **12.2**]
+.box-inv-8.small[(8 + 13 + 12 + 12 + 16) / 5 = **12.2**]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[Median]
+.box-8.medium[Median]
 
-.center[In order: 8, 12, 12, 13, 16. The middle one is **12**]
+.box-inv-8.small[In order: 8, 12, 12, 13, 16. The middle one is **12**]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[Range]
+.box-8.medium[Range]
 
-.center[16 − 8 = **8**]
+.box-inv-8.small[16 − 8 = **8**]
 ]
 
 ---
@@ -5340,7 +5376,7 @@ Why square? Deviations from the mean always add up to zero, so their plain avera
 
 &lt;img src="data:,asset-7" alt="Bar chart of all 619 baseline math scores, spanning 0 to 26, with five pink diamonds below it showing one random sample of five students. The five diamonds cover a narrower span than the full set of scores." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[A small sample rarely catches the extreme scores, so it tends to look less spread out than its population]
+.box-3.small[A small sample rarely catches the extreme scores, so it tends to look less spread out than its population]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5379,7 +5415,7 @@ class: title title-8
 
 &lt;img src="data:,asset-8" alt="Two histograms of an estimate of the variance across 5,000 samples of 5 students, with a vertical line at the true value of 15.22. Dividing by n has an average of about 12, well below the true value. Dividing by n minus 1 has an average of about 15, close to the true value." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-8.small[SS / n tends to be too small, though 28% of samples still overshoot. Dividing by n − 1 lands on target on average]
+.box-8.small[SS / n tends to be too small, though 28% of samples still overshoot. Dividing by n&amp;nbsp;−&amp;nbsp;1 lands on target on average]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5402,7 +5438,7 @@ $$
 
 .pull-left[
 .box-inv-3.small[
-The hat says this is an estimate. n − 1 is called the *degrees of freedom*
+The hat says this is an estimate. n&amp;nbsp;−&amp;nbsp;1 is called the *degrees of freedom*
 ]
 ]
 
@@ -5480,13 +5516,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Thursday]
 
-Read Chapter 5
+.box-inv-1.small[Read Chapter 5]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 2]
 
-Bring a calculator and a laptop. It includes a 15-minute individual check
+.box-inv-6.small[Bring a calculator and a laptop. It includes a 15-minute individual check]
 ]
 
 .box-3.small[The Problem Set for Chapter 5 is due Sunday at 6 PM]
@@ -5497,7 +5533,7 @@ class: title title-3
 
 # Bonus: A faster way to compute SS
 
-.small[Start from the definition, multiply out the square, and use μ = ΣX / N:]
+.box-inv-3.small[Start from the definition, multiply out the square, and use μ = ΣX / N]
 
 $$
 SS = \sum (X - \mu)^2 = \sum X^2 - 2\mu \sum X + N\mu^2
@@ -5507,7 +5543,7 @@ $$
 SS = \sum X^2 - \frac{(\sum X)^2}{N}
 $$
 
-.box-inv-3.small[This needs no deviations, so it's quicker with a calculator]
+.box-3.small[This needs no deviations, so it's quicker with a calculator]
 
 &lt;style type="text/css"&gt;
 /* Images sit under the title. These heights leave room for a source line */
@@ -5554,13 +5590,6 @@ $$
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

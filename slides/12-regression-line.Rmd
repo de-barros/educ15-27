@@ -208,7 +208,7 @@ ggplot(both, aes(x = X, y = Y)) +
   theme_slides()
 ```
 
-.box-inv-1.small[The line shows the pattern, describes it in two numbers, and lets us predict]
+.box-1.small[The line shows the pattern, describes it in two numbers, and lets us predict]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -229,21 +229,21 @@ The dots are nudged so equal scores don't hide each other.
 \]</div>
 
 .pull-left-3[
-.box-inv-1.small[Ŷ]
+.box-1.small[Ŷ]
 
-.center[The predicted Y. The hat says it's an estimate]
+.box-inv-1.small[The predicted Y. The hat says it's an estimate]
 ]
 
 .pull-middle-3[
-.box-inv-1.small[a, the intercept]
+.box-1.small[a, the intercept]
 
-.center[The value of Ŷ when X = 0]
+.box-inv-1.small[The value of Ŷ when X&nbsp;=&nbsp;0]
 ]
 
 .pull-right-3[
-.box-inv-1.small[b, the slope]
+.box-1.small[b, the slope]
 
-.center[How much Ŷ changes when X goes up by 1]
+.box-inv-1.small[How much Ŷ changes when X goes up by 1]
 ]
 
 .box-1.small[Greek means population: β is the slope for everyone, and b is our estimate of it]
@@ -336,11 +336,11 @@ class: title title-8
 
 # Try it: Use the line
 
-.box-8.medium.sp-after-half[`r line_text`]
+.box-inv-8.medium.sp-after-half[`r line_text`]
 
-.box-inv-8.small.sp-after-half[Two students scored `r try_x[1]` and `r try_x[2]` at baseline. Predict each one's endline score]
+.box-8.small.sp-after-half[Two students scored `r try_x[1]` and `r try_x[2]` at baseline. Predict each one's endline score]
 
-.box-inv-8.small.sp-after-half[How far apart are the students at baseline? How far apart are the predictions?]
+.box-8.small.sp-after-half[How far apart are the students at baseline? How far apart are the predictions?]
 
 .box-inv-8.small[Work alone, compare with a neighbor, then vote with hands: is the gap bigger, smaller or the same?]
 
@@ -591,7 +591,7 @@ tibble(b = seq(-0.75, 5.25, length.out = 200)) %>%
   theme_slides()
 ```
 
-.box-inv-6.small[Every slope has a total. b = `r fmt(eight$b)` is the only one at the bottom of the curve]
+.box-6.small[Every slope has a total. b = `r fmt(eight$b)` is the only one at the bottom of the curve]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -629,7 +629,7 @@ ggplot(gaps, aes(x = X, y = Y)) +
   theme(panel.border = element_rect(fill = NA, color = "#c9d1d9"), panel.spacing = unit(1.2, "lines"))
 ```
 
-.box-inv-6.small[We're predicting Y, so a miss is a distance in Y]
+.box-6.small[We're predicting Y, so a miss is a distance in Y]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -659,7 +659,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Line A misses four students by 0, 0, 0 and 8 points. Line B misses them by 2, 2, 2 and 2. Each line misses by 8 points in all. Which one does least squares prefer?
+Line A misses four students by 0, 0, 0 and 8 points. Line B misses them by 2, 2, 2 and 2. Each line misses by 8 points in all
+]
+
+.box-8.small[
+Which one does least squares prefer?
 ]
 
 .options[
@@ -773,7 +777,7 @@ ggplot(eight$d, aes(x = X, y = Y)) +
   theme_slides()
 ```
 
-.box-inv-3.small[A student at M<sub>X</sub> is predicted to land at M<sub>Y</sub>. That's where a's formula comes from]
+.box-3.small[A student at M<sub>X</sub> is predicted to land at M<sub>Y</sub>. That's where a's formula comes from]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -804,7 +808,7 @@ ggplot(eight$d, aes(x = X, y = Y)) +
   theme_slides()
 ```
 
-.box-inv-3.small[A score below 0 is impossible. Predict only inside the scores you saw]
+.box-3.small[A score below 0 is impossible. Predict only inside the scores you saw]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -914,7 +918,7 @@ ggplot(split, aes(y = group, x = share, fill = part)) +
 r^2 = \frac{SS_Y - SS_{residual}}{SS_Y} = \frac{`r fmt(eight$ss_y, 0)` - `r fmt(eight$ss_res, 1)`}{`r fmt(eight$ss_y, 0)`} = `r fmt(eight$r^2, 3)`
 \]</div>
 
-.box-inv-3.small[A flat line ignores X, and its squares total SS<sub>Y</sub>. For our 8, the best line cuts that by `r fmt(100 * eight$r^2, 1)`%]
+.box-3.small[A flat line ignores X, and its squares total SS<sub>Y</sub>. For our 8, the best line cuts that by `r fmt(100 * eight$r^2, 1)`%]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1034,13 +1038,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, March 5: Lab 9]
 
-Correlation and regression. Bring a calculator and a laptop
+.box-inv-1.small[Correlation and regression. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Sunday, March 7, 6 PM]
 
-The Problem Set for Chapter 14 is due
+.box-inv-6.small[The Problem Set for Chapter 14 is due]
 ]
 
 .box-3.small[For Tuesday, March 9: read the rest of section 14-6, for Topic 13]
@@ -1089,13 +1093,6 @@ The Problem Set for Chapter 14 is due
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

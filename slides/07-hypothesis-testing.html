@@ -4,7 +4,7 @@
     <title>Hypothesis testing</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -102,7 +102,7 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Topic 6 gave us the tool: z = (M − μ) / σ&lt;sub&gt;M&lt;/sub&gt; says how far a mean is from μ]
 
-.box-inv-8.small[Today's new question: how weird must it be before I change my mind?]
+.box-8.small[Today's new question: how weird must it be before I change my mind?]
 
 .source[Artwork by Allison Horst, [allisonhorst.com](https://allisonhorst.com/everything-else).]
 
@@ -155,23 +155,23 @@ This is the thread of the course. If students remember one slide from this deck,
 
 # Step 1: State a null hypothesis
 
-.box-inv-1.small.sp-after-half[The null hypothesis, H&lt;sub&gt;0&lt;/sub&gt;, says that in the population there's no change, no difference or no relationship, or it names a specific value]
+.box-1.small.sp-after-half[The null hypothesis, H&lt;sub&gt;0&lt;/sub&gt;, says that in the population there's no change, no difference or no relationship, or it names a specific value]
 
-.box-1.small.sp-after-half[Our example: a reading test has μ = 100 and σ = 15. A school tries a new program with 10 students]
+.box-inv-1.small.sp-after-half[Our example: a reading test has μ = 100 and σ = 15. A school tries a new program with 10 students]
 
 .pull-left[
-.box-inv-1.medium[H&lt;sub&gt;0&lt;/sub&gt;: μ = 100]
+.box-1.medium[H&lt;sub&gt;0&lt;/sub&gt;: μ = 100]
 
-.center[The program changes nothing]
+.box-inv-1.small[The program changes nothing]
 ]
 
 .pull-right[
-.box-inv-1.medium[H&lt;sub&gt;1&lt;/sub&gt;: μ ≠ 100]
+.box-1.medium[H&lt;sub&gt;1&lt;/sub&gt;: μ ≠ 100]
 
-.center[The program changes the mean]
+.box-inv-1.small[The program changes the mean]
 ]
 
-.book-tag[H&lt;sub&gt;1&lt;/sub&gt; is the alternative hypothesis. It's everything H&lt;sub&gt;0&lt;/sub&gt; rules out]
+.box-inv-1.small[H&lt;sub&gt;1&lt;/sub&gt; is the alternative hypothesis. It's everything H&lt;sub&gt;0&lt;/sub&gt; rules out]
 
 ???
 
@@ -185,7 +185,7 @@ The numbers match the simulator's defaults on purpose.
 
 &lt;img src="07-hypothesis-testing_files/figure-html/pop-unknown-1.png" alt="Two normal curves of test scores with the same spread. The shaded curve, centered at 100, is what the null hypothesis says. A dashed curve centered at 113.4, labeled maybe, is one other possible population." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[Maybe the program really moved μ to 113.4. We can't see it]
+.box-1.small[Maybe the program really moved μ to 113.4. We can't see it]
 
 ???
 
@@ -263,7 +263,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-H&lt;sub&gt;0&lt;/sub&gt; is still true. With n = 10, about 5% of z-scores landed beyond ±1.96. Now each sample has 100 people. What share lands beyond ±1.96?
+H&lt;sub&gt;0&lt;/sub&gt; is still true. With n = 10, about 5% of z-scores landed beyond ±1.96. Now each sample has 100 people
+]
+
+.box-8.small[
+What share lands beyond ±1.96?
 ]
 
 .options[
@@ -362,13 +366,13 @@ This is the only sample a real researcher would see. Read panel 2 aloud: M = 105
 
 # Step 3: How far, in standard errors?
 
-.box-inv-6.small[First, the standard error]
+.box-6.small[First, the standard error]
 
 $$
 \sigma_M = \frac{\sigma}{\sqrt{n}} = \frac{15}{\sqrt{10}} = 4.74
 $$
 
-.box-inv-6.small[Then the test statistic: our mean sits 1.16 standard errors above what H&lt;sub&gt;0&lt;/sub&gt; says]
+.box-6.small[Then the test statistic: our mean sits 1.16 standard errors above what H&lt;sub&gt;0&lt;/sub&gt; says]
 
 $$
 z = \frac{M - \mu}{\sigma_M} = \frac{105.5 - 100}{4.74} = 1.16
@@ -384,7 +388,7 @@ The z-score is our *test statistic*: one number that says how far the sample is 
 
 &lt;img src="07-hypothesis-testing_files/figure-html/p-plot-1.png" alt="Standard normal curve. The area above z of 1.16 and the mirror area below minus 1.16 are shaded blue, 12.3% in each tail. Dashed lines mark the cutoffs at plus and minus 1.96, farther out than the shaded edges." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[The **p-value** is the probability of a mean at least this extreme, if H&lt;sub&gt;0&lt;/sub&gt; is true]
+.box-6.small[The **p-value** is the probability of a mean at least this extreme, if H&lt;sub&gt;0&lt;/sub&gt; is true]
 
 ???
 
@@ -578,7 +582,7 @@ Same settings, just a different draw. M = 113.5, z = 2.85, p = 0.004. Ask what t
 
 &lt;img src="07-hypothesis-testing_files/figure-html/decide-b-1.png" alt="Standard normal curve with both critical regions shaded red and labeled reject H0. A line marks our z of 2.85, inside the upper critical region." width="72%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[We'd write: the mean differs from 100, and it's **statistically significant** at the 5% level (p &lt; .05)]
+.box-3.small[We'd write: the mean differs from 100, and it's **statistically significant** at the 5% level (p &lt; .05)]
 
 ???
 
@@ -704,24 +708,24 @@ class: title title-8
 # Play it: Name that error
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[H&lt;sub&gt;0&lt;/sub&gt; is true, and you reject it]
+.box-inv-8.small[H&lt;sub&gt;0&lt;/sub&gt; is true, and you reject it]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[A program really works, but your small study maintains H&lt;sub&gt;0&lt;/sub&gt;]
+.box-inv-8.small[A program really works, but your small study maintains H&lt;sub&gt;0&lt;/sub&gt;]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[Lowering α from 0.05 to 0.01 makes this error rarer, and this other one more likely]
+.box-inv-8.small[Lowering α from 0.05 to 0.01 makes this error rarer, and this other one more likely]
 ]
 
-.box-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
+.box-inv-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
 
 ???
 
@@ -734,27 +738,27 @@ class: title title-8
 # Play it: Answers
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[**What is a Type 1 error?**]
+.box-inv-8.small[**What is a Type 1 error?**]
 
-.center[A false alarm]
+.box-inv-8.small[A false alarm]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[**What is a Type 2 error?**]
+.box-inv-8.small[**What is a Type 2 error?**]
 
-.center[A miss]
+.box-inv-8.small[A miss]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[**What are Type 1, then Type 2?**]
+.box-inv-8.small[**What are Type 1, then Type 2?**]
 
-.center[A stricter α means fewer alarms, and more misses]
+.box-inv-8.small[A stricter α means fewer alarms, and more misses]
 ]
 
 ???
@@ -770,13 +774,13 @@ class: title title-8
 .pull-left[
 .box-1.small[This Friday: Lab 4]
 
-Sampling distributions and the four steps. Bring a calculator and a laptop
+.box-inv-1.small[Sampling distributions and the four steps. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Over the weekend]
 
-Read sections 8-4 to 8-6. Tuesday we ask: what if H&lt;sub&gt;0&lt;/sub&gt; is false?
+.box-inv-6.small[Read sections 8-4 to 8-6. Tuesday we ask: what if H&lt;sub&gt;0&lt;/sub&gt; is false?]
 ]
 
 .box-3.small[The Problem Set for Chapter 7 is due Sunday, January 31 at 6 PM]
@@ -818,7 +822,7 @@ class: title title-5
 
 &lt;img src="07-hypothesis-testing_files/figure-html/pop-gap-1.png" alt="Two normal curves of test scores with the same spread, centered at 100 and at 113.4. An arrow between the two centers reads 13.4 points, or 0.89 SD." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-5.small[Suppose the program really works, and the true mean is 113.4]
+.box-5.small[Suppose the program really works, and the true mean is 113.4]
 
 ???
 
@@ -854,7 +858,7 @@ Cohen's d is a z-score for the effect: how far the true mean moved, in standard 
 
 &lt;img src="07-hypothesis-testing_files/figure-html/worlds-plain-1.png" alt="Two bell curves of sample means with n of 10. The H0 world is centered at 100 and the H1 world at 113.4. Dashed lines mark the critical values at 90.7 and 109.3, worked out under H0." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-5.small[Critical values come from the H&lt;sub&gt;0&lt;/sub&gt; world. Any mean past them gets "reject"]
+.box-5.small[Critical values come from the H&lt;sub&gt;0&lt;/sub&gt; world. Any mean past them gets "reject"]
 
 ???
 
@@ -870,7 +874,7 @@ A test doesn't know which world it's in. It just checks where M landed.
 
 .box-inv-5.small[**Power** is the chance of rejecting H&lt;sub&gt;0&lt;/sub&gt; when it's false. It's the opposite of a miss]
 
-.book-tag[Careful: β here is a probability. In regression, it will be a population slope]
+.box-inv-5.small[Careful: β here is a probability. In regression, it will be a population slope]
 
 ???
 
@@ -900,7 +904,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-The program works: μ = 113.4, so d = 0.89. We test it with n = 10 and α = 0.05, two-tailed. In what share of samples do we reject H&lt;sub&gt;0&lt;/sub&gt;?
+The program works: μ = 113.4, so d = 0.89. We test it with n = 10 and α = 0.05, two-tailed
+]
+
+.box-8.small[
+In what share of samples do we reject H&lt;sub&gt;0&lt;/sub&gt;?
 ]
 
 .options[
@@ -1257,13 +1265,13 @@ class: title title-4
 .pull-left[
 .box-4.small[I know my n]
 
-How small an effect can I detect with 80% power? This is the **minimal detectable effect**
+.box-inv-4.small[How small an effect can I detect with 80% power? This is the **minimal detectable effect**]
 ]
 
 .pull-right[
 .box-4.small[I know my effect]
 
-How many people do I need for 80% power? This is the **required sample size**
+.box-inv-4.small[How many people do I need for 80% power? This is the **required sample size**]
 ]
 
 ???
@@ -1276,7 +1284,7 @@ Both answers rest on one fact, which is on the next slide. Funders ask these que
 
 &lt;img src="07-hypothesis-testing_files/figure-html/why-280-1.png" alt="Two bell curves of sample means, centered at 100 and at 113.3. A line marks the critical value at 109.3. A bracket shows 1.96 standard errors from the H0 mean to the critical value, and 0.84 standard errors from the critical value to the H1 mean, for 2.80 in all." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-4.small[For 80% power, μ must sit 1.96 + 0.84 = 2.80 standard errors from 100]
+.box-4.small[For 80% power, μ must sit 1.96 + 0.84 = 2.80 standard errors from 100]
 
 ???
 
@@ -1293,7 +1301,7 @@ Both answers rest on one fact, which is on the next slide. Funders ask these que
 d = \frac{1.96 + 0.84}{\sqrt{n}}
 \]&lt;/div&gt;
 
-.center[With n = 10: 2.80 / √10 = **0.89**]
+.box-inv-4.small[With n = 10: 2.80 / √10 = **0.89**]
 ]
 
 .pull-right[
@@ -1303,10 +1311,10 @@ d = \frac{1.96 + 0.84}{\sqrt{n}}
 n = \left(\frac{1.96 + 0.84}{d}\right)^2
 \]&lt;/div&gt;
 
-.center[With d = 0.89: (2.80 / 0.89)² = **9.9**, so 10]
+.box-inv-4.small[With d = 0.89: (2.80 / 0.89)² = **9.9**, so&amp;nbsp;10]
 ]
 
-.box-inv-4.small[That's why n = 10 had 80% power for d = 0.89. These use d in SD units, so σ = 1]
+.box-4.small[That's why n = 10 had 80% power for d = 0.89. These use d in SD units, so σ = 1]
 
 ???
 
@@ -1432,13 +1440,13 @@ class: title title-8
 .pull-left[
 .box-8.small[Study A]
 
-You can test 25 students. What's the smallest effect you can detect? Is it realistic, by Kraft's table?
+.box-inv-8.small[You can test 25 students. What's the smallest effect you can detect? Is it realistic, by Kraft's table?]
 ]
 
 .pull-right[
 .box-8.small[Study B]
 
-You expect Kraft's median effect, d = 0.10. How many students do you need?
+.box-inv-8.small[You expect Kraft's median effect, d = 0.10. How many students do you need?]
 ]
 
 .box-inv-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote]
@@ -1458,20 +1466,20 @@ class: title title-8
 .pull-left[
 .box-8.small[Study A]
 
-2.80 / √25 = **0.56** SD
+.box-inv-8.small[2.80 / √25 = **0.56** SD]
 
-That's above the 90th percentile of all studies in Kraft's table. This study would miss most real programs
+.box-inv-8.small[That's above the 90th percentile of all studies in Kraft's table. This study would miss most real programs]
 ]
 
 .pull-right[
 .box-8.small[Study B]
 
-(2.80 / 0.10)² = **784** students
+.box-inv-8.small[(2.80 / 0.10)² = **784** students]
 
-Realistic effects need big samples
+.box-inv-8.small[Realistic effects need big samples]
 ]
 
-.box-inv-8.small[Small studies mostly find nothing, and when they do find something, it tends to be overstated]
+.box-8.small[Small studies mostly find nothing, and when they do find something, it tends to be overstated]
 
 .source[Effects: Kraft (2020), *Educational Researcher*, 49(4).]
 
@@ -1508,13 +1516,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Thursday]
 
-Read sections 9-1, 9-2 and 9-4 on the t-test, for when σ is unknown
+.box-inv-1.small[Read sections 9-1, 9-2 and 9-4 on the t-test, for when σ is unknown]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 5]
 
-Power and the one-sample t-test. Bring a calculator and a laptop
+.box-inv-6.small[Power and the one-sample t-test. Bring a calculator and a laptop]
 ]
 
 .box-3.small[The Problem Set for Chapter 8 is due Sunday, February 7 at 6 PM. The midterm is Tuesday, February 16]
@@ -1558,13 +1566,6 @@ Power and the one-sample t-test. Bring a calculator and a laptop
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.5em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

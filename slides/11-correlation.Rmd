@@ -257,7 +257,7 @@ ggplot(features, aes(x = x, y = y)) +
         panel.border = element_rect(fill = NA, color = "#c9d1d9"))
 ```
 
-.box-inv-1.small[Which way does it go? Is it straight? How closely do the dots follow it?]
+.box-1.small[Which way does it go? Is it straight? How closely do the dots follow it?]
 
 .source[Made-up data.]
 
@@ -376,7 +376,7 @@ both %>%
   theme_slides()
 ```
 
-.box-inv-1.small[Same tests, `r nrow(narrow)` students. We can only speak for the range we observed]
+.box-1.small[Same tests, `r nrow(narrow)` students. We can only speak for the range we observed]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -406,7 +406,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-A scatter plot has `r sim_small` points and r = `r fmt(sim_r)`. We add one new point: far to the right, and near the bottom. What happens to r?
+A scatter plot has `r sim_small` points and r = `r fmt(sim_r)`
+]
+
+.box-8.small[
+We add one new point: far to the right, and near the bottom. What happens to r?
 ]
 
 .options[
@@ -528,7 +532,7 @@ ggplot(ghost_dots, aes(x = X, y = Y)) +
   theme_slides(18)
 ```
 
-.box-inv-1.small[The same made-up student flips the sign for 8 students, and barely touches the `r all$n`. Outliers matter less as n grows]
+.box-1.small[The same made-up student flips the sign for 8 students, and barely touches the `r all$n`. Outliers matter less as n grows]
 
 .source[One made-up student added. Other data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -543,21 +547,21 @@ The same lesson as the simulator, on our own students. Only the diamond is inven
 .pull-left[
 .box-1.medium[Prediction]
 
-<div class="hand">Baseline scores can flag who may need help, whatever the reason</div>
+.box-inv-1.small[Baseline scores can flag who may need help, whatever the reason]
 
 .box-1.medium[Reliability]
 
-<div class="hand">The same test, given twice, should give similar scores</div>
+.box-inv-1.small[The same test, given twice, should give similar scores]
 ]
 
 .pull-right[
 .box-1.medium[Validity]
 
-<div class="hand">A new math test should correlate with an established one</div>
+.box-inv-1.small[A new math test should correlate with an established one]
 
 .box-1.medium[Testing theories]
 
-<div class="hand">A theory says two things go together. Do they?</div>
+.box-inv-1.small[A theory says two things go together. Do they?]
 ]
 
 ???
@@ -631,7 +635,7 @@ ggplot(eight$d, aes(x = X, y = Y)) +
   theme_slides()
 ```
 
-.box-inv-6.small[Multiply each student's two deviations. Same side of both means gives a positive product]
+.box-6.small[Multiply each student's two deviations. Same side of both means gives a positive product]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -655,7 +659,7 @@ bind_rows(sp_rows, sp_sum) %>%
   kable(format = "html", escape = FALSE, align = "c", table.attr = 'class="deck-table tight sp-table"')
 ```
 
-.book-tag[Shortcut: SP = ΣXY − (ΣX)(ΣY) / n = `r format(sum(eight$d$X * eight$d$Y), big.mark = ",")` − (`r sum(eight$d$X)` × `r sum(eight$d$Y)`) / `r eight$n` = `r fmt(eight$sp, 0)`]
+.box-6.small[Shortcut: SP = ΣXY − (ΣX)(ΣY) / n = `r format(sum(eight$d$X * eight$d$Y), big.mark = ",")` − (`r sum(eight$d$X)` × `r sum(eight$d$Y)`) / `r eight$n` = `r fmt(eight$sp, 0)`]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -698,7 +702,7 @@ SP alone depends on the scale: score the tests out of 100, and SP grows. Dividin
 # r² is the share we can predict
 
 .pull-left[
-.box-inv-6.small[Our 8 students: r = `r fmt(eight$r, 3)`]
+.box-6.small[Our 8 students: r = `r fmt(eight$r, 3)`]
 
 ```{r share-8, fig.width=5.4, fig.height=2.3, out.width="92%", fig.alt=paste0("Two circles, for baseline and endline scores, that overlap in ", pct(eight$r^2, 1), " of each circle's area.")}
 shared_variance(eight$r^2, "Baseline", "Endline", pct(eight$r^2, 1))
@@ -706,7 +710,7 @@ shared_variance(eight$r^2, "Baseline", "Endline", pct(eight$r^2, 1))
 ]
 
 .pull-right[
-.box-inv-6.small[All `r all$n` students: r = `r fmt(all$r, 3)`]
+.box-6.small[All `r all$n` students: r = `r fmt(all$r, 3)`]
 
 ```{r share-all, fig.width=5.4, fig.height=2.3, out.width="92%", fig.alt=paste0("Two circles, for baseline and endline scores, that overlap in ", pct(all$r^2, 1), " of each circle's area.")}
 shared_variance(all$r^2, "Baseline", "Endline", pct(all$r^2, 1))
@@ -926,7 +930,7 @@ tribble(
 
 .box-inv-3.small.sp-after-half[Eight students: t(`r eight_t$df`) = `r fmt(eight_t$t)`, `r p_text(eight_t$p)`, r = `r fmt(eight$r)`]
 
-.box-3.small[All `r all$n`: t(`r all$df`) = `r fmt(all$t)`, `r p_text(all$p)`, r = `r fmt(all$r)`, 95% CI [`r fmt(all_ci[1])`, `r fmt(all_ci[2])`]]
+.box-inv-3.small[All `r all$n`: t(`r all$df`) = `r fmt(all$t)`, `r p_text(all$p)`, r = `r fmt(all$r)`, 95% CI [`r fmt(all_ci[1])`, `r fmt(all_ci[2])`]]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -999,9 +1003,11 @@ class: title title-8
 
 .box-8.small.sp-after-half[Test H₀: ρ = 0 with α = 0.05 and two tails. The cutoff is t(`r fifth_t$df`) = ±`r fmt(fifth_t$crit, 3)`]
 
-.box-inv-8.small.sp-after-half[Find σ̂<sub>r</sub> and t, then decide. Work alone, compare with a neighbor, then vote with hands]
+.box-8.small.sp-after-half[Find σ̂<sub>r</sub> and t, then decide]
 
-.box-inv-8.small[This r is bigger than the `r fmt(all$r)` from all `r all$n`. Does that make it easier to reject?]
+.box-8.small.sp-after-half[This r is bigger than the `r fmt(all$r)` from all `r all$n`. Does that make it easier to reject?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then vote with hands]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1087,13 +1093,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, March 4: Topic 12]
 
-Regression: the line. Read the first part of section 14-6
+.box-inv-1.small[Regression: the line. Read the first part of section 14-6]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 5: Lab 9]
 
-Correlation and regression. Bring a calculator and a laptop
+.box-inv-6.small[Correlation and regression. Bring a calculator and a laptop]
 ]
 
 .box-3.small[The Problem Set for Chapter 14 is due Sunday, March 7 at 6 PM]
@@ -1184,13 +1190,6 @@ Correlation and regression. Bring a calculator and a laptop
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

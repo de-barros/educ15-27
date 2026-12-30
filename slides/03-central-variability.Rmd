@@ -177,27 +177,27 @@ Ask: which single number would you report? 12, because it's the tallest bar? Why
 # Three ways to name a "typical" value
 
 .pull-left-3[
-.box-inv-1.medium[Mode]
+.box-1.medium[Mode]
 
-The most frequent value
+.box-inv-1.small[The most frequent value]
 
-Find the value that occurs most often
+.box-inv-1.small[Find the value that occurs most often]
 ]
 
 .pull-middle-3[
-.box-inv-1.medium[Median]
+.box-1.medium[Median]
 
-The midpoint of a distribution
+.box-inv-1.small[The midpoint of a distribution]
 
-Rank the scores and take the middle one. With an even number, average the middle two
+.box-inv-1.small[Rank the scores and take the middle one. With an even number, average the middle two]
 ]
 
 .pull-right-3[
-.box-inv-1.medium[Mean]
+.box-1.medium[Mean]
 
-The average, or the balance point
+.box-inv-1.small[The average, or the balance point]
 
-Add up all the scores, then divide by how many there are
+.box-inv-1.small[Add up all the scores, then divide by how many there are]
 ]
 
 ---
@@ -209,15 +209,15 @@ $$
 $$
 
 .pull-left[
-.box-inv-1.small[Population]
+.box-1.small[Population]
 
-**μ** is the mean of everyone we care about. There are **N** of them
+.box-inv-1.small[**μ** is the mean of everyone we care about. There are **N** of them]
 ]
 
 .pull-right[
-.box-inv-1.small[Sample]
+.box-1.small[Sample]
 
-**M** is the mean of the **n** people we observed. It estimates μ
+.box-inv-1.small[**M** is the mean of the **n** people we observed. It estimates μ]
 ]
 
 .box-1.small[Greek means population. A Latin letter or a hat means an estimate]
@@ -270,7 +270,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Five students scored `r paste(sort(five_a), collapse = ", ")`. Their mean is `r fmt(mean(five_a), 1)` and their median is `r median(five_a)`. Suppose one 13 becomes a perfect 35. What happens?
+Five students scored `r paste(sort(five_a), collapse = ", ")`. Their mean is `r fmt(mean(five_a), 1)` and their median is `r median(five_a)`
+]
+
+.box-8.small[
+Suppose one 13 becomes a perfect 35. What happens?
 ]
 
 .options[
@@ -366,7 +370,7 @@ ggplot(shapes, aes(x = x, y = y)) +
 .dog[![Cartoon dog lying down, with a long tail stretching to the right](img/dog-tail-right.png)]
 ]
 
-.box-inv-6.small[Our math scores are almost symmetric, so all three agreed]
+.box-6.small[Our math scores are almost symmetric, so all three agreed]
 
 .source[Dogs: Jawlik, *Statistics from A to Z: Confusing Concepts Clarified* (Wiley, 2016).]
 
@@ -405,7 +409,7 @@ ggplot(curves, aes(x = x, y = y)) +
   theme(axis.text = element_blank(), panel.grid = element_blank())
 ```
 
-.box-inv-6.small[The mean gets pulled toward the tail. That's the perfect score you just saw]
+.box-6.small[The mean gets pulled toward the tail. That's the perfect score you just saw]
 
 ---
 
@@ -479,7 +483,7 @@ score_pct %>%
   theme_slides()
 ```
 
-.box-inv-6.small[IQR = `r score_q[2]` − `r score_q[1]` = `r diff(score_q)` points. One extreme student can't move it]
+.box-6.small[IQR = `r score_q[2]` − `r score_q[1]` = `r diff(score_q)` points. One extreme student can't move it]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -507,21 +511,21 @@ class: title title-8
 # Try it: Answer
 
 .pull-left-3[
-.box-inv-8.medium[Mean]
+.box-8.medium[Mean]
 
-.center[(`r paste(five, collapse = " + ")`) / 5 = **`r fmt(five_mean, 1)`**]
+.box-inv-8.small[(`r paste(five, collapse = " + ")`) / 5 = **`r fmt(five_mean, 1)`**]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[Median]
+.box-8.medium[Median]
 
-.center[In order: `r paste(sort(five), collapse = ", ")`. The middle one is **`r median(five)`**]
+.box-inv-8.small[In order: `r paste(sort(five), collapse = ", ")`. The middle one is **`r median(five)`**]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[Range]
+.box-8.medium[Range]
 
-.center[`r max(five)` − `r min(five)` = **`r max(five) - min(five)`**]
+.box-inv-8.small[`r max(five)` − `r min(five)` = **`r max(five) - min(five)`**]
 ]
 
 ---
@@ -588,7 +592,7 @@ ggplot(score_pct, aes(x = score, y = pct)) +
   theme_slides()
 ```
 
-.box-inv-3.small[A small sample rarely catches the extreme scores, so it tends to look less spread out than its population]
+.box-3.small[A small sample rarely catches the extreme scores, so it tends to look less spread out than its population]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -646,7 +650,7 @@ ggplot(est, aes(x = value)) +
   theme_slides(18)
 ```
 
-.box-inv-8.small[SS / n tends to be too small, though `r round(100 * share_over)`% of samples still overshoot. Dividing by n − 1 lands on target on average]
+.box-8.small[SS / n tends to be too small, though `r round(100 * share_over)`% of samples still overshoot. Dividing by n&nbsp;−&nbsp;1 lands on target on average]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -669,7 +673,7 @@ $$
 
 .pull-left[
 .box-inv-3.small[
-The hat says this is an estimate. n − 1 is called the *degrees of freedom*
+The hat says this is an estimate. n&nbsp;−&nbsp;1 is called the *degrees of freedom*
 ]
 ]
 
@@ -726,13 +730,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Thursday]
 
-Read Chapter 5
+.box-inv-1.small[Read Chapter 5]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 2]
 
-Bring a calculator and a laptop. It includes a 15-minute individual check
+.box-inv-6.small[Bring a calculator and a laptop. It includes a 15-minute individual check]
 ]
 
 .box-3.small[The Problem Set for Chapter 5 is due Sunday at 6 PM]
@@ -743,7 +747,7 @@ class: title title-3
 
 # Bonus: A faster way to compute SS
 
-.small[Start from the definition, multiply out the square, and use μ = ΣX / N:]
+.box-inv-3.small[Start from the definition, multiply out the square, and use μ = ΣX / N]
 
 $$
 SS = \sum (X - \mu)^2 = \sum X^2 - 2\mu \sum X + N\mu^2
@@ -753,7 +757,7 @@ $$
 SS = \sum X^2 - \frac{(\sum X)^2}{N}
 $$
 
-.box-inv-3.small[This needs no deviations, so it's quicker with a calculator]
+.box-3.small[This needs no deviations, so it's quicker with a calculator]
 
 ```{css, echo=FALSE}
 /* Images sit under the title. These heights leave room for a source line */
@@ -800,13 +804,6 @@ $$
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

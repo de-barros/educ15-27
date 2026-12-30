@@ -4,7 +4,7 @@
     <title>Regression: is the slope real?</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -139,7 +139,7 @@ class: title title-1
 
 &lt;img src="13-regression-inference_files/figure-html/swing-plot-1.png" alt="The scatter plot of 539 students in pale dots, with baseline math on the horizontal axis and endline math on the vertical axis. A thick red line shows their slope of 0.76. Thirty thin lines, one from each random sample of 8 students, cross it at many angles. Some are nearly flat, and others are much steeper." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[Treat our 539 students as a population. Each sample of 8 gets its own line]
+.box-1.small[Treat our 539 students as a population. Each sample of 8 gets its own line]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -186,7 +186,7 @@ The samples are drawn by computer, with replacement, and the dots are nudged.
 
 .box-inv-1.small[A population line uses plain numbers, such as Y = 2.00 + 0.50X, so β = 0.50 here]
 
-.book-tag[Careful: in Topic 7, β was the Type 2 error rate. Here it's a slope. Same letter, different job]
+.box-inv-1.small[Careful: in Topic 7, β was the Type 2 error rate. Here it's a slope. Same letter, different job]
 
 ???
 
@@ -272,7 +272,7 @@ Panel 3's axis fits itself to each preset, so read its numbers before comparing 
 
 &lt;img src="13-regression-inference_files/figure-html/pile-plot-1.png" alt="Histogram of b across 20,000 samples of 8 students, drawn from all 539. It's centered on 0.76, the slope of all students, and most values fall between −0.48 and 1.87. A dark blue line at 2.25, the slope of our 8 students, sits far out in the right tail." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[The middle 95% runs from −0.48 to 1.87, and only 0.9% of samples reach 2.25. The SD of this pile is the standard error of b]
+.box-1.small[The middle 95% runs from −0.48 to 1.87, and only 0.9% of samples reach 2.25. The SD of this pile is the standard error of b]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -304,7 +304,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Two studies draw 30 Mindspark students, again and again. Study A takes any baseline score. Study B takes only baseline scores from 8 to 14. Whose b bounces more from sample to sample?
+Two studies draw 30 Mindspark students, again and again. Study A takes any baseline score. Study B takes only baseline scores from 8 to 14
+]
+
+.box-8.small[
+Whose b bounces more from sample to sample?
 ]
 
 .options[
@@ -367,7 +371,7 @@ class: title title-8
 
 &lt;img src="13-regression-inference_files/figure-html/band-plot-1.png" alt="Two histograms of b across 5,000 samples of 30 students, on the same axis. With any baseline score, b stays in a narrow pile around 0.8, with an SD of 0.24. With baseline scores from 8 to 14, the pile is more than twice as wide, with an SD of 0.53." width="90%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-8.small[Same number of students. The only change is how far apart they are on X]
+.box-8.small[Same number of students. The only change is how far apart they are on X]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -720,10 +724,12 @@ class: title title-8
 .pull-right[
 .box-8.small.sp-after-half[Test H₀: β = 0 with α = 0.05 and two tails. The cutoff is t(7) = ±2.365]
 
-.box-inv-8.small[Find MS&lt;sub&gt;residual&lt;/sub&gt;, then σ̂&lt;sub&gt;b&lt;/sub&gt;, then t. Then decide]
+.box-8.small[Find MS&lt;sub&gt;residual&lt;/sub&gt;, then σ̂&lt;sub&gt;b&lt;/sub&gt;, then t. Then decide]
 ]
 
-.box-inv-8.small[First, predict: Topic 11 tested these students' r. What will t be today? Then work alone, compare with a neighbor, and vote with hands: reject or maintain?]
+.box-8.small.sp-after-half[First, predict: Topic 11 tested these students' r. What will t be today?]
+
+.box-inv-8.small[Then work alone, compare with a neighbor, and vote with hands: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1062,7 +1068,7 @@ class: title title-8
 ]
 ]
 
-.box-8.small[Answer with a neighbor, as a question. Nothing is scored]
+.box-inv-8.small[Answer with a neighbor, as a question. Nothing is scored]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1205,13 +1211,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, March 11: Topic 14]
 
-Regression: groups and interactions. Read section 13-1
+.box-inv-1.small[Regression: groups and interactions. Read section 13-1]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 12: Lab 10]
 
-Quiz: final review. Bring a calculator and your questions
+.box-inv-6.small[Quiz: final review. Bring a calculator and your questions]
 ]
 
 .box-3.small[Friday, March 19: the final exam, 10:30 AM to 12:30 PM]
@@ -1276,13 +1282,6 @@ Quiz: final review. Bring a calculator and your questions
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

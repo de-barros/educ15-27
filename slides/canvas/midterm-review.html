@@ -4,7 +4,7 @@
     <title>Midterm review</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4845,6 +4845,81 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 .section-title-4 .remark-slide-number,
 .section-title-7 .remark-slide-number,
 .section-title-8 .remark-slide-number { color: #ffffff; }
+
+/* Live polls: the question on the left, and a QR code on the right that's big
+   enough to scan from the back of the room. The button under it is Andy's */
+.poll-slide .poll-respond,
+.poll-slide .poll-bar {
+  float: right;
+  clear: right;
+  width: 320px;
+  text-align: center;
+}
+
+.poll-respond { font-size: 0.75em; line-height: 1.2; }
+.poll-respond p { margin: 0; }
+.poll-respond .hand { display: block; font-size: 1.7em; transform: rotate(-2deg); }
+/* The code itself is 290px wide. The rest is the white border that scanners need */
+.poll-respond img { display: block; width: 383px; height: 383px; max-width: none; margin: -16px -31px -20px; }
+.poll-respond a { color: #1f4470; font-weight: 700; text-decoration: underline; }
+
+.poll-bar { font-size: 0.55em; margin-top: 0.7em; }
+
+.poll-btn {
+  display: inline-block;
+  background-color: #0078C8;
+  color: white !important;
+  padding: 0.25em 0.8em;
+  border-radius: 6px;
+  text-decoration: none;
+}
+
+.poll-btn:hover { background-color: #005C99; }
+
+.poll-slide .box-8,
+.poll-slide .box-inv-8,
+.poll-slide .options {
+  width: calc(100% - 360px);
+  margin-left: 0;
+  margin-right: 0;
+}
+
+.poll-slide .box-8,
+.poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
+
+/* An answer that wraps lines up with its text, not with its letter */
+.poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
+.poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
   </head>
   <body>
@@ -5075,13 +5150,13 @@ class: title title-8
 
 # Practice 1: Answers c and d
 
-.box-8.medium.sp-after-half[z = (14 − 10) / 3.29 = 1.22]
+.box-inv-8.small.sp-after-half[**c.** z = (14 − 10) / 3.29 = **1.22**]
 
-.box-inv-8.small.sp-after-half[The 14 sits 1.22 standard deviations above the mean of these six]
+.box-8.small.sp-after-half[The 14 sits 1.22 standard deviations above the mean of these six]
 
-.box-inv-8.small.sp-after-half[**Math score:** ratio. A score of 0 means no answers right]
+.box-inv-8.small.sp-after-half[**d.** Math score: ratio. A score of 0 means no answers right]
 
-.box-inv-8.small[**Center:** nominal. It's a name, with no order]
+.box-inv-8.small[**d.** Center: nominal. It's a name, with no order]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5456,7 +5531,7 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Make your own notes: you can bring them, so build one page per topic]
 
-.box-8.small[Practise with the tables we attach: z first, then t]
+.box-inv-8.small[Practice with the tables we attach: z first, then t]
 
 &lt;div class="we-are-here"&gt;&lt;span class="hand"&gt;You've&lt;br&gt;got this!&lt;/span&gt;&lt;img src="data:,asset-1" alt="Peter the Anteater, UC Irvine's mascot, pointing up"&gt;&lt;/div&gt;
 
@@ -5473,13 +5548,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, February 12: Lab 6]
 
-Quiz, as midterm review. Bring a calculator and your questions
+.box-inv-1.small[Quiz, as midterm review. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Tuesday, February 16]
 
-The midterm, in class. Bring a calculator and your notes
+.box-inv-6.small[The midterm, in class. Bring a calculator and your notes]
 ]
 
 .box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9]

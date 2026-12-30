@@ -263,7 +263,7 @@ ggplot(endline_groups, aes(x = after, linetype = group, fill = group, color = gr
   theme(panel.grid = element_blank(), axis.text.y = element_blank())
 ```
 
-.box-inv-1.small[The gap is `r fmt(end$M1)` − `r fmt(end$M2)` = **`r fmt(end$gap)` points**. Could that be sampling error?]
+.box-1.small[The gap is `r fmt(end$M1)` − `r fmt(end$M2)` = **`r fmt(end$gap)` points**. Could that be sampling error?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -301,7 +301,7 @@ Each step is the same idea. Panel 3 tells us how unexpected panel 2's number is.
 ```{r sim-one-draw, results="asis"}
 sim_frame(
   alt = "Simulator at step 4 with one sample of ten people drawn from each of two populations. Panel 1 shows two identical normal populations with a mean of 16 and an SD of 5.8. Panel 2 shows the two samples and the difference in their means. Panel 3 holds one dot for that difference.",
-  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "raw", draws = 1, seed = 15, height = 505
+  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "raw", draws = 1, seed = 15, height = 492
 )
 ```
 
@@ -359,7 +359,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-H₀ is true, with σ = `r sim_sd` and n = `r sim_n` in each group. One group's mean typically falls `r fmt(se_one)` points from its μ. How far does the gap M₁ − M₂ typically fall from 0?
+H₀ is true, with σ = `r sim_sd` and n = `r sim_n` in each group. One group's mean typically falls `r fmt(se_one)` points from its μ
+]
+
+.box-8.small[
+How far does the gap M₁ − M₂ typically fall from 0?
 ]
 
 .options[
@@ -422,7 +426,7 @@ class: title title-1
 ```{r sim-many-null, results="asis"}
 sim_frame(
   alt = "Simulator at step 4 with 551 pairs of samples of ten and no true difference. Panel 3 shows the differences in means stacked in a bell shape centered on zero, with most between about minus 6 and 6.",
-  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "raw", draws = 551, seed = 15, height = 505
+  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "raw", draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -465,7 +469,7 @@ This is why two groups need more people than one. To get the same standard error
 ```{r sim-effect, results="asis"}
 sim_frame(
   alt = paste0("Simulator at step 4 with 551 pairs of samples of ten, with group means of ", fmt(sim_treat, 1), " and ", sim_control, ". The stack of differences in panel 3 is centered at about 2.7, not zero, but it still overlaps zero a lot."),
-  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, d = sim_d, view = "raw", draws = 551, seed = 15, height = 505
+  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, d = sim_d, view = "raw", draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -494,7 +498,7 @@ class: title title-6
 ```{r sim-hidden, results="asis"}
 sim_frame(
   alt = "Simulator at step 4 in the t view with panel 1 greyed out and marked with a question mark. Panel 2 shows one sample from each group with a t-score. Panel 3 stacks t-scores along a t curve with 18 degrees of freedom.",
-  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "stat", hide = 1, draws = 551, seed = 15, height = 505
+  step = 4, n = sim_n, mu = sim_control, sd = sim_sd, view = "stat", hide = 1, draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -603,11 +607,13 @@ class: title title-8
 
 # Try it: `r small$n1 + small$n2` fifth graders
 
-.box-inv-8.small.sp-after-half[Mindspark group: n = `r small$n1`, M = `r fmt(small$M1)`, SS = `r fmt(small$SS1)`. Control group: n = `r small$n2`, M = `r fmt(small$M2)`, SS = `r fmt(small$SS2)`]
+.box-inv-8.small.sp-after-half[Mindspark group: n = `r small$n1`, M = `r fmt(small$M1)`, SS = `r fmt(small$SS1)`<br>Control group: n = `r small$n2`, M = `r fmt(small$M2)`, SS = `r fmt(small$SS2)`]
 
 .box-8.small.sp-after-half[Find the pooled variance σ̂²<sub>p</sub>, then the standard error σ̂<sub>M₁−M₂</sub>]
 
-.box-inv-8.small[Is σ̂²<sub>p</sub> nearer `r fmt(small$var1)` or `r fmt(small$var2)`, the two groups' own estimates? Why? Work alone, compare with a neighbor, then we vote]
+.box-8.small[Is σ̂²<sub>p</sub> nearer `r fmt(small$var1)` or `r fmt(small$var2)`, the two groups' own estimates? Why?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -690,7 +696,7 @@ tribble(
 
 .box-inv-3.small[Standard error: σ̂<sub>M₁−M₂</sub> = √(`r fmt(end$pooled)` / `r end$n1` + `r fmt(end$pooled)` / `r end$n2`) = **`r fmt(end$se)`**]
 
-.box-3.small[Compute t: (`r fmt(end$M1)` − `r fmt(end$M2)`) / `r fmt(end$se)` = **`r fmt(end$t)`**]
+.box-inv-3.small[Compute t: (`r fmt(end$M1)` − `r fmt(end$M2)`) / `r fmt(end$se)` = **`r fmt(end$t)`**]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -814,9 +820,11 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Students at the Govindpuri center. Mindspark: n = `r center$n1`, M = `r fmt(center$M1)`, SS = `r fmt(center$SS1, 1)`. Control: n = `r center$n2`, M = `r fmt(center$M2)`, SS = `r fmt(center$SS2, 1)`]
 
-.box-8.small.sp-after-half[H₀: μ₁ − μ₂ = 0. α = 0.05, two tails. The cutoff is t(`r center$df`) = ±`r fmt(center$crit, 3)`]
+.box-inv-8.small.sp-after-half[H₀: μ₁ − μ₂ = 0. α = 0.05, two tails. The cutoff is t(`r center$df`) = ±`r fmt(center$crit, 3)`]
 
-.box-inv-8.small[Find t and g, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find t and g, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -856,11 +864,19 @@ class: title title-8
 
 # Before Tuesday
 
-.box-inv-8.medium.sp-after-half[Friday, February 19: Lab 7, two samples. Bring a calculator and a laptop]
+.pull-left[
+.box-1.small[Friday, February 19: Lab 7]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 21 at 6 PM: Problem Set for Chapter 10]
+.box-inv-1.small[Two samples. Bring a calculator and a laptop]
+]
 
-.box-8.medium[Read Chapter 11 for Tuesday. What if the same people take the test twice?]
+.pull-right[
+.box-6.small[Sunday, February 21 at 6 PM]
+
+.box-inv-6.small[The Problem Set for Chapter 10 is due]
+]
+
+.box-3.small[For Tuesday, read Chapter 11. What if the same people take the test twice?]
 
 ???
 
@@ -914,7 +930,7 @@ class: title title-5
 .pull-right[
 .box-5.medium[Paired scores]
 
-.box-inv-5.small[The same people, before and after 👩🏻 👩🏻]
+.box-inv-5.small[Same people, before and after 👩🏻 👩🏻]
 
 .box-inv-5.small[Two scores per person]
 
@@ -1002,7 +1018,7 @@ That's an enormous t. Hold on to it. Is `r fmt(gain_t$M)` points what Mindspark 
 ```{r sim-paired, results="asis"}
 sim_frame(
   alt = "Simulator at step 3b with one sample of ten people. Panel 1 shows before and after distributions. Panel 2 links each person's before and after scores with a line and reports the mean gain and a t-score. Panel 3 holds one dot at that t.",
-  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.5, d = 1.56, draws = 1, seed = 15, height = 505
+  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.5, d = 1.56, draws = 1, seed = 15, height = 492
 )
 ```
 
@@ -1023,9 +1039,11 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Gains: `r paste(five$gain, collapse = ", ")`. So M = `r fmt(five_test$M, 1)` and SS = `r fmt(five_test$SS, 1)`]
 
-.box-8.small.sp-after-half[H₀: μ = 0. α = 0.05, two tails. The cutoff is t(`r five_test$df`) = ±`r fmt(five_test$crit, 3)`]
+.box-inv-8.small.sp-after-half[H₀: μ = 0. α = 0.05, two tails. The cutoff is t(`r five_test$df`) = ±`r fmt(five_test$crit, 3)`]
 
-.box-inv-8.small[Find σ̂, σ̂<sub>M</sub> and t, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find σ̂, σ̂<sub>M</sub> and t, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1084,7 +1102,7 @@ ggplot(some, aes(x = when, y = score, group = st_id)) +
   theme_slides()
 ```
 
-.box-inv-7.small[A gain takes each student's own starting level out of the picture]
+.box-7.small[A gain takes each student's own starting level out of the picture]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1178,7 +1196,7 @@ class: title title-8
 ```{r sim-rho-low, results="asis"}
 sim_frame(
   alt = "Simulator at step 3b with 551 samples of ten people, a correlation of 0.5 and a mean gain of 2.5. The pile of t-scores in panel 3 sits a little to the right of zero, with many below the upper cutoff.",
-  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.5, d = 0.5, draws = 551, seed = 15, height = 505
+  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.5, d = 0.5, draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -1197,7 +1215,7 @@ class: title title-8
 ```{r sim-rho-high, results="asis"}
 sim_frame(
   alt = "Simulator at step 3b with 551 samples of ten people, a correlation of 0.9 and a mean gain of 2.5. The pile of t-scores in panel 3 sits well to the right of zero, with most beyond the upper cutoff.",
-  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.9, d = round(2.5 / gain_sd(0.9), 3), draws = 551, seed = 15, height = 505
+  step = "3p", n = sim_n, mu = sim_before, sd = sim_sd_pair, rho = 0.9, d = round(2.5 / gain_sd(0.9), 3), draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -1316,7 +1334,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Control students lost the lottery, and had no Mindspark during those 4.5 months. On average, how much did their math scores rise?
+Control students lost the lottery, and had no Mindspark during those 4.5 months
+]
+
+.box-8.small[
+On average, how much did their math scores rise?
 ]
 
 .options[
@@ -1569,7 +1591,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause it?]
 
-.center[**Needs a comparison**]
+.box-inv-3.small[**Needs a comparison**]
 ]
 
 ???
@@ -1605,13 +1627,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, February 25: Topic 10]
 
-ANOVA. Read sections <span style="white-space: nowrap;">12-1 to 12-4</span> and 12-6, and the start of 12-5
+.box-inv-1.small[ANOVA. Read sections <span style="white-space: nowrap;">12-1 to 12-4</span> and 12-6, and the start of 12-5]
 ]
 
 .pull-right[
 .box-6.small[Friday, February 26: Lab 8]
 
-A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop
+.box-inv-6.small[A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop]
 ]
 
 .box-3.small[Sunday, February 28, 6 PM: Chapters 11 and 12 are due in MindTap]
@@ -1655,13 +1677,6 @@ A 15-minute individual check on two samples, then gains and ANOVA. Bring a calcu
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

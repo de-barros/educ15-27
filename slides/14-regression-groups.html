@@ -4,7 +4,7 @@
     <title>Regression: groups and interactions</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -390,9 +390,9 @@ class: title title-8
 
 &lt;div class="r-output"&gt;&lt;div&gt;lm(formula = endline&amp;#95;math ~ treat, data = chhatarpur)           &lt;/div&gt;&lt;div&gt;            Estimate Std. Error t value Pr(&amp;gt;|t|)                &lt;/div&gt;&lt;div&gt;(Intercept)  18.3514     0.6836   26.85   &amp;lt;2e&amp;#45;16 &amp;#42;&amp;#42;&amp;#42;            &lt;/div&gt;&lt;div&gt;treat         1.6032     0.9956    1.61     0.11                &lt;/div&gt;&lt;div&gt;Residual standard error: 5.88 on 138 degrees of freedom         &lt;/div&gt;&lt;div&gt;Multiple R&amp;#45;squared:  0.01844, Adjusted R&amp;#45;squared:  0.01133      &lt;/div&gt;&lt;/div&gt;
 
-.box-8.small.sp-after-half[These are Chhatarpur's 140 students, with treat = 0 or 1. Find the control mean, the Mindspark mean and F]
+.box-8.small.sp-after-half[These are Chhatarpur's 140 students, with treat = 0 or 1. Find the control mean, the Mindspark mean and F. Then decide with α = 0.05]
 
-.box-inv-8.small[Then decide with α = 0.05. Work alone, compare with a neighbor, then vote with hands: reject or maintain?]
+.box-inv-8.small[Work alone, compare with a neighbor, then vote with hands: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -411,7 +411,7 @@ class: title title-8
 ]
 
 .pull-middle-3[
-.box-inv-8.small[Mindspark mean: a + b = **19.95**]
+.box-inv-8.small[Mindspark mean:&lt;br&gt;a + b = **19.95**]
 ]
 
 .pull-right-3[
@@ -616,7 +616,7 @@ We skip the two-factor partition of SS on purpose. With unequal group sizes it i
 
 # Each coefficient compares two groups
 
-&lt;div class="r-output"&gt;&lt;div&gt;lm(formula = endline&amp;#95;math ~ treat &amp;#42; female, data = mindspark)   &lt;/div&gt;&lt;div&gt;             Estimate Std. Error t value Pr(&amp;gt;|t|)               &lt;/div&gt;&lt;div&gt;(Intercept)  16.01538    0.72150  22.197  &amp;lt; 2e&amp;#45;16 &amp;#42;&amp;#42;&amp;#42;           &lt;span class="r-note"&gt;← a: control boys' mean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;treat         3.58462    1.04139   3.442 0.000622 &amp;#42;&amp;#42;&amp;#42;           &lt;span class="r-note"&gt;← b₁: the effect for boys&lt;/span&gt;&lt;/div&gt;&lt;div&gt;female       &amp;#45;0.02981    0.82658  &amp;#45;0.036 0.971247               &lt;span class="r-note"&gt;← b₂: girls − boys, in control&lt;/span&gt;&lt;/div&gt;&lt;div&gt;treat:female &amp;#45;1.15272    1.18803  &amp;#45;0.970 0.332349               &lt;span class="r-note"&gt;← b₃: the extra for girls&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Residual standard error: 5.817 on 535 degrees of freedom        &lt;/div&gt;&lt;div&gt;Multiple R&amp;#45;squared:  0.05438, Adjusted R&amp;#45;squared:  0.04908      &lt;/div&gt;&lt;/div&gt;
+&lt;div class="r-output"&gt;&lt;div&gt;lm(formula = endline&amp;#95;math ~ treat &amp;#42; female, data = mindspark)   &lt;/div&gt;&lt;div&gt;             Estimate Std. Error t value Pr(&amp;gt;|t|)               &lt;/div&gt;&lt;div&gt;(Intercept)  16.01538    0.72150  22.197  &amp;lt; 2e&amp;#45;16 &amp;#42;&amp;#42;&amp;#42;           &lt;span class="r-note"&gt;← a: control boys' mean&lt;/span&gt;&lt;/div&gt;&lt;div&gt;treat         3.58462    1.04139   3.442 0.000622 &amp;#42;&amp;#42;&amp;#42;           &lt;span class="r-note"&gt;← b₁: the effect for boys&lt;/span&gt;&lt;/div&gt;&lt;div&gt;female       &amp;#45;0.02981    0.82658  &amp;#45;0.036 0.971247               &lt;span class="r-note"&gt;← b₂: girls − boys, control&lt;/span&gt;&lt;/div&gt;&lt;div&gt;treat:female &amp;#45;1.15272    1.18803  &amp;#45;0.970 0.332349               &lt;span class="r-note"&gt;← b₃: the extra for girls&lt;/span&gt;&lt;/div&gt;&lt;div&gt;Residual standard error: 5.817 on 535 degrees of freedom        &lt;/div&gt;&lt;div&gt;Multiple R&amp;#45;squared:  0.05438, Adjusted R&amp;#45;squared:  0.04908      &lt;/div&gt;&lt;/div&gt;
 
 .box-inv-6.small.sp-after-half[Mindspark girls: 16.02 + 3.585 − 0.03 − 1.153 = 18.42. Every column is 1, so add all four]
 
@@ -696,7 +696,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-With only treat in the model, the gap's standard error is 0.501. We add one more column. Which makes that standard error smallest?
+With only treat in the model, the gap's standard error is&amp;nbsp;0.501
+]
+
+.box-8.small[
+We add one more column. Which makes that standard error smallest?
 ]
 
 .options[
@@ -1176,13 +1180,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, March 12: Lab 10]
 
-Quiz: final review. Bring a calculator and your questions
+.box-inv-1.small[Quiz: final review. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 19: Final exam]
 
-10:30 AM to 12:30 PM. Cumulative
+.box-inv-6.small[10:30 AM to 12:30 PM. Cumulative]
 ]
 
 .box-3.small[Nothing more is due in MindTap]
@@ -1231,13 +1235,6 @@ Quiz: final review. Bring a calculator and your questions
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

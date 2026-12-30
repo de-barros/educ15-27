@@ -4,7 +4,7 @@
     <title>Introduction to the t-test</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script>
 // Pandoc 2.9 adds attributes on both header and div. We remove the former (to
 // be compatible with the behavior of Pandoc < 2.8).
@@ -4876,6 +4876,7 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
 
 .poll-btn:hover { background-color: #005C99; }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8,
 .poll-slide .options {
   width: calc(100% - 360px);
@@ -4883,11 +4884,42 @@ table.deck-table.error-table tr td.right { background-color: #c5efcb; }
   margin-right: 0;
 }
 
+.poll-slide .box-8,
 .poll-slide .box-inv-8 { margin-top: 0.5em; box-sizing: border-box; }
 
 /* An answer that wraps lines up with its text, not with its letter */
 .poll-slide .option p { padding-left: 2.25em; text-indent: -2.25em; }
 .poll-slide .option strong { text-indent: 0; }
+
+/* Text boxes follow one rule. Solid: a heading, a question or task, or the slide's
+   main point. Pale: whatever supports it. A slide's only box is solid. Nothing else
+   is loose text, except formulas, tables, figures, answer cards, sources and .hand */
+[class*="box-"] a { color: inherit; text-decoration: underline; }
+
+/* A big number with its label, inside a pale box */
+.stat strong { font-size: 1.7em; line-height: 1.1; color: #0071bd; }
+
+/* What the book, or other people, call it: an outlined box with a small book */
+.book-tag {
+  display: table;
+  margin: 0.5em auto 0;
+  padding: 0.1em 0.6em;
+  border: 2px solid #8a94a0;
+  border-radius: 6px;
+  font-size: 0.65em;
+  line-height: 1.3;
+  color: #47505a;
+  text-align: center;
+}
+
+.book-tag::before { content: "📖 "; content: "📖 " / ""; }
+.book-tag p { display: inline; margin: 0; }
+
+/* Keep a word such as z-score on one line */
+.nb { white-space: nowrap; }
+
+/* A box that ends a column keeps its distance from what comes below the columns */
+[class*="pull-"] > div[class*="box-"]:last-child { margin-bottom: 0.6em; }
 </style>
     <style>
 /* A live simulator on a slide. The printed PDF shows a screenshot instead. */
@@ -5052,7 +5084,7 @@ Ask students to state the H₁ for each one. For μ = 100, H₁ is μ ≠ 100. F
 
 &lt;img src="data:,asset-2" alt="Two normal curves of z-scores. In the left curve, for a two-tailed test, 2.5 percent is shaded in each tail, beyond minus 1.96 and 1.96. In the right curve, for a one-tailed test, all 5 percent is shaded in the right tail, beyond 1.65." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[With α = 0.05 in one tail, the critical z is 1.65, not 1.96. Type I errors stay at 5%]
+.box-1.small[With α = 0.05 in one tail, the critical z is 1.65, not 1.96. Type I errors stay at 5%]
 
 ???
 
@@ -5094,7 +5126,7 @@ class: title title-8 press-slide
 
 # Predict it: Switch to one tail
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=power&amp;n=10&amp;d=0.89&amp;tails=two" title="Simulator's power view for a two-tailed test with d of 0.89 and n of 10. Two normal curves, H0 and H1, with critical values on both sides. Power reads 80 percent." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-3" alt="Simulator's power view for a two-tailed test with d of 0.89 and n of 10. Two normal curves, H0 and H1, with critical values on both sides. Power reads 80 percent."&gt;
 &lt;/div&gt;
@@ -5111,7 +5143,7 @@ class: title title-8
 
 # One tail adds power on that side
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=power&amp;n=10&amp;d=0.89&amp;tails=one" title="Simulator's power view for a one-tailed test with d of 0.89 and n of 10. There's one critical value, closer to H0 than before. Power reads 88 percent." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-4" alt="Simulator's power view for a one-tailed test with d of 0.89 and n of 10. There's one critical value, closer to H0 than before. Power reads 88 percent."&gt;
 &lt;/div&gt;
@@ -5181,7 +5213,7 @@ The standard error's second job from Topic 6: how surprising is this mean, if H�
 
 # Here's one sample of 10, with σ known
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;step=2&amp;n=10&amp;view=stat&amp;draws=1&amp;seed=258921" title="Simulator at step 2 with one sample of ten people drawn. Panel 1 shows the normal population with mean 100 and SD 15. Panel 2 shows the sample, with a mean of 105.5 and a z of 1.17. Panel 3 holds one dot at that z, inside the cutoffs." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-5" alt="Simulator at step 2 with one sample of ten people drawn. Panel 1 shows the normal population with mean 100 and SD 15. Panel 2 shows the sample, with a mean of 105.5 and a z of 1.17. Panel 3 holds one dot at that z, inside the cutoffs."&gt;
 &lt;/div&gt;
@@ -5196,7 +5228,7 @@ This is step 2 of the blueprint. M is 105.5, z is 1.17, and p is 0.24. About a q
 
 # In real research, panel 1 goes dark
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;step=3&amp;n=10&amp;draws=1&amp;hide=1&amp;seed=258921" title="Simulator at step 3a with the same sample of ten people. Panel 1 is greyed out and marked with a question mark. Panel 2 shows the same mean of 105.5, with an estimated SD of 11.5 and a t of 1.52. Panel 3 holds one dot at that t." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-6" alt="Simulator at step 3a with the same sample of ten people. Panel 1 is greyed out and marked with a question mark. Panel 2 shows the same mean of 105.5, with an estimated SD of 11.5 and a t of 1.52. Panel 3 holds one dot at that t."&gt;
 &lt;/div&gt;
@@ -5292,7 +5324,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Treat our 619 students as a population. Draw samples of 5, and use σ̂ in place of σ. With the true σ, 5% of samples land beyond ±1.96. With σ̂?
+Treat our 619 students as a population. Draw samples of 5, and use σ̂ in place of σ
+]
+
+.box-8.small[
+With the true σ, 5% of samples land beyond ±1.96.&lt;br&gt;With σ̂?
 ]
 
 .options[
@@ -5356,7 +5392,7 @@ class: title title-6
 
 &lt;img src="data:,asset-7" alt="Bar chart of the share of samples beyond plus or minus 1.96, for samples of 5, 25 and 100, with a dashed line at 5 percent. With the true sigma, every bar is at about 5 percent. With sigma hat, the share is 11.8% at n of 5, 6.1% at n of 25 and 5.3% at n of 100." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[As n grows, σ̂ gets closer to σ, and the problem fades]
+.box-6.small[As n grows, σ̂ gets closer to σ, and the problem fades]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5372,7 +5408,7 @@ The picture uses 100,000 samples of each size.
 
 &lt;img src="data:,asset-8" alt="Histogram of sigma hat across samples of 5 math scores, spread widely from about 1 to 7, with a dashed line at the true sigma of 3.90. About 60% of the samples fall below the line." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[60% of samples give a σ̂ below σ. Then the bottom shrinks and the score grows]
+.box-6.small[60% of samples give a σ̂ below σ. Then the bottom shrinks and the score grows]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5396,7 +5432,7 @@ class: title title-3
 
 # With n = 5, the pile has fatter tails
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;step=3&amp;n=5&amp;draws=5000&amp;hide=1&amp;seed=258921" title="Simulator at step 3a with 5,000 samples of five people and panel 1 greyed out. Panel 3 shows the t-scores stacked along a dashed t curve with 4 degrees of freedom, with cutoffs at minus 2.78 and 2.78." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-9" alt="Simulator at step 3a with 5,000 samples of five people and panel 1 greyed out. Panel 3 shows the t-scores stacked along a dashed t curve with 4 degrees of freedom, with cutoffs at minus 2.78 and 2.78."&gt;
 &lt;/div&gt;
@@ -5415,7 +5451,7 @@ Drag n up, press +500, and watch the cutoffs come back toward 1.96.
 
 &lt;img src="data:,asset-10" alt="Four panels, each comparing a t curve with the normal curve, for 2, 4, 9 and 29 degrees of freedom. The t curve is lower in the middle and higher in the tails than the normal curve. The gap shrinks as degrees of freedom rise. The two-tailed 5 percent cutoffs are 4.30, 2.78, 2.26 and 2.05." width="94%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[A family of curves, one for each df. Near df = 30, it's hard to tell from z]
+.box-3.small[A family of curves, one for each df. Near df = 30, it's hard to tell from z]
 
 ???
 
@@ -5494,7 +5530,7 @@ The test also assumes independent observations and a roughly normal population. 
 
 # One example, with and without σ
 
-.box-inv-3.small[n = 25, M = 106, SS = 6,144. H₀: μ = 100. α = 0.05, two tails]
+.box-3.small[n = 25, M = 106, SS = 6,144. H₀: μ = 100. α = 0.05, two tails]
 
 &lt;table class="deck-table tight"&gt;
  &lt;thead&gt;
@@ -5570,7 +5606,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[Test H₀: μ = 11.12, the mean of all 619 students. Use α = 0.05 and two tails. The cutoff is t(23) = ±2.069]
 
-.box-inv-8.small[Find σ̂, σ̂&lt;sub&gt;M&lt;/sub&gt; and t, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find σ̂, σ̂&lt;sub&gt;M&lt;/sub&gt; and t, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -5610,11 +5648,19 @@ class: title title-8
 
 # Before Tuesday
 
-.box-inv-8.medium.sp-after-half[Friday, February 5: Lab 5, power and the one-sample t-test. Bring a calculator and a laptop]
+.pull-left[
+.box-1.small[Friday, February 5: Lab 5]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 7 at 6 PM: Problem Set for Chapter 8]
+.box-inv-1.small[Power and the one-sample t-test. Bring a calculator and a laptop]
+]
 
-.box-8.medium[Read section 9-3 for Tuesday]
+.pull-right[
+.box-6.small[Sunday, February 7 at 6 PM]
+
+.box-inv-6.small[The Problem Set for Chapter 8 is due]
+]
+
+.box-3.small[For Tuesday, read section 9-3]
 
 ???
 
@@ -5657,7 +5703,7 @@ class: title title-5
 
 &lt;img src="data:,asset-12" alt="Two normal curves with the same spread. One is centered at 100, the mean under H0, and the other at 113.4, the true mean. An arrow between their centers is labeled d equals 0.89." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-5.small[Cohen's d = (true μ − H₀ μ) / σ = (113.4 − 100) / 15 = 0.89. It's a parameter: it doesn't depend on n]
+.box-5.small[Cohen's d = (true μ − H₀ μ) / σ = (113.4 − 100) / 15 = 0.89. It's a parameter: it doesn't depend on n]
 
 ???
 
@@ -5707,7 +5753,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Our example has n = 25, M = 106 and σ̂ = 16, so t = 1.875 and g = 0.375. Now keep M and σ̂, and make n = 100. What happens?
+Our example has n = 25, M = 106 and σ̂ = 16, so t = 1.875 and g = 0.375
+]
+
+.box-8.small[
+Now keep M and σ̂, and make n = 100. What happens?
 ]
 
 .options[
@@ -5902,7 +5952,7 @@ class: title title-8 press-slide
 
 # Each sample gets its own interval
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=intervals&amp;n=25&amp;level=0.95&amp;known=0&amp;draws=1&amp;seed=5" title="Simulator's confidence interval view with one interval drawn from a sample of 25, around a vertical line at the true mean of 100." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-15" alt="Simulator's confidence interval view with one interval drawn from a sample of 25, around a vertical line at the true mean of 100."&gt;
 &lt;/div&gt;
@@ -5922,7 +5972,7 @@ class: title title-7
 
 # About 95% of the intervals catch μ
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=intervals&amp;n=25&amp;level=0.95&amp;known=0&amp;draws=500&amp;seed=5" title="Simulator's confidence interval view with 500 intervals drawn from samples of 25, with the latest 60 shown. Nearly all of them cross the vertical line at the true mean of 100, and a few miss it and carry a square marker." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-16" alt="Simulator's confidence interval view with 500 intervals drawn from samples of 25, with the latest 60 shown. Nearly all of them cross the vertical line at the true mean of 100, and a few miss it and carry a square marker."&gt;
 &lt;/div&gt;
@@ -5987,7 +6037,7 @@ class: title title-8 press-slide
 
 # Predict it: Change the confidence level
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=intervals&amp;n=25&amp;level=0.95&amp;known=0&amp;draws=60&amp;seed=5" title="Simulator's confidence interval view with 60 intervals from samples of 25 at a 95 percent level, ready for the level to be changed." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-17" alt="Simulator's confidence interval view with 60 intervals from samples of 25 at a 95 percent level, ready for the level to be changed."&gt;
 &lt;/div&gt;
@@ -6116,7 +6166,7 @@ The level has to match: a 95% interval goes with a two-tailed test at α = 0.05,
 
 &lt;img src="data:,asset-18" alt="Two horizontal confidence intervals around a mean of 106, with a dashed vertical line at the H0 mean of 100. With sigma known, the interval runs from 100.12 to 111.88 and stops just right of the line. With sigma unknown, it runs from 99.40 to 112.60 and crosses the line." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-4.small[The t interval is wider, for two reasons: a bigger σ̂ and a bigger cutoff]
+.box-4.small[The t interval is wider, for two reasons: a bigger σ̂ and a bigger cutoff]
 
 ???
 
@@ -6126,7 +6176,7 @@ The left end of the first interval only just clears 100. That's why z was only j
 
 # With a real effect, intervals miss H₀
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="https://educ15.de-barros.com/simulator/index.html?ui=slide&amp;tab=intervals&amp;n=25&amp;level=0.95&amp;known=0&amp;d=0.4&amp;draws=500&amp;seed=5" title="Simulator's confidence interval view with 500 intervals from samples of 25 and a true effect d of 0.4. A solid line marks the true mean of 106, and a dashed line marks the H0 mean of 100. Many intervals stop short of the dashed line, which means rejecting H0." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="data:,asset-19" alt="Simulator's confidence interval view with 500 intervals from samples of 25 and a true effect d of 0.4. A solid line marks the true mean of 106, and a dashed line marks the H0 mean of 100. Many intervals stop short of the dashed line, which means rejecting H0."&gt;
 &lt;/div&gt;
@@ -6150,7 +6200,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[Find g, then a 95% confidence interval]
 
-.box-inv-8.small[Does the interval hold 11.12? Does that match Thursday's decision? Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Does the interval hold 11.12? Does that match Thursday's decision?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -6191,28 +6243,28 @@ class: title title-8
 .pull-left-3[
 .box-1.medium[The t-test]
 
-.center.small[Is this mean surprising under H₀?]
+.box-inv-1.small[Is this mean surprising under H₀?]
 
-.center[t(23) = 1.52]
+.box-inv-1.small[t(23) = 1.52]
 ]
 
 .pull-middle-3[
 .box-6.medium[Effect size]
 
-.center.small[How big is the gap, in SDs?]
+.box-inv-6.small[How big is the gap, in SDs?]
 
-.center[g = 0.31]
+.box-inv-6.small[g = 0.31]
 ]
 
 .pull-right-3[
 .box-3.medium[The interval]
 
-.center.small[Which values of μ fit the data?]
+.box-inv-3.small[Which values of μ fit the data?]
 
-.center[[10.73, 13.69]]
+.box-inv-3.small[[10.73, 13.69]]
 ]
 
-.box-inv-8.small[Report all three. Each one says something the others don't]
+.box-8.small[Report all three. Each one says something the others don't]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -6316,13 +6368,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, February 11: Midterm review]
 
-Practice problems in pairs. Bring a calculator and your questions
+.box-inv-1.small[Practice problems in pairs. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Friday, February 12: Lab 6]
 
-Quiz, as midterm review. Bring a calculator and your questions
+.box-inv-6.small[Quiz, as midterm review. Bring a calculator and your questions]
 ]
 
 .box-3.small[Sunday, February 14 at 6 PM: Problem Set for Chapter 9. The midterm is Tuesday, February 16]
@@ -6366,13 +6418,6 @@ Quiz, as midterm review. Bring a calculator and your questions
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

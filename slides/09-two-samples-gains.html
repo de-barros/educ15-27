@@ -4,7 +4,7 @@
     <title>t-tests for two samples and for gains</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -137,7 +137,7 @@ class: title title-1
 
 &lt;img src="09-two-samples-gains_files/figure-html/endline-plot-1.png" alt="Two overlapping smooth curves of endline math scores. The control group's mean is 15.99 and the Mindspark group's mean is 18.68. The curves overlap heavily, and the Mindspark curve sits a little to the right." width="80%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[The gap is 18.68 − 15.99 = **2.69 points**. Could that be sampling error?]
+.box-1.small[The gap is 18.68 − 15.99 = **2.69 points**. Could that be sampling error?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -193,7 +193,7 @@ Each step is the same idea. Panel 3 tells us how unexpected panel 2's number is.
 
 # Step 4: two populations, two samples
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=4&amp;n=10&amp;mu=16&amp;sd=5.8&amp;view=raw&amp;draws=1&amp;seed=15" title="Simulator at step 4 with one sample of ten people drawn from each of two populations. Panel 1 shows two identical normal populations with a mean of 16 and an SD of 5.8. Panel 2 shows the two samples and the difference in their means. Panel 3 holds one dot for that difference." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/b5df6cdc6ed8.png" alt="Simulator at step 4 with one sample of ten people drawn from each of two populations. Panel 1 shows two identical normal populations with a mean of 16 and an SD of 5.8. Panel 2 shows the two samples and the difference in their means. Panel 3 holds one dot for that difference."&gt;
 &lt;/div&gt;
@@ -252,7 +252,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-H₀ is true, with σ = 5.8 and n = 10 in each group. One group's mean typically falls 1.83 points from its μ. How far does the gap M₁ − M₂ typically fall from 0?
+H₀ is true, with σ = 5.8 and n = 10 in each group. One group's mean typically falls 1.83 points from its μ
+]
+
+.box-8.small[
+How far does the gap M₁ − M₂ typically fall from 0?
 ]
 
 .options[
@@ -312,7 +316,7 @@ class: title title-1
 
 # The gaps pile up around zero
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=4&amp;n=10&amp;mu=16&amp;sd=5.8&amp;view=raw&amp;draws=551&amp;seed=15" title="Simulator at step 4 with 551 pairs of samples of ten and no true difference. Panel 3 shows the differences in means stacked in a bell shape centered on zero, with most between about minus 6 and 6." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/74c5e5346445.png" alt="Simulator at step 4 with 551 pairs of samples of ten and no true difference. Panel 3 shows the differences in means stacked in a bell shape centered on zero, with most between about minus 6 and 6."&gt;
 &lt;/div&gt;
@@ -353,7 +357,7 @@ This is why two groups need more people than one. To get the same standard error
 
 # When the groups differ, the pile moves
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=4&amp;n=10&amp;mu=16&amp;sd=5.8&amp;d=0.46&amp;view=raw&amp;draws=551&amp;seed=15" title="Simulator at step 4 with 551 pairs of samples of ten, with group means of 18.7 and 16. The stack of differences in panel 3 is centered at about 2.7, not zero, but it still overlaps zero a lot." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/c2bdd0987c83.png" alt="Simulator at step 4 with 551 pairs of samples of ten, with group means of 18.7 and 16. The stack of differences in panel 3 is centered at about 2.7, not zero, but it still overlaps zero a lot."&gt;
 &lt;/div&gt;
@@ -380,7 +384,7 @@ class: title title-6
 
 # In real research, panel 1 goes dark again
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=4&amp;n=10&amp;mu=16&amp;sd=5.8&amp;view=stat&amp;hide=1&amp;draws=551&amp;seed=15" title="Simulator at step 4 in the t view with panel 1 greyed out and marked with a question mark. Panel 2 shows one sample from each group with a t-score. Panel 3 stacks t-scores along a t curve with 18 degrees of freedom." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/c912a50e3d80.png" alt="Simulator at step 4 in the t view with panel 1 greyed out and marked with a question mark. Panel 2 shows one sample from each group with a t-score. Panel 3 stacks t-scores along a t curve with 18 degrees of freedom."&gt;
 &lt;/div&gt;
@@ -515,11 +519,13 @@ class: title title-8
 
 # Try it: 9 fifth graders
 
-.box-inv-8.small.sp-after-half[Mindspark group: n = 3, M = 20.67, SS = 12.67. Control group: n = 6, M = 16.33, SS = 239.33]
+.box-inv-8.small.sp-after-half[Mindspark group: n = 3, M = 20.67, SS = 12.67&lt;br&gt;Control group: n = 6, M = 16.33, SS = 239.33]
 
 .box-8.small.sp-after-half[Find the pooled variance σ̂²&lt;sub&gt;p&lt;/sub&gt;, then the standard error σ̂&lt;sub&gt;M₁−M₂&lt;/sub&gt;]
 
-.box-inv-8.small[Is σ̂²&lt;sub&gt;p&lt;/sub&gt; nearer 6.33 or 47.87, the two groups' own estimates? Why? Work alone, compare with a neighbor, then we vote]
+.box-8.small[Is σ̂²&lt;sub&gt;p&lt;/sub&gt; nearer 6.33 or 47.87, the two groups' own estimates? Why?]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -635,7 +641,7 @@ The df matter here: 266 + 273 − 2 = 537. With this many people, the cutoff is 
 
 .box-inv-3.small[Standard error: σ̂&lt;sub&gt;M₁−M₂&lt;/sub&gt; = √(33.83 / 266 + 33.83 / 273) = **0.50**]
 
-.box-3.small[Compute t: (18.68 − 15.99) / 0.50 = **5.37**]
+.box-inv-3.small[Compute t: (18.68 − 15.99) / 0.50 = **5.37**]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -724,9 +730,11 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Students at the Govindpuri center. Mindspark: n = 34, M = 19.50, SS = 1408.5. Control: n = 35, M = 16.89, SS = 1455.5]
 
-.box-8.small.sp-after-half[H₀: μ₁ − μ₂ = 0. α = 0.05, two tails. The cutoff is t(67) = ±1.996]
+.box-inv-8.small.sp-after-half[H₀: μ₁ − μ₂ = 0. α = 0.05, two tails. The cutoff is t(67) = ±1.996]
 
-.box-inv-8.small[Find t and g, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find t and g, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -766,11 +774,19 @@ class: title title-8
 
 # Before Tuesday
 
-.box-inv-8.medium.sp-after-half[Friday, February 19: Lab 7, two samples. Bring a calculator and a laptop]
+.pull-left[
+.box-1.small[Friday, February 19: Lab 7]
 
-.box-inv-8.medium.sp-after-half[Sunday, February 21 at 6 PM: Problem Set for Chapter 10]
+.box-inv-1.small[Two samples. Bring a calculator and a laptop]
+]
 
-.box-8.medium[Read Chapter 11 for Tuesday. What if the same people take the test twice?]
+.pull-right[
+.box-6.small[Sunday, February 21 at 6 PM]
+
+.box-inv-6.small[The Problem Set for Chapter 10 is due]
+]
+
+.box-3.small[For Tuesday, read Chapter 11. What if the same people take the test twice?]
 
 ???
 
@@ -824,7 +840,7 @@ class: title title-5
 .pull-right[
 .box-5.medium[Paired scores]
 
-.box-inv-5.small[The same people, before and after 👩🏻 👩🏻]
+.box-inv-5.small[Same people, before and after 👩🏻 👩🏻]
 
 .box-inv-5.small[Two scores per person]
 
@@ -961,7 +977,7 @@ That's an enormous t. Hold on to it. Is 7.82 points what Mindspark did? We come 
 
 # Step 3b: each person gets a line
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=3p&amp;n=10&amp;mu=11&amp;sd=5&amp;rho=0.5&amp;d=1.56&amp;draws=1&amp;seed=15" title="Simulator at step 3b with one sample of ten people. Panel 1 shows before and after distributions. Panel 2 links each person's before and after scores with a line and reports the mean gain and a t-score. Panel 3 holds one dot at that t." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/ba132671df8e.png" alt="Simulator at step 3b with one sample of ten people. Panel 1 shows before and after distributions. Panel 2 links each person's before and after scores with a line and reports the mean gain and a t-score. Panel 3 holds one dot at that t."&gt;
 &lt;/div&gt;
@@ -983,9 +999,11 @@ class: title title-8
 
 .box-inv-8.small.sp-after-half[Gains: 5, 6, 4, 6, 13. So M = 6.8 and SS = 50.8]
 
-.box-8.small.sp-after-half[H₀: μ = 0. α = 0.05, two tails. The cutoff is t(4) = ±2.776]
+.box-inv-8.small.sp-after-half[H₀: μ = 0. α = 0.05, two tails. The cutoff is t(4) = ±2.776]
 
-.box-inv-8.small[Find σ̂, σ̂&lt;sub&gt;M&lt;/sub&gt; and t, then decide. Work alone, compare with a neighbor, then we vote]
+.box-8.small.sp-after-half[Find σ̂, σ̂&lt;sub&gt;M&lt;/sub&gt; and t, then decide]
+
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1037,7 +1055,7 @@ class: title title-7
 
 &lt;img src="09-two-samples-gains_files/figure-html/lines-plot-1.png" alt="Forty thin lines, one per student, running from a baseline score on the left to an endline score on the right. Nearly all rise. Students who start higher mostly end higher, but the lines don't all run parallel." width="70%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-7.small[A gain takes each student's own starting level out of the picture]
+.box-7.small[A gain takes each student's own starting level out of the picture]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1160,7 +1178,7 @@ class: title title-8
 
 # Predict it: With ρ = 0.5
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=3p&amp;n=10&amp;mu=11&amp;sd=5&amp;rho=0.5&amp;d=0.5&amp;draws=551&amp;seed=15" title="Simulator at step 3b with 551 samples of ten people, a correlation of 0.5 and a mean gain of 2.5. The pile of t-scores in panel 3 sits a little to the right of zero, with many below the upper cutoff." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/20553eec2194.png" alt="Simulator at step 3b with 551 samples of ten people, a correlation of 0.5 and a mean gain of 2.5. The pile of t-scores in panel 3 sits a little to the right of zero, with many below the upper cutoff."&gt;
 &lt;/div&gt;
@@ -1177,7 +1195,7 @@ class: title title-8
 
 # Predict it: With ρ = 0.9, a bigger t
 
-&lt;div class="sim-slide" style="height: 505px;"&gt;
+&lt;div class="sim-slide" style="height: 492px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=3p&amp;n=10&amp;mu=11&amp;sd=5&amp;rho=0.9&amp;d=1.118&amp;draws=551&amp;seed=15" title="Simulator at step 3b with 551 samples of ten people, a correlation of 0.9 and a mean gain of 2.5. The pile of t-scores in panel 3 sits well to the right of zero, with most beyond the upper cutoff." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/cac4a480a1cd.png" alt="Simulator at step 3b with 551 samples of ten people, a correlation of 0.9 and a mean gain of 2.5. The pile of t-scores in panel 3 sits well to the right of zero, with most beyond the upper cutoff."&gt;
 &lt;/div&gt;
@@ -1297,7 +1315,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Control students lost the lottery, and had no Mindspark during those 4.5 months. On average, how much did their math scores rise?
+Control students lost the lottery, and had no Mindspark during those 4.5 months
+]
+
+.box-8.small[
+On average, how much did their math scores rise?
 ]
 
 .options[
@@ -1604,7 +1626,7 @@ class: title title-8
 
 .box-inv-3.small[Did the program cause it?]
 
-.center[**Needs a comparison**]
+.box-inv-3.small[**Needs a comparison**]
 ]
 
 ???
@@ -1640,13 +1662,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, February 25: Topic 10]
 
-ANOVA. Read sections &lt;span style="white-space: nowrap;"&gt;12-1 to 12-4&lt;/span&gt; and 12-6, and the start of 12-5
+.box-inv-1.small[ANOVA. Read sections &lt;span style="white-space: nowrap;"&gt;12-1 to 12-4&lt;/span&gt; and 12-6, and the start of 12-5]
 ]
 
 .pull-right[
 .box-6.small[Friday, February 26: Lab 8]
 
-A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop
+.box-inv-6.small[A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop]
 ]
 
 .box-3.small[Sunday, February 28, 6 PM: Chapters 11 and 12 are due in MindTap]
@@ -1690,13 +1712,6 @@ A 15-minute individual check on two samples, then gains and ANOVA. Bring a calcu
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

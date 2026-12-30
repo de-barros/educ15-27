@@ -288,7 +288,7 @@ ggplot(center_pct, aes(x = score, y = pct)) +
   theme_slides(18)
 ```
 
-.box-inv-1.small[Did the centers differ before the program, or is this sampling error?]
+.box-1.small[Did the centers differ before the program, or is this sampling error?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -384,7 +384,7 @@ H_0\!: \color{#0078c8}{\mu_1} = \color{#8f5f00}{\mu_2} = \color{#1d7a37}{\mu_3}
 .box-inv-1.small[**Levels:** the groups of that factor. Here, 3 centers]
 ]
 
-.book-tag[ANOVA stands for analysis of variance]
+.box-inv-1.small[ANOVA stands for analysis of variance]
 
 ???
 
@@ -409,7 +409,7 @@ ggplot(toy_all, aes(x = score, y = label)) +
   theme(panel.spacing.x = unit(2, "lines"))
 ```
 
-.box-inv-1.small[On the left, the gaps stand out. On the right, they could be chance]
+.box-1.small[On the left, the gaps stand out. On the right, they could be chance]
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*, 10e. Scores made up.]
 
@@ -451,7 +451,7 @@ Why chance only? Everyone in a group is treated the same way, so differences wit
 ```{r sim-one-draw, results="asis"}
 sim_frame(
   alt = "Simulator at step 5 with one sample of ten people drawn from each of three identical normal populations with a mean of 100 and an SD of 15. Panel 2 shows the three samples and reports their means, MS between, MS within and F. Panel 3 holds one dot for that F on an F curve with 2 and 27 degrees of freedom.",
-  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, draws = 1, seed = 15, height = 505
+  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, draws = 1, seed = 15, height = 492
 )
 ```
 
@@ -483,7 +483,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-All three population means are the same, so H₀ is true. Draw three samples, compute F, and repeat thousands of times. What does F average out to?
+All three population means are the same, so H₀ is true. Draw three samples, compute F, and repeat thousands of times
+]
+
+.box-8.small[
+What does F average out to?
 ]
 
 .options[
@@ -548,7 +552,7 @@ class: title title-1
 ```{r sim-null, results="asis"}
 sim_frame(
   alt = paste0("Simulator at step 5 with 551 sets of three samples of ten and no true differences. Panel 3 shows F values stacked along an F curve with 2 and 27 degrees of freedom. Most sit between 0 and 2, and about 5 percent lie beyond the cutoff near ", fmt(sim_crit), "."),
-  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, draws = 551, seed = 15, height = 505
+  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -565,7 +569,7 @@ Same world, 551 draws. Most F values fall between 0 and 2, and they average abou
 ```{r sim-effect, results="asis"}
 sim_frame(
   alt = "Simulator at step 5 with 551 sets of three samples of ten. The population means are now 100, 100 and 115. Panel 3 shows the F values spread far to the right of the F curve, with many of them beyond the cutoff.",
-  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, gm = "100,100,115", draws = 551, seed = 15, height = 505
+  step = 5, n = sim_n, mu = sim_mu, sd = sim_sd, gm = "100,100,115", draws = 551, seed = 15, height = 492
 )
 ```
 
@@ -647,7 +651,7 @@ cen %>%
 
 .box-inv-6.small.sp-after-half[SS<sub>within</sub> adds up each group's SS: every score against its **own** group's mean]
 
-.box-6.small[SS<sub>total</sub> treats everyone as one group, against the overall mean. Here it's `r fmt(base$ss_total, 1)`]
+.box-inv-6.small[SS<sub>total</sub> treats everyone as one group, against the overall mean. Here it's `r fmt(base$ss_total, 1)`]
 
 .book-tag[In the book: k = `r base$k` groups, N = `r base$N` students, and G = `r fmt(base$G, 0)` is the grand total of T]
 
@@ -723,7 +727,7 @@ MS_{\text{within}} = SS_{\text{within}} \,/\, df_{\text{within}} = `r plain(base
 F = MS_{\text{between}} \,/\, MS_{\text{within}} = `r plain(base$ms_b)` \,/\, `r plain(base$ms_w)` = `r plain(base$f)`
 \]</div>
 
-.box-inv-6.small[MS<sub>within</sub> is the pooled variance from Topic 9, now with three groups]
+.box-6.small[MS<sub>within</sub> is the pooled variance from Topic 9, now with three groups]
 
 .book-tag[In the book: each MS is also written s². Both are estimates, like σ̂²]
 
@@ -774,9 +778,9 @@ tribble(
   kable(format = "html", align = "lcccc", table.attr = 'class="deck-table tight"')
 ```
 
-.box-inv-8.small.sp-after-half[`r ends$k` centers, `r ends$N` students. The cutoff is F(`r ends$df_b`, `r ends$df_w`) = `r fmt(ends$crit)`. Fill in the table, then decide]
+.box-8.small.sp-after-half[`r ends$k` centers, `r ends$N` students. The cutoff is F(`r ends$df_b`, `r ends$df_w`) = `r fmt(ends$crit)`. Fill in the table, then decide]
 
-.box-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote: reject or maintain?]
+.box-inv-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -995,9 +999,9 @@ class: title title-8
 
 .box-8.small.sp-after-half[MS within is our pooled variance. Find the standard error of the gap, then t]
 
-.box-inv-8.small.sp-after-half[With α = `r fmt(alpha_adj, 4)`, the cutoff is t(`r base$df_w`) = ±`r fmt(crit_adj)`. Decide: reject or maintain?]
+.box-8.small.sp-after-half[With α = `r fmt(alpha_adj, 4)`, the cutoff is t(`r base$df_w`) = ±`r fmt(crit_adj)`. Decide: reject or maintain?]
 
-.box-8.small[Work alone, compare with a neighbor, then we vote]
+.box-inv-8.small[Work alone, compare with a neighbor, then we vote]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1087,13 +1091,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, February 26: Lab 8]
 
-A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop
+.box-inv-1.small[A 15-minute individual check on two samples, then gains and ANOVA. Bring a calculator and a laptop]
 ]
 
 .pull-right[
 .box-6.small[Tuesday, March 2: Topic 11]
 
-Correlation. Read sections 14-1 to 14-4, and skim 14-5
+.box-inv-6.small[Correlation. Read sections<br>14-1 to 14-4, and skim 14-5]
 ]
 
 .box-3.small[Sunday, February 28, 6 PM: Chapters 11 and 12 are due in MindTap]
@@ -1142,13 +1146,6 @@ Correlation. Read sections 14-1 to 14-4, and skim 14-5
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

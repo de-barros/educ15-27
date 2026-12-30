@@ -553,9 +553,9 @@ class: title title-8
 r_block(r_short(fit_chh, f_line = FALSE), width = 64)
 ```
 
-.box-8.small.sp-after-half[These are Chhatarpur's `r nrow(chhatarpur)` students, with treat = 0 or 1. Find the control mean, the Mindspark mean and F]
+.box-8.small.sp-after-half[These are Chhatarpur's `r nrow(chhatarpur)` students, with treat = 0 or 1. Find the control mean, the Mindspark mean and F. Then decide with α = 0.05]
 
-.box-inv-8.small[Then decide with α = 0.05. Work alone, compare with a neighbor, then vote with hands: reject or maintain?]
+.box-inv-8.small[Work alone, compare with a neighbor, then vote with hands: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -574,7 +574,7 @@ class: title title-8
 ]
 
 .pull-middle-3[
-.box-inv-8.small[Mindspark mean: a + b = **`r fmt(chh_ctab[1, 1] + chh_ctab[2, 1])`**]
+.box-inv-8.small[Mindspark mean:<br>a + b = **`r fmt(chh_ctab[1, 1] + chh_ctab[2, 1])`**]
 ]
 
 .pull-right-3[
@@ -775,7 +775,7 @@ We skip the two-factor partition of SS on purpose. With unequal group sizes it i
 ```{r int-output, results="asis"}
 r_block(r_short(fit_int, f_line = FALSE), list("^\\(Intercept\\)" = "a: control boys' mean",
                                                "^treat " = "b₁: the effect for boys",
-                                               "^female" = "b₂: girls − boys, in control",
+                                               "^female" = "b₂: girls − boys, control",
                                                "^treat:female" = "b₃: the extra for girls"), width = 64)
 ```
 
@@ -867,7 +867,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-With only treat in the model, the gap's standard error is `r fmt(treat$se, 3)`. We add one more column. Which makes that standard error smallest?
+With only treat in the model, the gap's standard error is&nbsp;`r fmt(treat$se, 3)`
+]
+
+.box-8.small[
+We add one more column. Which makes that standard error smallest?
 ]
 
 .options[
@@ -1212,13 +1216,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Friday, March 12: Lab 10]
 
-Quiz: final review. Bring a calculator and your questions
+.box-inv-1.small[Quiz: final review. Bring a calculator and your questions]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 19: Final exam]
 
-10:30 AM to 12:30 PM. Cumulative
+.box-inv-6.small[10:30 AM to 12:30 PM. Cumulative]
 ]
 
 .box-3.small[Nothing more is due in MindTap]
@@ -1267,13 +1271,6 @@ Quiz: final review. Bring a calculator and your questions
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

@@ -87,7 +87,7 @@ class: title title-1
 
 # The z-score
 
-.box-inv-1.small[Where a score sits, in standard deviations from the mean]
+.box-1.small[Where a score sits, in standard deviations from the mean]
 
 $$
 z = \frac{X - \mu}{\sigma}
@@ -122,6 +122,7 @@ ggplot(scores, aes(x = score)) +
 
 ```{r sim-means, echo=FALSE, results="asis"}
 sim_frame(
+  height = 540,
   alt = "Simulator showing 551 means of samples of 10 from a normal population, stacked into a bell shape around 100",
   step = 2, n = 10, view = "raw", draws = 551
 )

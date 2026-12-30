@@ -234,7 +234,7 @@ ggplot(score_pct, aes(x = score, y = pct)) +
   theme_slides(19)
 ```
 
-.box-inv-1.small[Each SD is `r fmt(sigma)` points. Andy's `r fmt(dev)` points are `r fmt(dev)` / `r fmt(sigma)` = `r fmt(z_andy)` SDs]
+.box-1.small[Each SD is `r fmt(sigma)` points. Andy's `r fmt(dev)` points are `r fmt(dev)` / `r fmt(sigma)` = `r fmt(z_andy)` SDs]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -251,18 +251,18 @@ z = \frac{X - \mu}{\sigma} = \frac{19 - `r fmt(mu)`}{`r fmt(sigma)`} = `r fmt(z_
 $$
 
 .pull-left[
-.box-inv-1.small[X − μ]
+.box-1.small[X − μ]
 
-How far the score is from the mean, in points. This is the deviation from Tuesday
+.box-inv-1.small[How far the score is from the mean, in points. This is the deviation from Tuesday]
 ]
 
 .pull-right[
-.box-inv-1.small[σ]
+.box-1.small[σ]
 
-The ruler. It says how big a step is in this distribution
+.box-inv-1.small[The ruler. It says how big a step is in this distribution]
 ]
 
-.box-1.small[Treat the `r n_all` students as a population: μ = `r fmt(mu)` and σ = `r fmt(sigma)`]
+.box-inv-1.small[Treat the `r n_all` students as a population: μ = `r fmt(mu)` and σ = `r fmt(sigma)`]
 
 ???
 
@@ -285,7 +285,7 @@ tibble(X = c(andy, 15, 11, 5)) %>%
   kable(format = "html", align = "ccccl", table.attr = 'class="deck-table"')
 ```
 
-.box-inv-1.small[z = 0 is the mean. Most of these students sit between z = −2 and z = +2: `r round(100 * mean(abs(z_math) < 2))`% of them]
+.box-1.small[z = 0 is the mean. Most of these students sit between z = −2 and z = +2: `r round(100 * mean(abs(z_math) < 2))`% of them]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -298,21 +298,21 @@ X = \mu + z\sigma = `r fmt(mu)` + `r fmt(z_andy)` \times `r fmt(sigma)` = `r fmt
 $$
 
 .pull-left-3[
-.box-inv-1.small[First, read the z]
+.box-1.small[First, read the z]
 
-.center[z = `r fmt(z_andy)`, so Andy is above the mean]
+.box-inv-1.small[z = `r fmt(z_andy)`, so Andy is above the mean]
 ]
 
 .pull-middle-3[
-.box-inv-1.small[Then go back to points]
+.box-1.small[Then go back to points]
 
-.center[`r fmt(z_andy)` × `r fmt(sigma)` = `r fmt(dev)` points away]
+.box-inv-1.small[`r fmt(z_andy)` × `r fmt(sigma)` = `r fmt(dev)` points away]
 ]
 
 .pull-right-3[
-.box-inv-1.small[Last, add the mean]
+.box-1.small[Last, add the mean]
 
-.center[`r fmt(mu)` + `r fmt(dev)` = `r fmt(andy)`]
+.box-inv-1.small[`r fmt(mu)` + `r fmt(dev)` = `r fmt(andy)`]
 ]
 
 ???
@@ -332,7 +332,7 @@ tribble(
   kable(format = "html", align = "lcc", escape = FALSE, table.attr = 'class="deck-table"')
 ```
 
-.box-inv-1.small[
+.box-1.small[
 Tuesday's five: M = `r fmt(five_m, 1)` and σ̂ = `r fmt(five_sd)`. In this sample, the `r max(five)` has z = `r fmt((max(five) - five_m) / five_sd)`
 ]
 
@@ -353,15 +353,15 @@ class: title title-8
 
 # Try it: Go there and back
 
-.box-8.small.sp-after-half[For the math test: μ = `r fmt(mu)` and σ = `r fmt(sigma)`]
+.box-inv-8.small.sp-after-half[For the math test: μ = `r fmt(mu)` and σ = `r fmt(sigma)`]
 
-.box-inv-8.small[**1.** A student scored 9. What's the z-score?]
+.box-8.small[**1.** A student scored 9. What's the z-score?]
 
-.box-inv-8.small[**2.** A student has z = +1.50. What's the score?]
+.box-8.small[**2.** A student has z = +1.50. What's the score?]
 
-.box-inv-8.small.sp-after-half[**3.** In Tuesday's sample, M = `r fmt(five_m, 1)` and σ̂ = `r fmt(five_sd)`. Find the z of the `r min(five)`.]
+.box-8.small.sp-after-half[**3.** In Tuesday's sample, M = `r fmt(five_m, 1)` and σ̂ = `r fmt(five_sd)`. Find the z of the `r min(five)`.]
 
-.box-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote]
+.box-inv-8.small[Work alone for two minutes. Compare with a neighbor. Then we vote]
 
 ???
 
@@ -374,21 +374,21 @@ class: title title-8
 # Try it: Answer
 
 .pull-left-3[
-.box-inv-8.medium[Question 1]
+.box-8.medium[Question 1]
 
-.center[(9 − `r fmt(mu)`) / `r fmt(sigma)` = **`r fmt(z_of(9))`**]
+.box-inv-8.small[(9 − `r fmt(mu)`) / `r fmt(sigma)` = **`r fmt(z_of(9))`**]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[Question 2]
+.box-8.medium[Question 2]
 
-.center[`r fmt(mu)` + 1.50 × `r fmt(sigma)` = **`r fmt(mu + 1.5 * sigma)`**]
+.box-inv-8.small[`r fmt(mu)` + 1.50 × `r fmt(sigma)` = **`r fmt(mu + 1.5 * sigma)`**]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[Question 3]
+.box-8.medium[Question 3]
 
-.center[(`r min(five)` − `r fmt(five_m, 1)`) / `r fmt(five_sd)` = **`r fmt((min(five) - five_m) / five_sd)`**]
+.box-inv-8.small[(`r min(five)` − `r fmt(five_m, 1)`) / `r fmt(five_sd)` = **`r fmt((min(five) - five_m) / five_sd)`**]
 ]
 
 .box-8.small[A negative z-score means below the mean. It doesn't mean a bad score]
@@ -413,7 +413,7 @@ class: title title-6
 relabel_plot(identity, paste0("Math score at baseline (out of ", max_m, ")"))
 ```
 
-.box-inv-6.small[It's only a label. We could relabel every score, and everyone would keep their place]
+.box-6.small[It's only a label. We could relabel every score, and everyone would keep their place]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -425,7 +425,7 @@ relabel_plot(identity, paste0("Math score at baseline (out of ", max_m, ")"))
 relabel_plot(function(x) x - 10, "Score − 10")
 ```
 
-.box-inv-6.small[Mean: `r fmt(mu)` → `r fmt(mu - 10)`. The SD stays at `r fmt(sigma)`. Andy is still `r fmt(z_andy)` SDs above the mean]
+.box-6.small[Mean: `r fmt(mu)` → `r fmt(mu - 10)`. The SD stays at `r fmt(sigma)`. Andy is still `r fmt(z_andy)` SDs above the mean]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -437,7 +437,7 @@ relabel_plot(function(x) x - 10, "Score − 10")
 relabel_plot(function(x) x * 10, "Score × 10", d = 1)
 ```
 
-.box-inv-6.small[Mean: `r fmt(mu)` → `r fmt(mu * 10, 1)`. SD: `r fmt(sigma)` → `r fmt(sigma * 10, 1)`. Andy is still `r fmt(z_andy)` SDs above the mean]
+.box-6.small[Mean: `r fmt(mu)` → `r fmt(mu * 10, 1)`. SD: `r fmt(sigma)` → `r fmt(sigma * 10, 1)`. Andy is still `r fmt(z_andy)` SDs above the mean]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -449,7 +449,7 @@ relabel_plot(function(x) x * 10, "Score × 10", d = 1)
 relabel_plot(function(x) (x - 10) * 10, "(Score − 10) × 10", d = 1)
 ```
 
-.box-inv-6.small[Mean: `r fmt(mu)` → `r fmt((mu - 10) * 10, 1)`. SD: `r fmt(sigma)` → `r fmt(sigma * 10, 1)`. Andy is still `r fmt(z_andy)` SDs above the mean]
+.box-6.small[Mean: `r fmt(mu)` → `r fmt((mu - 10) * 10, 1)`. SD: `r fmt(sigma)` → `r fmt(sigma * 10, 1)`. Andy is still `r fmt(z_andy)` SDs above the mean]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -493,7 +493,7 @@ bind_rows(
   theme_slides(19)
 ```
 
-.box-inv-6.small[Now 4 and 6 are 20 apart, but 18 and 20 are 76 apart]
+.box-6.small[Now 4 and 6 are 20 apart, but 18 and 20 are 76 apart]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -521,7 +521,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Take every math score. Subtract `r fmt(mu)`, the mean. Then divide by `r fmt(sigma)`, the SD. What are the new mean and SD?
+Take every math score. Subtract `r fmt(mu)`, the mean. Then divide by `r fmt(sigma)`, the SD
+]
+
+.box-8.small[
+What are the new mean and SD?
 ]
 
 .options[
@@ -568,7 +572,7 @@ class: title title-8 poll-answer
 Subtracting moves the mean from `r fmt(mu)` to 0. The SD doesn't change
 ]
 
-.box-8.small[
+.box-inv-8.small[
 Dividing takes the SD from `r fmt(sigma)` to 1. The mean stays at 0
 ]
 
@@ -593,15 +597,15 @@ z = \frac{X - \mu}{\sigma}
 $$
 
 .pull-left[
-.box-inv-3.small[Subtract one constant]
+.box-3.small[Subtract one constant]
 
-That constant is the mean
+.box-inv-3.small[That constant is the mean]
 ]
 
 .pull-right[
-.box-inv-3.small[Divide by another constant]
+.box-3.small[Divide by another constant]
 
-That constant is the standard deviation
+.box-inv-3.small[That constant is the standard deviation]
 ]
 
 .box-3.small[Do it to every score and you get a *standardized* distribution]
@@ -628,7 +632,7 @@ ggplot(score_pct, aes(x = score, y = pct)) +
   theme_slides()
 ```
 
-.box-inv-3.small[The z-scores have mean `r fmt(abs(round(mean(z_math), 2)))` and SD `r fmt(sqrt(mean(z_math^2)))`. Every student keeps their place]
+.box-3.small[The z-scores have mean `r fmt(abs(round(mean(z_math), 2)))` and SD `r fmt(sqrt(mean(z_math^2)))`. Every student keeps their place]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -664,7 +668,7 @@ ggplot(shape_data, aes(x = x, y = pct, width = w)) +
   theme_slides(19)
 ```
 
-.box-inv-3.small[A skewed distribution stays skewed. Only the axis changes]
+.box-3.small[A skewed distribution stays skewed. Only the axis changes]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -681,15 +685,15 @@ $$
 $$
 
 .pull-left[
-.box-inv-3.small[Mean 500, SD 100]
+.box-3.small[Mean 500, SD 100]
 
-.center[Andy: 500 + `r fmt(z_andy)` × 100 = **`r fmt(500 + round(z_andy, 2) * 100, 0)`**]
+.box-inv-3.small[Andy: 500 + `r fmt(z_andy)` × 100 = **`r fmt(500 + round(z_andy, 2) * 100, 0)`**]
 ]
 
 .pull-right[
-.box-inv-3.small[Mean 100, SD 15]
+.box-3.small[Mean 100, SD 15]
 
-.center[Andy: 100 + `r fmt(z_andy)` × 15 = **`r fmt(100 + round(z_andy, 2) * 15, 0)`**]
+.box-inv-3.small[Andy: 100 + `r fmt(z_andy)` × 15 = **`r fmt(100 + round(z_andy, 2) * 15, 0)`**]
 ]
 
 .box-3.small[Same student, same place. Nobody needs to see a negative score or a decimal]
@@ -715,7 +719,7 @@ tibble(X = c(3, 7, 11, 15, 19)) %>%
   kable(format = "html", align = "c", table.attr = 'class="deck-table tight beside"')
 ```
 
-.box-inv-3.small[The study's scaled math scores do this too: mean `r fmt(abs(round(mean(baseline$m_theta_eap, na.rm = TRUE), 2)))`, SD `r fmt(sd(baseline$m_theta_eap, na.rm = TRUE))` at baseline]
+.box-3.small[The study's scaled math scores do this too: mean `r fmt(abs(round(mean(baseline$m_theta_eap, na.rm = TRUE), 2)))`, SD `r fmt(sd(baseline$m_theta_eap, na.rm = TRUE))` at baseline]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019). Cover: ETS, *GRE Guide to the Use of Scores, 2024–25*.]
 
@@ -755,7 +759,7 @@ ggplot(two_tests, aes(x = score, y = pct)) +
   theme_slides(19)
 ```
 
-.box-inv-3.small[Percent correct says Hindi: `r round(100 * andy / max_h)`% against `r round(100 * andy / max_m)`%. z-scores say math: `r fmt(z_andy)` against `r fmt(z_andy_h)`]
+.box-3.small[Percent correct says Hindi: `r round(100 * andy / max_h)`% against `r round(100 * andy / max_m)`%. z-scores say math: `r fmt(z_andy)` against `r fmt(z_andy_h)`]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -790,24 +794,24 @@ class: title title-8
 # Play it: z-scores
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[The mean of any full set of z-scores]
+.box-inv-8.small[The mean of any full set of z-scores]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[On a test with μ = 40 and σ = 8, the score with z = −1.5]
+.box-inv-8.small[On a test with μ = 40 and σ = 8, the score with z = −1.5]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[What 5 bonus points for everyone do to a z-score]
+.box-inv-8.small[What 5 bonus points for everyone do to a .nb[z-score]]
 ]
 
-.box-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
+.box-inv-8.small.sp-after-half[Answer with a neighbor, as a question. Nothing is scored]
 
 ???
 
@@ -820,27 +824,27 @@ class: title title-8
 # Play it: Answers
 
 .pull-left-3[
-.box-inv-8.medium[100]
+.box-8.medium[100]
 
-.center[**What is 0?**]
+.box-inv-8.small[**What is 0?**]
 
-.center[The deviations add up to zero]
+.box-inv-8.small[The deviations add up to zero]
 ]
 
 .pull-middle-3[
-.box-inv-8.medium[200]
+.box-8.medium[200]
 
-.center[**What is 28?**]
+.box-inv-8.small[**What is 28?**]
 
-.center[40 − 1.5 × 8 = 28]
+.box-inv-8.small[40 − 1.5 × 8 = 28]
 ]
 
 .pull-right-3[
-.box-inv-8.medium[300]
+.box-8.medium[300]
 
-.center[**What is nothing?**]
+.box-inv-8.small[**What is nothing?**]
 
-.center[X and μ both rise by 5, and σ stays]
+.box-inv-8.small[X and μ both rise by 5, and σ stays]
 ]
 
 ---
@@ -870,13 +874,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Before Tuesday]
 
-Read Chapter 6
+.box-inv-1.small[Read Chapter 6]
 ]
 
 .pull-right[
 .box-6.small[Tomorrow: Lab 2]
 
-Bring a calculator and a laptop. It includes a 15-minute individual check
+.box-inv-6.small[Bring a calculator and a laptop. It includes a 15-minute individual check]
 ]
 
 .box-3.small[The Problem Set for Chapter 5 is due Sunday at 6 PM]
@@ -920,13 +924,6 @@ Bring a calculator and a laptop. It includes a 15-minute individual check
   left: 60px;
   font-size: 0.55em;
   color: #47505a;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

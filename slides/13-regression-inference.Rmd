@@ -274,7 +274,7 @@ ggplot(both, aes(x = X, y = Y)) +
   theme_slides()
 ```
 
-.box-inv-1.small[Treat our `r all$n` students as a population. Each sample of 8 gets its own line]
+.box-1.small[Treat our `r all$n` students as a population. Each sample of 8 gets its own line]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -304,7 +304,7 @@ tribble(
 
 .box-inv-1.small[A population line uses plain numbers, such as Y = `r fmt(sim_a)` + `r fmt(sim_b)`X, so β = `r fmt(sim_b)` here]
 
-.book-tag[Careful: in Topic 7, β was the Type 2 error rate. Here it's a slope. Same letter, different job]
+.box-inv-1.small[Careful: in Topic 7, β was the Type 2 error rate. Here it's a slope. Same letter, different job]
 
 ???
 
@@ -374,7 +374,7 @@ tibble(b = draws_8) %>%
   theme_slides()
 ```
 
-.box-inv-1.small[The middle 95% runs from `r fmt(draws_range[1])` to `r fmt(draws_range[2])`, and only `r pct(draws_high, 1)` of samples reach `r fmt(eight$b)`. The SD of this pile is the standard error of b]
+.box-1.small[The middle 95% runs from `r fmt(draws_range[1])` to `r fmt(draws_range[2])`, and only `r pct(draws_high, 1)` of samples reach `r fmt(eight$b)`. The SD of this pile is the standard error of b]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -406,7 +406,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Two studies draw `r n_study` Mindspark students, again and again. Study A takes any baseline score. Study B takes only baseline scores from `r band_lo` to `r band_hi`. Whose b bounces more from sample to sample?
+Two studies draw `r n_study` Mindspark students, again and again. Study A takes any baseline score. Study B takes only baseline scores from `r band_lo` to `r band_hi`
+]
+
+.box-8.small[
+Whose b bounces more from sample to sample?
 ]
 
 .options[
@@ -489,7 +493,7 @@ ggplot(band_draws, aes(x = b)) +
   theme_slides(18)
 ```
 
-.box-inv-8.small[Same number of students. The only change is how far apart they are on X]
+.box-8.small[Same number of students. The only change is how far apart they are on X]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -803,10 +807,12 @@ class: title title-8
 .pull-right[
 .box-8.small.sp-after-half[Test H₀: β = 0 with α = 0.05 and two tails. The cutoff is t(`r fifth$df`) = ±`r fmt(fifth$crit, 3)`]
 
-.box-inv-8.small[Find MS<sub>residual</sub>, then σ̂<sub>b</sub>, then t. Then decide]
+.box-8.small[Find MS<sub>residual</sub>, then σ̂<sub>b</sub>, then t. Then decide]
 ]
 
-.box-inv-8.small[First, predict: Topic 11 tested these students' r. What will t be today? Then work alone, compare with a neighbor, and vote with hands: reject or maintain?]
+.box-8.small.sp-after-half[First, predict: Topic 11 tested these students' r. What will t be today?]
+
+.box-inv-8.small[Then work alone, compare with a neighbor, and vote with hands: reject or maintain?]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1056,7 +1062,7 @@ r_block(ses_out[keep], width = 66)
 ]
 ]
 
-.box-8.small[Answer with a neighbor, as a question. Nothing is scored]
+.box-inv-8.small[Answer with a neighbor, as a question. Nothing is scored]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -1148,13 +1154,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Thursday, March 11: Topic 14]
 
-Regression: groups and interactions. Read section 13-1
+.box-inv-1.small[Regression: groups and interactions. Read section 13-1]
 ]
 
 .pull-right[
 .box-6.small[Friday, March 12: Lab 10]
 
-Quiz: final review. Bring a calculator and your questions
+.box-inv-6.small[Quiz: final review. Bring a calculator and your questions]
 ]
 
 .box-3.small[Friday, March 19: the final exam, 10:30 AM to 12:30 PM]
@@ -1219,13 +1225,6 @@ Quiz: final review. Bring a calculator and your questions
 .source a {
   color: #244a70;
   text-decoration: underline;
-}
-
-.book-tag {
-  margin-top: 0.7em;
-  font-size: 0.65em;
-  color: #47505a;
-  text-align: right;
 }
 
 table.deck-table {

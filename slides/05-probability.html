@@ -4,7 +4,7 @@
     <title>Probability</title>
     <meta charset="utf-8" />
     <meta name="author" content="Andreas de Barros" />
-    <meta name="date" content="2026-12-29" />
+    <meta name="date" content="2026-12-30" />
     <script src="libs/header-attrs-2.32/header-attrs.js"></script>
     <link href="libs/remark-css-0.0.1/default.css" rel="stylesheet" />
     <link href="libs/tile-view-0.2.6/tile-view.css" rel="stylesheet" />
@@ -94,7 +94,7 @@ class: title title-8
 
 &lt;img src="05-probability_files/figure-html/cycle-plot-1.png" alt="A cycle of four arrows, from the population, to selecting a sample, to the sample, to generalizing the results, and back to the population. A handwritten note points at generalizing the results and says, today's groundwork." width="88%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-8.small[A sample is never the whole story. Probability says how much it can fool us]
+.box-8.small[A sample is never the whole story. Probability says how much it can fool us]
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*.]
 
@@ -114,7 +114,7 @@ class: title title-8
 
 --
 
-.box-inv-8.small[And how weird must it be before I decide I was wrong?]
+.box-8.small[And how weird must it be before I decide I was wrong?]
 
 .source[Artwork by Allison Horst, [allisonhorst.com](https://allisonhorst.com/everything-else).]
 
@@ -184,16 +184,16 @@ Proportion, probability and percentage are the same idea here. We'll move betwee
 .pull-left[
 .box-1.medium[Random]
 
-Everyone has the same chance of being picked
+.box-inv-1.small[Everyone has the same chance of being picked]
 ]
 
 .pull-right[
 .box-1.medium[Independent]
 
-One draw doesn't change the chances for the next
+.box-inv-1.small[One draw doesn't change the chances for the next]
 ]
 
-.box-inv-1.small[
+.box-1.small[
 Together these are called *independent and identically distributed*, or i.i.d. Every formula in this course leans on it
 ]
 
@@ -207,7 +207,7 @@ A friend-of-a-friend survey isn't random. Picking a whole classroom isn't indepe
 
 &lt;img src="05-probability_files/figure-html/pretend-plot-1.png" alt="Bar chart of how many of the 619 students got each baseline math score. Scores run from 0 to 26, and the tallest bar is 76 students at a score of 12." width="78%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-1.small[They're really a sample from Delhi. For today they're everyone, so we write μ = 11.12 and σ = 3.90]
+.box-1.small[They're really a sample from Delhi. For today they're everyone, so we write μ = 11.12 and σ = 3.90]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -310,21 +310,21 @@ class: title title-8
 # Try it: Answer
 
 .pull-left-3[
-.box-inv-8.small[p(X = 10)]
+.box-8.small[p(X = 10)]
 
-.center[66 / 619 = **0.107**]
+.box-inv-8.small[66 / 619 = **0.107**]
 ]
 
 .pull-middle-3[
-.box-inv-8.small[p(9 ≤ X ≤ 11)]
+.box-8.small[p(9 ≤ X ≤ 11)]
 
-.center[(55 + 66 + 60) / 619 = **0.292**]
+.box-inv-8.small[(55 + 66 + 60) / 619 = **0.292**]
 ]
 
 .pull-right-3[
-.box-inv-8.small[p(X ≥ 20)]
+.box-8.small[p(X ≥ 20)]
 
-.center[12 / 619 = **0.019**]
+.box-inv-8.small[12 / 619 = **0.019**]
 ]
 
 .box-8.small[A score of 20 or more is rare here. That's the sense of "weird" we'll use all quarter]
@@ -353,7 +353,7 @@ class: title title-6
 
 &lt;img src="05-probability_files/figure-html/prop-plot-1.png" alt="The same bars of Mindspark scores, now with proportion of students on the vertical axis. The tallest bar is 0.123 at a score of 12." width="78%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[Same shape, new axis. Each bar is now a probability, and all the bars add up to 1]
+.box-6.small[Same shape, new axis. Each bar is now a probability, and all the bars add up to 1]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -367,7 +367,7 @@ Scores here are whole numbers from 0 to 26, so we can list every outcome. The wo
 
 &lt;img src="05-probability_files/figure-html/narrow-bars-1.png" alt="Three bar charts of the same normal curve with mean 11.12 and standard deviation 3.90. With bars 4 points wide the tallest bar is about 0.38. With bars 1 point wide it is about 0.10. With bars a quarter of a point wide it is about 0.03. The bars get shorter as they get narrower." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[A continuous variable has endless possible values. The chance of any one exact value is zero]
+.box-6.small[A continuous variable has endless possible values. The chance of any one exact value is zero]
 
 ???
 
@@ -379,7 +379,7 @@ Think of time spent on a test. Exactly 12.000000 minutes never happens. The bars
 
 &lt;img src="05-probability_files/figure-html/density-plot-1.png" alt="A smooth bell curve of density over scores from 0 to 26. A label near the peak says scores crowd together here. A label near the right tail says they thin out here." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-6.small[Height isn't a probability. It tells you how concentrated the probability is around that point]
+.box-6.small[Height isn't a probability. It tells you how concentrated the probability is around that point]
 
 ---
 
@@ -475,7 +475,7 @@ It's a common shape for populations, which is why we start here. Look at the for
 
 &lt;img src="05-probability_files/figure-html/sections-plot-1.png" alt="A normal curve divided at each standard deviation. From the mean to 1 standard deviation holds 34.13%. From 1 to 2 holds 13.59%. Beyond 2 holds 2.28%. The left side mirrors the right." width="86%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Each mark is one standard deviation. The areas are always the same]
+.box-3.small[Each mark is one standard deviation. The areas are always the same]
 
 ???
 
@@ -487,7 +487,7 @@ The tail sections hold everything beyond 2, so the outer labels sit a little abo
 
 &lt;img src="05-probability_files/figure-html/relabel-plot-1.png" alt="A normal curve with two axes. The bottom axis shows z-scores from minus 3 to 3. The top axis shows the same points as math scores, with the mean of 11.12 above z equals 0." width="84%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[z = (X − μ) / σ moves the mean to 0 and the SD to 1. The shape doesn't change]
+.box-3.small[z = (X − μ) / σ moves the mean to 0 and the SD to 1. The shape doesn't change]
 
 ???
 
@@ -499,7 +499,7 @@ This is Topic 4's z-score. A standard normal distribution is a normal distributi
 
 &lt;img src="05-probability_files/figure-html/check-plot-1.png" alt="Bars of the Mindspark scores as proportions, with a normal curve of mean 11.12 and standard deviation 3.90 drawn over them. The curve follows the bars closely." width="82%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-3.small[Within 1 σ: 71% of students, 68% of the curve. Within 2 σ: 94% and 95%]
+.box-3.small[Within 1 σ: 71% of students, 68% of the curve. Within 2 σ: 94% and 95%]
 
 .source[Data: Muralidharan, Singh, and Ganimian (2019).]
 
@@ -533,7 +533,7 @@ Both come straight from the sections on the previous slide. A probability that s
 
 # Watch it happen, one person at a time
 
-&lt;div class="sim-slide" style="height: 515px;"&gt;
+&lt;div class="sim-slide" style="height: 490px;"&gt;
 &lt;iframe class="sim-live" src="../simulator/index.html?ui=slide&amp;step=1&amp;view=stat&amp;draws=551&amp;seed=15" title="Simulator with three panels. The top panel is a normal population with mean 100 and SD 15. The middle panel shows one person's score and z-score. The bottom panel stacks the z-scores of 551 people into a bell shape, with about 5 percent beyond plus or minus 1.96." loading="lazy"&gt;&lt;/iframe&gt;
 &lt;img class="sim-static" src="img/sim/6f8aa42a90bb.png" alt="Simulator with three panels. The top panel is a normal population with mean 100 and SD 15. The middle panel shows one person's score and z-score. The bottom panel stacks the z-scores of 551 people into a bell shape, with about 5 percent beyond plus or minus 1.96."&gt;
 &lt;/div&gt;
@@ -564,7 +564,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-You know that p(z &gt; 1) = 0.1587 and p(z &gt; 2) = 0.0228. Now pick the spot halfway between. What's p(z &gt; 1.5)?
+You know that p(z &gt; 1) = 0.1587 and p(z &gt; 2) = 0.0228. Now pick the spot halfway between
+]
+
+.box-8.small[
+What's p(z &gt; 1.5)?
 ]
 
 .options[
@@ -621,7 +625,7 @@ class: title title-8
 
 .box-inv-8.medium.sp-after-half[Read sections 7-1 and 7-2 for the second half of class]
 
-.box-8.medium[Bring a calculator: we'll use the table]
+.box-inv-8.medium[Bring a calculator: we'll use the table]
 
 ---
 
@@ -660,7 +664,7 @@ class: title title-5
 
 &lt;img src="05-probability_files/figure-html/columns-plot-1.png" alt="Three normal curves, each with a line at z equals 1. The body, everything below z, is shaded at 0.8413. The tail, everything above z, is shaded at 0.1587. The area between the mean and z is shaded at 0.3413." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-5.small[These are the three areas for z = 1. Body and tail always add up to 1]
+.box-5.small[These are the three areas for z = 1. Body and tail always add up to 1]
 
 ???
 
@@ -728,18 +732,19 @@ The table in the book's appendix has these same columns, labeled A to D. The exa
 # Sketch first, then pick the column
 
 .pull-left[
-.steps[
-1. Draw the curve and shade the area you want
-2. Mark your z-scores
-3. Is that a body, a tail, or a piece from the mean?
-4. Read the column, then add or subtract
-]
+.box-inv-5.small[**1.** Draw the curve and shade the area you want]
+
+.box-inv-5.small[**2.** Mark your z-scores]
+
+.box-inv-5.small[**3.** Is that a body, a tail, or a piece from the mean?]
+
+.box-inv-5.small[**4.** Read the column, then add or subtract]
 ]
 
 .pull-right[
 &lt;img src="05-probability_files/figure-html/sketch-plot-1.png" alt="A normal curve with the area from z equals minus 1 to z equals 1.5 shaded and split at the mean. The left piece is 0.3413 and the right piece is 0.4332." width="100%" style="display: block; margin: auto;" /&gt;
 
-.center[p(−1 &lt; z &lt; 1.5) = **0.7745**]
+.box-5.small[p(−1 &lt; z &lt; 1.5) = **0.7745**]
 ]
 
 ???
@@ -752,7 +757,7 @@ Most mistakes in this chapter come from skipping the sketch. Here the area cross
 
 &lt;img src="05-probability_files/figure-html/mirror-plot-1.png" alt="Two normal curves. On the left the area below z equals minus 1.5 is shaded. On the right the area above z equals 1.5 is shaded. The two shaded areas match." width="90%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-5.small[The table lists only positive z. Both tails here equal 0.0668, so drop the sign and read the tail]
+.box-5.small[The table lists only positive z. Both tails here equal 0.0668, so drop the sign and read the tail]
 
 ---
 
@@ -803,7 +808,7 @@ Remember 1.96. It will come back for the rest of the quarter.
 &lt;/tbody&gt;
 &lt;/table&gt;
 
-.box-inv-5.small[The 0 and the 1 are μ and σ. The body is everything below z, so a tail is 1 minus the formula]
+.box-5.small[The 0 and the 1 are μ and σ. The body is everything below z, so a tail is 1 minus the formula]
 
 ???
 
@@ -858,11 +863,11 @@ class: title title-8
 **3** 90% of scores fall below which z?
 ]
 .option[
-**4** The middle 60% lies between which two z-scores?
+**4** The middle 60% lies between which two .nb[z-scores]?
 ]
 ]
 
-.box-8.small[Sketch first. Work alone, compare with a neighbor, then we vote]
+.box-inv-8.small[Sketch first. Work alone, compare with a neighbor, then we vote]
 
 ???
 
@@ -896,7 +901,7 @@ class: title title-7
 
 &lt;img src="05-probability_files/figure-html/three-normals-1.png" alt="Three identical bell curves with different horizontal axes: Mindspark math with mean 11.12 and SD 3.90, an IQ test with mean 100 and SD 15, and the SAT with mean 1029 and SD 235." width="92%" style="display: block; margin: auto;" /&gt;
 
-.box-inv-7.small[Convert to z and one table serves them all. But the population must be normal, or the table's areas are wrong]
+.box-7.small[Convert to z and one table serves them all. But the population must be normal, or the table's areas are wrong]
 
 .source[Mindspark: Muralidharan, Singh, and Ganimian (2019). SAT: College Board, 2025 SAT Suite Annual Report.]
 
@@ -925,16 +930,16 @@ Unit normal table
 .pull-left[
 .box-7.small[Have a score?]
 
-Go right: find z, then read the area
+.box-inv-7.small[Go right: find z, then read the area]
 ]
 
 .pull-right[
 .box-7.small[Have a share?]
 
-Go left: read z from the table, then find X
+.box-inv-7.small[Go left: read z from the table, then find X]
 ]
 
-.box-inv-7.small[You can't jump straight from X to a probability. Every trip goes through z]
+.box-7.small[You can't jump straight from X to a probability. Every trip goes through z]
 
 .source[After a figure in Gravetter et al., *Essentials of Statistics for the Behavioral Sciences*.]
 
@@ -943,7 +948,7 @@ Go left: read z from the table, then find X
 # How many students scored above 1200?
 
 .pull-left[
-.box-7.small[Class of 2025: μ = 1029, σ = 235. Treat it as normal]
+.box-inv-7.small[Class of 2025: μ = 1029, σ = 235. Treat it as normal]
 
 .box-inv-7.small[z = (1200 − 1029) / 235 = 0.73]
 
@@ -1020,23 +1025,23 @@ class: title title-8
 .pull-left[
 .box-8.medium[For 100]
 
-The percentile rank of z = 0
+.box-inv-8.small[The percentile rank of z = 0]
 ]
 
 .pull-right[
 .box-8.medium[For 200]
 
-The share of a normal population above z = −1
+.box-inv-8.small[The share of a normal population above z = −1]
 ]
 
 --
 
 .pull-left[
-.center[**What is the 50th?**]
+.box-inv-8.small[**What is the 50th?**]
 ]
 
 .pull-right[
-.center[**What is about 84%?**]
+.box-inv-8.small[**What is about 84%?**]
 ]
 
 ???
@@ -1062,7 +1067,11 @@ or go to [PollEv.com/adb](https://pollev.com/adb)
 ]
 
 .box-inv-8.small[
-Mindspark's curve has μ = 11.12 and σ = 3.90. Treating it as normal, this score is the 90th percentile. In the table, the tail 0.10 is closest at z = 1.28
+Mindspark's curve has μ = 11.12 and σ = 3.90
+]
+
+.box-8.small[
+Treating it as normal, this score is the 90th percentile. In the table, the tail 0.10 is closest at z = 1.28
 ]
 
 .options[
@@ -1156,13 +1165,13 @@ class: title title-8
 .pull-left[
 .box-1.small[Right now]
 
-Topic 6 starts: sampling distributions, from sections 7-1 and 7-2
+.box-inv-1.small[Topic 6 starts: sampling distributions, from sections 7-1 and 7-2]
 ]
 
 .pull-right[
 .box-6.small[This Friday: Lab 3]
 
-Quiz, covering everything through z-scores and probability. Bring a calculator and your questions
+.box-inv-6.small[Quiz, covering everything through .nb[z-scores] and probability. Bring a calculator and your questions]
 ]
 
 .box-3.small[The Problem Set for Chapter 6 is due Sunday, January 24 at 6 PM]
@@ -1266,15 +1275,6 @@ table.deck-table td {
   opacity: 0.6;
 }
 
-.steps {
-  font-size: 0.8em;
-  line-height: 1.25;
-}
-
-.steps li {
-  margin-bottom: 0.4em;
-}
-
 /* The three stops from a score to a probability */
 .stops {
   display: grid;
@@ -1291,7 +1291,10 @@ table.deck-table td {
   font-weight: bold;
   text-align: center;
   padding: 0.7em 0.2em;
+  display: block;
 }
+
+.stops &gt; p { margin: 0; }
 
 .link {
   text-align: center;
