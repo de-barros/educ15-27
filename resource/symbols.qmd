@@ -8,10 +8,10 @@ In class, we put a hat on an estimate: σ̂ is our estimate of σ. The book and 
 ::: {.callout-tip}
 ## One rule covers most of it
 
-Where the book or MindTap writes **s**, read **σ̂**. So s² is σ̂², and s<sub>M</sub> is σ̂<sub>M</sub>. Both are based on SS / (n − 1).
+Where the book or MindTap writes **s**, read **σ̂**. So s² is σ̂², and s<sub>M</sub> is σ̂<sub>M</sub>. Both are based on SS / (n − 1). Anything else attached to the s stays the same: s²<sub>p</sub> is σ̂²<sub>p</sub>, and s<sub>r</sub> is σ̂<sub>r</sub>.
 :::
 
-Most other symbols are the same in both: μ, σ, σ<sub>M</sub>, M, SS, n, df, z, t, F, r, ρ, and the line's a and b.
+Most other symbols are the same in both: μ, σ, σ<sub>M</sub>, M, SS, n, df, z, t, F, r, ρ, and the line's a and b. So is η², except that we add a hat.
 
 ## The same test, written both ways
 
@@ -26,40 +26,41 @@ Five made-up scores: 4, 6, 7, 8 and 10. We test H₀: μ = 5. The mean is M = 7,
 
 The book also writes the standard error as $\sqrt{s^2 / n}$. That's the same number: $\sqrt{5 / 5} = 1.00$.
 
-## Estimates of spread
+## Different names
 
 | What it is | Our slides | The book and MindTap | Topic |
-|:---------------------------|:-------------|:-------------|:----|
-| Estimated population variance | $\hat{\sigma}^2$ | $s^2$ | 3 |
-| Estimated population SD | $\hat{\sigma}$ | $s$ | 3 |
-| Estimated standard error of M | $\hat{\sigma}_M$ | $s_M$ | 6, 8 |
-| Pooled variance of two samples | $\hat{\sigma}^2_p$ | $s^2_p$ | 9 |
-| Estimated standard error of a gap between two means | $\hat{\sigma}_{M_1 - M_2}$ | $s_{(M_1 - M_2)}$ | 9 |
-| Mean gain, and its estimated standard error | $M$ and $\hat{\sigma}_M$, from the gains | $M_D$ and $s_{M_D}$ | 9 |
-| Estimated standard error of r | $\hat{\sigma}_r$ | $s_r$ | 11 |
-| Estimated SDs of X and Y | $\hat{\sigma}_X$ and $\hat{\sigma}_Y$ | $s_X$ and $s_Y$ | 12 |
-
-## Effect sizes, ANOVA and regression
-
-| What it is | Our slides | The book and MindTap | Topic |
-|:--------------|:----------------------|:------------------|:------|
-| Effect size for a mean or a gap, estimated from a sample | $g$ | Estimated Cohen's $d$ | 7, 8, 9 |
-| Share of the variability between groups | $\hat{\eta}^2$ | $\eta^2$ | 10 |
-| SS between, in ANOVA | Add up n(M − overall mean)² | $\Sigma (T^2 / n) - G^2 / N$ | 10 |
-| The regression line | $\hat{Y} = a + bX$ | $\hat{Y} = bX + a$ | 12 |
-| The typical miss, √MS<sub>residual</sub> | Residual standard error | Standard error of estimate | 13 |
+|:------------------------------|:------------------|:----------------------|:----|
+| Effect size, estimated from a sample | $g$ | Estimated Cohen's $d$ | 7, 8, 9 |
+| Comparing two separate groups | Two samples | Independent measures | 9 |
+| Comparing the same people, measured twice | Gains | Repeated measures, with difference scores (D) | 9 |
+| The mean gain, and its estimated standard error | $M$ and $\hat{\sigma}_M$ | $M_D$ and $s_{M_D}$ | 9 |
+| The typical miss around the line, √MS<sub>residual</sub> | Residual standard error | Standard error of estimate | 13 |
 
 **Watch out for β.** In Topic 7, β is the chance of a Type 2 error, in the book too. From Topic 13 on, our β is the true slope in the population. The book uses *beta* for a standardized slope.
 
-## Words
+## SS between, in ANOVA
 
-| Our slides | The book and MindTap | Topic |
-|:---------------------|:---------------------|:----|
-| Estimate | Statistic | 1 |
-| Maintain H₀ | Fail to reject H₀ | 7 |
-| Type 1 and Type 2 errors | Type I and Type II errors | 7 |
-| Two samples | Independent measures | 9 |
-| Gains, with the same people twice | Repeated measures | 9 |
-| A gain | A difference score, D | 9 |
+SS<sub>between</sub> (Topic 10) measures how far the group means are from the overall mean. Our slides work with the means. The book works with sums of scores, which is quicker on a calculator. The answer is the same.
+
+In the book's formula, T is the sum of the scores in one group, G is the sum of all the scores, and N is the number of people in all the groups together.
+
+Here are three made-up groups, with n = 4 people in each:
+
+| Group | n | Mean, M | Sum of scores, T |
+|:-------------|:---:|:---:|:---:|
+| Group 1 | 4 | 3 | 12 |
+| Group 2 | 4 | 5 | 20 |
+| Group 3 | 4 | 7 | 28 |
+| Everyone | N = 12 | 5 | G = 60 |
+
+**Our slides:** take each group's mean minus the overall mean, square it, and multiply by n. Then add up the groups.
+
+$$\begin{aligned} &4(3 - 5)^2 + 4(5 - 5)^2 + 4(7 - 5)^2 \\ &= 16 + 0 + 16 = 32 \end{aligned}$$
+
+**The book and MindTap:** SS<sub>between</sub> = Σ(T² / n) − G² / N. Square each group's sum and divide by its n. Add those up, then subtract G² / N.
+
+$$\begin{aligned} &\frac{12^2}{4} + \frac{20^2}{4} + \frac{28^2}{4} - \frac{60^2}{12} \\ &= 36 + 100 + 196 - 300 = 32 \end{aligned}$$
+
+## On the exams
 
 The exams come with a formula sheet in both sets of symbols, and you can answer in either.
