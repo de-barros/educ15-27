@@ -1,6 +1,6 @@
 #!/bin/sh
 # Checks a deck and takes a full-size screenshot of every slide, using headless
-# Chrome. Needs the repo root served at port 8815 (the "simulator" preview).
+# Chrome. Needs the repo root served at port 8815: run `python tests/serve.py`.
 #
 #   sh tests/check-deck.sh 03-central-variability [folder for screenshots]
 

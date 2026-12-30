@@ -1,6 +1,6 @@
 #!/bin/sh
 # Opens every simulator preset the decks use and writes what it shows to a JSON
-# file, using headless Chrome. Needs the repo root served at port 8815.
+# file, using headless Chrome. Needs the repo root served at port 8815: run `python tests/serve.py`.
 #
 #   sh tests/check-sim.sh out.json
 

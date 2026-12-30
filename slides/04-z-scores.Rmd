@@ -508,11 +508,17 @@ class: title title-8 poll-slide
 
 # Predict it: Two steps at once
 
+.poll-respond[
+.hand[Scan to vote!]
+
+![QR code that opens PollEv.com/adb](img/pollev-qr.svg)
+
+or go to [PollEv.com/adb](https://pollev.com/adb)
+]
+
 .poll-bar[
 <a class="poll-btn" href="https://www.polleverywhere.com/multiple_choice_polls/WZ8qEg2nDXHq3OEzL8OoX" target="pollev">Open poll in Poll Everywhere ↗</a>
 ]
-
-.poll-respond[Respond at **PollEv.com/adb**]
 
 .box-inv-8.small[
 Take every math score. Subtract `r fmt(mu)`, the mean. Then divide by `r fmt(sigma)`, the SD. What are the new mean and SD?
@@ -968,32 +974,6 @@ table.deck-table td {
 
 .option.wrong {
   opacity: 0.6;
-}
-
-.poll-bar {
-  display: flex;
-  justify-content: center;
-  margin-top: -0.4em;
-  font-size: 0.6em;
-}
-
-.poll-btn {
-  background-color: #0078C8;
-  color: white !important;
-  padding: 0.25em 0.8em;
-  border-radius: 6px;
-  text-decoration: none;
-}
-
-.poll-btn:hover {
-  background-color: #005C99;
-}
-
-.poll-respond {
-  display: block;
-  font-size: 0.5em;
-  text-align: center;
-  margin-top: 0.1em;
 }
 
 /* The printed PDF keeps the question and drops the answer slide */
