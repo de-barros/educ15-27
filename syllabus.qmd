@@ -61,8 +61,7 @@ We build intuition first. You will run simulations, work with real data from a s
 
 In this course, you will be expected to
 
-- come to our lectures on Tuesdays and Thursdays,
-- attend your own lab every Friday,
+- attend our lectures on Tuesdays and Thursdays, and your own lab every Friday ([attendance is required](#attendance-and-participation)),
 - do the readings before class,
 - complete the Problem Sets in MindTap,
 - take two short checks and three quizzes in the Friday labs,
@@ -94,7 +93,7 @@ This syllabus reflects a plan for the quarter. Deviations may become necessary a
 The course follows the same routine every week.
 
 - **Before class**: Do the reading for the topic.
-- **Tuesday and Thursday**: Lecture, 12:30–1:50 PM in EDUC 2009. Each class runs about 20 minutes of talk, then a few minutes where you do something (predict, try, or play), three times over. None of it is scored.
+- **Tuesday and Thursday**: Lecture, 12:30–1:50 PM in EDUC 2009. Each class runs about 20 minutes of talk, then a few minutes where you do something (predict, try, or play), three times over. Your answers aren't scored, but you earn a point for attending (see [Lectures](#lectures)).
 - **Friday**: Lab with {{< var assistant.name_no_title >}}, at 12:00 PM (Lab A1, EDUC 2009) or 1:00 PM (Lab A2, EDUC 2001): your questions, the week's key ideas again, and practice. Go to the lab you're enrolled in.
 - **Sunday, 6 PM**: The week's Problem Set is due in MindTap, with an automatic one-day extension (see [Late assignments](#late-assignments)).
 
@@ -144,6 +143,12 @@ Please bring a calculator to labs and exams. A basic scientific calculator is en
 
 ## Assignments and grades
 
+### Lectures
+
+Each of the 17 lectures from Week 2 on is worth 1 point, and I'll count your best 14. You earn the point by signing in by 12:40 PM and staying for the class. The midterm doesn't count as a lecture. The two lectures in Week 1 don't count either, because enrollment is still changing then, but please come: we start with the material right away.
+
+You must also attend a minimum number of lectures and labs to pass the course (see [Attendance and participation](#attendance-and-participation)).
+
 ### Quizzes
 
 There are five scored events in our Friday labs: a 15-minute individual check in each of Labs 2 and 8, and a quiz in each of Labs 3, 6, and 10. Each is worth 10 points. I'll count your best four. Go to your own lab for each of them.
@@ -156,7 +161,7 @@ Each lab is worth 3 points, quiz days included. In a regular lab, you earn them 
 
 ### Problem Sets
 
-You'll complete a Problem Set in MindTap for each of Chapters 5 to 12 and 14. Each is due on a Sunday at 6 PM, with an automatic one-day extension (see [Late assignments](#late-assignments)). There are nine, worth 10 points each, and I'll count your best eight. Chapters 1 to 4 have Problem Sets too, as ungraded practice, open all quarter.
+You'll complete a Problem Set in MindTap for each of Chapters 5 to 12 and 14. Each is due on a Sunday at 6 PM, with an automatic one-day extension (see [Late assignments](#late-assignments)). There are nine, worth 10 points each, and I'll count your best seven. Chapters 1 to 4 have Problem Sets too, as ungraded practice, open all quarter.
 
 The **Problem Sets** strengthen your knowledge of the concepts and procedures covered in each chapter. You have three attempts, and I keep your highest score. A score of at least 75% earns full credit (10 points), and a score below 75% earns no credit.
 
@@ -177,7 +182,7 @@ If you'd prefer to take an exam in a language other than English, I can provide 
 
 ### Course evaluation
 
-You earn 9 points for completing the course evaluation at the end of the quarter.
+You earn 5 points for completing the course evaluation at the end of the quarter.
 
 Personally, I like the plus-delta approach. Start by telling me what you like. These are things I should maintain and build on. Then, provide opportunities for improvements. These should be action-oriented suggestions as to how I can provide a more effective course. This feedback is very important to me, and I appreciate your input.
 
@@ -189,20 +194,21 @@ Here is how each part of the course contributes to your overall grade.
 
 | Category          | Points | How it counts                              |
 |:------------------|-------:|:-------------------------------------------|
-| Quizzes           |     40 | Best 4 of 5 Friday events, 10 points each  |
+| Lectures          |     14 | Best 14 of 17 lectures, 1 point each       |
 | Labs              |     21 | Best 7 of 10 labs, 3 points each           |
-| Problem Sets      |     80 | Best 8 of 9, 10 points each                |
+| Quizzes           |     40 | Best 4 of 5 Friday events, 10 points each  |
+| Problem Sets      |     70 | Best 7 of 9, 10 points each                |
 | Midterm exam      |    100 | In person                                  |
 | Final exam        |    100 | In person, cumulative                      |
-| Course evaluation |      9 | For completing it                          |
+| Course evaluation |      5 | For completing it                          |
 | **Total**         | **350**|                                            |
 
-You earn 261 of the 350 points in person: in the Friday labs and on the exams. Attendance at lectures isn't graded, but please come to every class.
+You earn 275 of the 350 points in person: in lectures, in the Friday labs, and on the exams. No matter how many points you have, you must also meet the [attendance minimum](#attendance-and-participation) to pass the course.
 
 :::{.callout-note}
 ## Grace policy
 
-When calculating your grade, I drop your lowest quiz, your three lowest labs, and your lowest Problem Set. Thus, if you have an emergency that forces you to miss a lab or a deadline, your grade will not be affected. The exams cannot be dropped.
+When calculating your grade, I drop three lectures, your three lowest labs, your lowest quiz, and your two lowest Problem Sets. Thus, if you have an emergency that forces you to miss a class, a lab, or a deadline, your grade will not be affected. The exams cannot be dropped.
 
 :::
 
@@ -235,13 +241,24 @@ We will also follow UCI's [Code of Conduct](https://www.compliance.uci.edu/ethic
 
 ### Attendance and participation
 
-Attendance and participation are important to your success in this course. You are expected to come to *all classes* prepared—having done the reading—and ready to discuss the content. You are also expected to attend *your own lab* every Friday.
+**Attendance is required.** To pass the course, you must attend at least 10 of the 17 lectures from Week 2 on, and at least 6 of the 10 labs, no matter how many points you have. The midterm doesn't count as a lecture.
 
-Missing a class or lab has the potential to put you significantly behind. Still, life happens. That's why three labs drop from your grade, and you don't need to contact me if you miss one (except for the exams).
+A lecture counts if you sign in by 12:40 PM and stay for the class. A lab counts if you earn its 3 points. Please arrive before the start of each class, so that we can begin on time, and come prepared—having done the reading—and ready to discuss the content.
 
-If you are sick, hunker down and focus on getting better! Please do not come to class. If you have to miss an exam due to such an unavoidable health or emergency situation, you should message me before the exam starts. Similarly, if you have to miss an exam due to religious reasons, please message me before it starts.
+You can miss three lectures and three labs at no cost. That's meant to cover illness, religious holidays, travel, and emergencies, so you don't need to email us or explain. After that, each lecture you miss costs 1 point and each lab 3 points, and below the minimum you can't pass the course. There are no make-ups. If you are sick, please do not come to class: hunker down and focus on getting better!
 
-You are expected to arrive before the start of each class to allow us to begin on time.
+**The only exceptions are absences approved through UCI's [Disability Services Center](https://dsc.uci.edu/register/) (DSC).** The DSC handles [medical absences](https://dsc.uci.edu/accommodation-definitions/) related to a disability, temporary conditions such as a surgery, an injury, or a serious illness, and [pregnancy-related conditions](https://www.oeod.uci.edu/parenting/students/accommodations.php). Here is how it works:
+
+1. Contact the DSC as early as you can, at [dsc@uci.edu](mailto:dsc@uci.edu) or (949) 824-7494. They tell you what documentation they need, and you give it to them, not to us.
+2. If they approve, they send me a letter. I work out with them how many absences it covers, and those don't count against you.
+
+I can't excuse an absence based on an email that says you aren't feeling well. Please don't send {{< var assistant.name_no_title >}} or me doctor's notes or other medical records, either. We don't need to know your diagnosis, and this keeps your health information private.
+
+If something serious keeps you away for weeks, talk to me and your academic counselor right away, so that you know your options.
+
+{{< var assistant.name_no_title >}} posts attendance on Canvas within a week. If something looks wrong, tell her within a week of that.
+
+Exams are different. If you have to miss an exam due to an unavoidable health or emergency situation, or due to religious reasons, please message me before the exam starts.
 
 If you have to miss the midterm exam, you will need to take a similar make-up exam during UCI's final exam period (I would assign a date and time). If at all possible, try to avoid this. There are at least three reasons. First, I deliberately scheduled the midterm exam during a period in which you do not have to worry about other exams—in turn, taking yet another exam during finals week can be stressful. Second, the make-up exam may also include the additional content we will have covered after the midterm. Third, the midterm exam is meant to prepare you for the remainder of our course—you would miss an important opportunity to check your knowledge.
 
@@ -265,7 +282,7 @@ You should budget enough time to submit all assignments well ahead of each deadl
 
 No questions asked.
 
-I suggest using the extension cautiously, though, just in case something happens, you get sick, or any other issue arises that keeps you from submitting your homework on time. Late assignments past the extension will not be accepted, regardless of how late they are. On top of the extension, I disregard your lowest Problem Set.
+I suggest using the extension cautiously, though, just in case something happens, you get sick, or any other issue arises that keeps you from submitting your homework on time. Late assignments past the extension will not be accepted, regardless of how late they are. On top of the extension, I disregard your two lowest Problem Sets.
 
 ### Academic honesty
 
