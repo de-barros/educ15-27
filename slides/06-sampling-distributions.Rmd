@@ -98,9 +98,8 @@ four_se <- four_sd / sqrt(4)
 lo_95 <- mu - 1.96 * se_of(25)
 hi_95 <- mu + 1.96 * se_of(25)
 
-# A poll of 1,000 people, split about evenly, with percentages as the units ----
-poll_n <- 1000
-poll_se <- 100 * sqrt(0.5 * 0.5 / poll_n)
+# The Harvard Youth Poll's sample, for an even split, with percentages as the units ----
+poll_se <- 100 * sqrt(0.5 * 0.5 / youth_poll$n)
 poll_margin <- 1.96 * poll_se
 
 # The lottery picked the treatment group, so it's a random sample of the 619 ----
@@ -1103,28 +1102,34 @@ The 1.96 is from the table in Topic 5: it leaves 2.5% in each tail. This is the 
 # Polls call this the margin of error
 
 .pull-left[
-.picture-poll[![Chart of national polls for the 2024 presidential election, from July to October 15, 2024. A blue line for Harris ends at 48.5 percent and a red line for Trump ends at 46.1 percent. Each line runs through a cloud of single polls and has a shaded band around it. The key says 95 percent of averages are projected to fall in this range.](img/poll-538.png)]
-
-<div class="hand">Polls come with "error bands"</div>
+```{r poll-plot, fig.width=6.2, fig.height=4.9, out.width="100%", fig.alt="Bar chart of answers from people ages 18 to 29. 64 percent call AI replacing jobs a serious threat to their long-term financial security, 20 percent call it not serious, and 10 percent are not sure. Each bar has a whisker reaching 2.6 points above and below its top."}
+poll_plot("Each bar has an\n\"error band\"")
+```
 ]
 
 .pull-right[
-.box-7.small[A poll of `r format(poll_n, big.mark = ",")` people: 52% say yes, ± `r round(poll_margin)` points]
+.box-7.small[Harvard asked `r format(youth_poll$n, big.mark = ",")` people ages 18 to 29. `r youth_poll$serious`% say it's serious, ± `r fmt(youth_poll$margin, 1)` points]
 
-.box-inv-7.small[The ± is 1.96 standard errors. Here, 1.96 × `r fmt(poll_se)` = `r fmt(poll_margin, 1)` points]
+.box-inv-7.small[The ± is 1.96 standard errors: 1.96 × `r fmt(poll_se)` = `r fmt(poll_margin, 1)`. Weighting the answers makes it `r fmt(youth_poll$margin, 1)`]
 
 .box-inv-7.small[Sample size drives it, not population size]
 
 .box-inv-7.small[Four times the people: half the margin]
 ]
 
-.source[Chart: FiveThirtyEight, national polling averages, October 15, 2024.]
+.source[Data: Harvard Youth Poll, Fall 2026, Harvard Kennedy School Institute of Politics.]
 
 ???
 
-The poll of `r format(poll_n, big.mark = ",")` people is made up. A percentage is a mean of 0s and 1s, so everything we've done applies. With a split near 50/50, σ is 0.5, or 50 percentage points, and the standard error is 50 / √1000 = `r fmt(poll_se)`.
+Before showing the bars, ask for hands: how serious a threat to your own long-term finances is AI replacing jobs? Then compare the room with the poll.
 
-The next time a headline says a race has "tightened" by one point, students can say why that may mean nothing.
+A percentage is a mean of 0s and 1s, so everything we've done applies. With a split near 50/50, σ is 0.5, or 50 percentage points, and the standard error is 50 / √`r youth_poll$n` = `r fmt(poll_se)`.
+
+Harvard reports ± `r fmt(youth_poll$margin)` points, not `r fmt(poll_margin, 1)`. Some groups of young people are harder to reach than others, so pollsters count some answers more than others to match the country. That makes the standard error a bit bigger. The whiskers show Harvard's margin on every bar. It's for a split near 50/50, so the true margin on the 10% bar is smaller.
+
+The other 6% gave no answer. The poll ran from September 30 to October 7, 2026.
+
+If the next poll says 62%, students can say why a headline about "young people warming to AI" may mean nothing.
 
 ---
 
@@ -1454,5 +1459,4 @@ table.deck-table td {
   max-height: 265px;
 }
 
-.picture-poll img { display: block; width: 100%; }
 ```

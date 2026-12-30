@@ -137,6 +137,34 @@ split_plot <- function(total, left, right, notes = c(NA, NA), size = 6.6) {
   p + ggplot2::coord_cartesian(xlim = c(-1.95, 1.95), ylim = c(low, 1.36), expand = FALSE) + ggplot2::theme_void()
 }
 
+# The real poll behind the margin of error in Decks 6 and 8 ----
+# Harvard Youth Poll, 53rd edition, September 30 to October 7, 2026, question 57:
+# "How serious a threat, if at all, do you think each of the following is to your
+# long-term financial security? Artificial intelligence (AI) replacing jobs." The
+# other 6% gave no answer. The margin is the one Harvard reports for the full sample.
+youth_poll <- list(n = 2024, margin = 2.61, serious = 64, not_serious = 20, not_sure = 10)
+
+poll_plot <- function(note, poll = youth_poll) {
+  answers <- data.frame(answer = factor(c("Serious", "Not serious", "Not sure"),
+                                        levels = c("Serious", "Not serious", "Not sure")),
+                        pct = c(poll$serious, poll$not_serious, poll$not_sure))
+  ggplot2::ggplot(answers, ggplot2::aes(x = answer, y = pct)) +
+    ggplot2::geom_col(width = 0.62, fill = clr_blue) +
+    ggplot2::geom_errorbar(ggplot2::aes(ymin = pct - poll$margin, ymax = pct + poll$margin),
+                           width = 0.24, linewidth = 1.1, color = "black") +
+    ggplot2::geom_text(ggplot2::aes(y = pct + poll$margin, label = paste0(pct, "%")), vjust = -0.5,
+                       size = 8, fontface = "bold", family = "Fira Sans Condensed", color = clr_ink) +
+    hand_note(2.55, 56, note, size = 10) +
+    hand_arrow(1.92, 58, 1.2, 65.6, curvature = 0.15) +
+    ggplot2::scale_y_continuous(limits = c(0, 76), expand = c(0, 0)) +
+    ggplot2::labs(x = NULL, y = NULL,
+                  title = "How serious a threat is AI replacing jobs\nto your long-term financial security?") +
+    theme_slides(base_size = 21) +
+    ggplot2::theme(axis.text.y = ggplot2::element_blank(), panel.grid.major.y = ggplot2::element_blank(),
+                   axis.text.x = ggplot2::element_text(color = clr_ink),
+                   plot.title = ggplot2::element_text(face = "bold", size = 20, hjust = 0.5, lineheight = 1.05))
+}
+
 # The people picture from the 2024 decks, with its labels as real text ----
 # Use it in a chunk with results="asis".
 people_figure <- function(population = "Population", sampling = "Sampling", assign = "Random assignment",

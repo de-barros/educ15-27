@@ -1084,26 +1084,28 @@ class: title title-7
 # You already know the margin of error
 
 .pull-left[
-.picture-poll[![Chart of national polls for the 2024 presidential election, from July to October 15, 2024. A blue line for Harris ends at 48.5 percent and a red line for Trump ends at 46.1 percent. Each line has a shaded band around it.](img/poll-538.png)]
-
-<div class="hand">See the shaded bands?</div>
+```{r poll-plot, fig.width=6.2, fig.height=4.9, out.width="100%", fig.alt="Bar chart of answers from people ages 18 to 29. 64 percent call AI replacing jobs a serious threat to their long-term financial security, 20 percent call it not serious, and 10 percent are not sure. Each bar has a whisker reaching 2.6 points above and below its top."}
+poll_plot("See the\nwhiskers?")
+```
 ]
 
 .pull-right[
-.box-7.small[A poll: 52% say yes, ± 3 points]
+.box-7.small[A poll of young people: `r youth_poll$serious`% say it's serious, ± `r fmt(youth_poll$margin, 1)` points]
 
-.box-inv-7.small[Election polls report one, and charts draw it as a band around the line]
+.box-inv-7.small[Good polls report one, and charts draw it as a whisker or a band]
 
 .box-inv-7.small[It's about two standard errors: how far off this estimate might be]
 
 .box-7.small[That's the standard error's first job from Topic 6. Now, for a mean]
 ]
 
-.source[Chart: FiveThirtyEight, national polling averages, October 15, 2024.]
+.source[Data: Harvard Youth Poll, Fall 2026, Harvard Kennedy School Institute of Politics.]
 
 ???
 
-The poll is the made-up one from Topic 6. Topic 6 started from μ and asked where means land. Now we don't know μ, so we start from what we have, M, and go out from there.
+This is the poll from Topic 6: `r format(youth_poll$n, big.mark = ",")` people ages 18 to 29, asked in the fall of 2026 how serious a threat AI replacing jobs is to their long-term financial security. The other 6% gave no answer.
+
+Topic 6 started from μ and asked where means land. Now we don't know μ, so we start from what we have, M, and go out from there.
 
 ---
 
@@ -1673,5 +1675,4 @@ table.deck-table td {
   }
 }
 
-.picture-poll img { display: block; width: 100%; }
 ```

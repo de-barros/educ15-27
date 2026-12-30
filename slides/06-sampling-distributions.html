@@ -935,28 +935,32 @@ The 1.96 is from the table in Topic 5: it leaves 2.5% in each tail. This is the 
 # Polls call this the margin of error
 
 .pull-left[
-.picture-poll[![Chart of national polls for the 2024 presidential election, from July to October 15, 2024. A blue line for Harris ends at 48.5 percent and a red line for Trump ends at 46.1 percent. Each line runs through a cloud of single polls and has a shaded band around it. The key says 95 percent of averages are projected to fall in this range.](img/poll-538.png)]
-
-&lt;div class="hand"&gt;Polls come with "error bands"&lt;/div&gt;
+&lt;img src="06-sampling-distributions_files/figure-html/poll-plot-1.png" alt="Bar chart of answers from people ages 18 to 29. 64 percent call AI replacing jobs a serious threat to their long-term financial security, 20 percent call it not serious, and 10 percent are not sure. Each bar has a whisker reaching 2.6 points above and below its top." width="100%" style="display: block; margin: auto;" /&gt;
 ]
 
 .pull-right[
-.box-7.small[A poll of 1,000 people: 52% say yes, ± 3 points]
+.box-7.small[Harvard asked 2,024 people ages 18 to 29. 64% say it's serious, ± 2.6 points]
 
-.box-inv-7.small[The ± is 1.96 standard errors. Here, 1.96 × 1.58 = 3.1 points]
+.box-inv-7.small[The ± is 1.96 standard errors: 1.96 × 1.11 = 2.2. Weighting the answers makes it 2.6]
 
 .box-inv-7.small[Sample size drives it, not population size]
 
 .box-inv-7.small[Four times the people: half the margin]
 ]
 
-.source[Chart: FiveThirtyEight, national polling averages, October 15, 2024.]
+.source[Data: Harvard Youth Poll, Fall 2026, Harvard Kennedy School Institute of Politics.]
 
 ???
 
-The poll of 1,000 people is made up. A percentage is a mean of 0s and 1s, so everything we've done applies. With a split near 50/50, σ is 0.5, or 50 percentage points, and the standard error is 50 / √1000 = 1.58.
+Before showing the bars, ask for hands: how serious a threat to your own long-term finances is AI replacing jobs? Then compare the room with the poll.
 
-The next time a headline says a race has "tightened" by one point, students can say why that may mean nothing.
+A percentage is a mean of 0s and 1s, so everything we've done applies. With a split near 50/50, σ is 0.5, or 50 percentage points, and the standard error is 50 / √2024 = 1.11.
+
+Harvard reports ± 2.61 points, not 2.2. Some groups of young people are harder to reach than others, so pollsters count some answers more than others to match the country. That makes the standard error a bit bigger. The whiskers show Harvard's margin on every bar. It's for a split near 50/50, so the true margin on the 10% bar is smaller.
+
+The other 6% gave no answer. The poll ran from September 30 to October 7, 2026.
+
+If the next poll says 62%, students can say why a headline about "young people warming to AI" may mean nothing.
 
 ---
 
@@ -1280,7 +1284,6 @@ table.deck-table td {
   max-height: 265px;
 }
 
-.picture-poll img { display: block; width: 100%; }
 &lt;/style&gt;
     </textarea>
 <style data-target="print-only">@media screen {.remark-slide-container{display:block;}.remark-slide-scaler{box-shadow:none;}}</style>
